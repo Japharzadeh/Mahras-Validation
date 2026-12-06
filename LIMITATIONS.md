@@ -24,6 +24,17 @@ This document is intended to make the boundary of the current evidence easy to s
 - The station CSV files are synthetic fixtures created for software tests.
 - They can test parsing and validation rules but cannot establish sensor accuracy, station representativeness, forecast quality or climatological suitability.
 
+## 3D solar-shadow geometry and TASER
+
+- TASER real-LiDAR benchmarks compare an adaptive estimator with dense numerical references evaluated on the same LiDAR-derived geometry. They are not independent field observations and do not establish physical accuracy.
+- Synthetic analytical benchmarks verify selected idealized geometries only; they do not represent full real-world morphology or sensor uncertainty.
+- The current method is limited to opaque triangular obstacles, a point-source sun direction and a horizontal rectangular receiver in the documented configuration. It is not a complete irradiance, PV-power or energy-yield model.
+- The independent geometric package includes synthetic cases for obstacles, meshes, terrain and receiver surfaces. These are software/reference tests, not surveyed ground truth.
+- ShadowTransfer provides human-annotated image masks, but the audited release lacks per-image timestamp/solar geometry and co-registered 3D geometry required for a matched 3D forward-shadow experiment.
+- S-EO provides DSM/RPC/imagery and algorithmically generated shadow masks. Those masks are not independent human-observed truth; any future comparison must prove image/DSM/RPC/sun-angle co-registration.
+- The field-validation protocol is a plan and qualification record. No synchronized camera, independent survey/LiDAR and calibrated irradiance field campaign has yet been completed.
+- FHC classifier metrics are not a proxy for 3D shadow geometry accuracy.
+
 ## Reproducibility
 
 - Some runners import modules from the Mahras application repository. This evidence repository does not include the complete application source or a frozen runtime image.

@@ -1,0 +1,44 @@
+{
+  "dataset_title": "FHC Twin-Plant Photovoltaic Anomaly Detection Dataset",
+  "record_id": "18979877",
+  "concept_doi_from_catalogue": "10.5281/zenodo.18979876",
+  "record_doi": "10.5281/zenodo.18979877",
+  "record_url": "https://zenodo.org/records/18979877",
+  "license": "cc-by-4.0",
+  "publication_date": "2026-03-12",
+  "creators": [
+    {
+      "name": "Bradl, Hannes",
+      "affiliation": "Joanneum Research"
+    },
+    {
+      "name": "Hofer-Schmitz, Katharina",
+      "affiliation": "Joanneum Research"
+    },
+    {
+      "name": "Grippa, Pasquale",
+      "affiliation": "Lakeside Labs"
+    },
+    {
+      "name": "Hofer, Gernot",
+      "affiliation": "CAMPUS 02 Fachhochschule der Wirtschaft"
+    }
+  ],
+  "description": "<p><strong>FHC Twin-Plant Photovoltaic Anomaly Detection Dataset</strong></p>\n<p>This dataset was collected as part of a multi-month measurement campaign at FH Campus 02 in Graz, Austria, and supports benchmarking of time-series anomaly detection (TSAD) algorithms for photovoltaic (PV) monitoring applications.</p>\n<p>The dataset originates from two physically identical PV plants operating under identical environmental conditions. Each plant is equipped with one inverter (Hoymiles HM-1500) and four strings, where each string consists of a single PV module (Risen Energy Titan S RSM40-8-400MB). Electrical measurements are recorded at a temporal resolution of 30 seconds and include string-level DC voltage and current for all four strings. Environmental variables &mdash; solar irradiance, ambient temperature, wind speed, and wind direction &mdash; are also recorded.</p>\n<p>One plant is operated under normal conditions and provides a fault-free reference for training semi-supervised TSAD algorithms. The second plant is deliberately modified to simulate realistic PV faults. The present release covers 25 days of measurements between 17 June 2025 and 16 July 2025, focusing on two physical fault scenarios: partial shading (simulated using sheets of paper of sizes DIN A5 and A4) and induced mismatch (achieved by altering the tilt angle of selected modules). Note: measurements are not available for June 24&ndash;26 and July 8, 2025 due to problems with our recording equipment.</p>\n<p>In addition to the physical faults, synthetic anomalies are injected into the electrical measurements of the modified plant to simulate common sensor and data-quality issues. Injected anomaly types include abrupt spikes, signal dropouts (i.e., zero values), scaling effects, and additive noise, applied to string-level voltage and current signals.</p>\n<p><strong>Features:</strong></p>\n<div>\n<table>\n\n<tbody><tr>\n<th>Column</th>\n<th>Description</th>\n<th>Unit</th>\n</tr>\n\n</tbody><tbody>\n<tr>\n<td><code>timestamp</code></td>\n<td>Measurement timestamp (30 s intervals)</td>\n<td>YYYY-MM-DD HH:MM:SS</td>\n</tr>\n<tr>\n<td><code>S1_A</code></td>\n<td>DC current of string 1</td>\n<td>A</td>\n</tr>\n<tr>\n<td><code>S1_V</code></td>\n<td>DC voltage of string 1</td>\n<td>V</td>\n</tr>\n<tr>\n<td><code>S2_A</code></td>\n<td>DC current of string 2</td>\n<td>A</td>\n</tr>\n<tr>\n<td><code>S2_V</code></td>\n<td>DC voltage of string 2</td>\n<td>V</td>\n</tr>\n<tr>\n<td><code>S3_A</code></td>\n<td>DC current of string 3</td>\n<td>A</td>\n</tr>\n<tr>\n<td><code>S3_V</code></td>\n<td>DC voltage of string 3</td>\n<td>V</td>\n</tr>\n<tr>\n<td><code>S4_A</code></td>\n<td>DC current of string 4</td>\n<td>A</td>\n</tr>\n<tr>\n<td><code>S4_V</code></td>\n<td>DC voltage of string 4</td>\n<td>V</td>\n</tr>\n<tr>\n<td><code>SolRad</code></td>\n<td>Solar irradiance</td>\n<td>W/m&sup2;</td>\n</tr>\n<tr>\n<td><code>T_o</code></td>\n<td>Ambient temperature</td>\n<td>&deg;C</td>\n</tr>\n<tr>\n<td><code>W_Dir</code></td>\n<td>Wind direction</td>\n<td>&deg;</td>\n</tr>\n<tr>\n<td><code>W_Speed</code></td>\n<td>Wind speed</td>\n<td>km/h</td>\n</tr>\n<tr>\n<td><code>anomaly_class</code></td>\n<td>Anomaly type (see anomaly types table)</td>\n<td>&mdash;</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>\n<p><strong>Anomaly types:</strong></p>\n<p>The dataset contains nine anomaly classes, covering both physically induced faults and synthetic data-quality anomalies:</p>\n<div>\n<table>\n\n<tbody><tr>\n<th>Label</th>\n<th>Type</th>\n<th>Description</th>\n</tr>\n\n</tbody><tbody>\n<tr>\n<td>0</td>\n<td>Normal</td>\n<td>No anomaly</td>\n</tr>\n<tr>\n<td>1</td>\n<td>Partial shading (A4)</td>\n<td>Module surface partially covered with a DIN A4 sheet</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Partial shading (A5)</td>\n<td>Module surface partially covered with a DIN A5 sheet</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Induced mismatch</td>\n<td>Tilt angle of two modules increased, reducing incident irradiance</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Current dips</td>\n<td>Transient reductions in string-level DC current</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Spikes</td>\n<td>Single-point anomalies in voltage or current signals</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Dropouts</td>\n<td>Zero values persisting over a period, simulating signal loss</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Scaling</td>\n<td>Multiplicative scaling effect applied to a signal</td>\n</tr>\n<tr>\n<td>8</td>\n<td>Noise</td>\n<td>Additive noise injected into voltage or current signals</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Stuck sensor</td>\n<td>Sensor value remains constant over a period</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Labels 1&ndash;3 represent physically induced faults; labels 4&ndash;9 represent synthetic anomalies simulating sensor failures and data-quality issues. Note: labels 4 (current dips) and 5 (spikes) are both transient deviations and are closely related in nature; they are not discussed as separate fault types in the accompanying paper.</p>\n<p><strong>File description:</strong></p>\n<ul>\n<li>&nbsp;<code>test.csv</code> contains contaminated test data obtained from the modified PV plant. This file should be used for evaluation and for fitting of unsupervised algorithms.</li>\n<li>&nbsp;<code>train.csv</code> contains fault-free data from the \"normal\" PV plant. It can be used to train semi-supervised algorithms.</li>\n</ul>\n<p><strong>Dataset statistics:</strong></p>\n<ul>\n<li>Total duration: 600 hours</li>\n<li>Number of labeled anomaly segments: 30</li>\n<li>Anomaly contamination: 5.33%</li>\n<li>Minimum anomaly length: 30 seconds</li>\n<li>Median anomaly length: 36.5 minutes</li>\n<li>Maximum anomaly length: 406.5 minutes</li>\n</ul>\n<p>For segment-level statistics for each class we refer to our research paper.</p>\n<p><strong>If you use this dataset, please cite our paper:</strong> Bradl, H., Hofer-Schmitz, K., Grippa, P., &amp; Hofer, G. (2026). Benchmarking Time-Series Anomaly Detection Algorithms for Photovoltaic Plants. <em>Proceedings of the European Conference of the Prognostics and Health Management Society 2026.</em></p>",
+  "downloaded_files": {
+    "train.csv": {
+      "source_url": "https://zenodo.org/api/records/18979877/files/train.csv/content",
+      "size_bytes": 6543560,
+      "sha256": "fc51a4b05436ce439c4971fe0520953ddfc5c34da964e9e8c86a559f16c11735",
+      "zenodo_checksum": "md5:e3988220cca7a50f1f25fd0c5d4e0012"
+    },
+    "test.csv": {
+      "source_url": "https://zenodo.org/api/records/18979877/files/test.csv/content",
+      "size_bytes": 6542451,
+      "sha256": "d609b670337f80f7e3e2df31363acba8e650ccabae3f8b52332bdb4636977760",
+      "zenodo_checksum": "md5:aa39c33f80e192563f44449ae5eb9f0b"
+    }
+  },
+  "retrieved_utc": "2026-12-06T00:45:04.302615+00:00",
+  "raw_data_policy": "Original CSV files are preserved byte-for-byte; no resampling or row filtering is applied to raw files."
+}

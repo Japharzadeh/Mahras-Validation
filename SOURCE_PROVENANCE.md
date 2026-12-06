@@ -62,3 +62,17 @@ Selected Airfoil-CAD artifacts:
 ## Known source-link caveat
 
 Some historical CI references in the source documents point to the legacy `WindFarm` repository. They are retained as historical provenance, not represented as current public CI runs for this repository.
+
+
+## Additional validation transfer — 2026-12-06
+
+A second evidence transfer was made from two explicitly pinned branches of the private Mahras source:
+
+| Source area | Source branch | Source commit |
+|---|---|---|
+| TASER validation package and research manuscripts | `research/taser-mathematical-formalization` | `626081cbf5f965f170ffb982618bc6191507c7b3` |
+| Independent geometry, FHC and field-dataset qualification | `validation/independent-geometric-reference` | `178c74e2cd03c6e5d9dfd1d8d5829e2a90cf046d` |
+
+The transfer preserves 41 TASER validation files, 11 TASER research documents/manuscripts and 87 solar-shadow/FHC validation files (139 files total before repository index/provenance updates). Original source paths are retained. The transfer manifest at [docs/MAHRAS_VALIDATION_TRANSFER_2026-12-06.md](docs/MAHRAS_VALIDATION_TRANSFER_2026-12-06.md) records package boundaries and exclusions.
+
+External source imagery and LiDAR archives are not copied into Git. In particular, S-EO extracted source files are excluded in accordance with the source protocol; machine-readable inventories, metadata, hashes, aggregate metrics, scripts, reports and derived figures are retained.

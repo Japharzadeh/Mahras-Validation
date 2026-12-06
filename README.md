@@ -52,6 +52,17 @@ Some validation runners use modules from the Mahras application repository and a
 
 For a new run, use a new dated output directory. Do not overwrite a historical result. Record the Mahras commit, dependency versions, input-file hashes, reference dataset version, command, run date and generated artifacts.
 
+## 3D solar-shadow geometry and TASER
+
+The repository includes a separate evidence package for the Mahras 3D solar-shadow engine and the TASER adaptive estimator.
+
+- [TASER validation workspace](validation/taser/README.md) — method specification, analytical tests, real-LiDAR numerical comparisons, statistical repetitions and Stage 03 comparative/ablation outputs.
+- [Independent geometric validation](validations/solar_shadow_fhc/README.md) — independent geometric references for multiple obstacles, OBJ meshes, DEM terrain, receiver surfaces and DEM sensitivity.
+- [Field-dataset qualification](validations/solar_shadow_fhc/field_validation/FIELD_VALIDATION_PROTOCOL.md) — ShadowTransfer and S-EO intake/qualification, with explicit limits on what they can establish.
+- [Persian TASER research article](docs/TASER_research_article_fa.html) and [English manuscript](docs/TASER_research_manuscript_en_v1.2.md).
+
+**Evidence boundary:** LiDAR-derived scenes are compared with numerical references built from the same reconstructed geometry; they are not independent field observations. ShadowTransfer intake is dataset QC only. S-EO masks are algorithmically generated and are not human-observed field truth. Physical field validation remains not performed.
+
 ## Language
 
 The repository uses English for the top-level review structure and retains original Persian reports and project notes where they are part of the source record. Original wording and historical results are preserved unless a correction is clearly identified.

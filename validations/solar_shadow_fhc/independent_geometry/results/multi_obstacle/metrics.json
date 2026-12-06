@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "reference": "independent convex-box projection plus Shapely/GEOS planar unary_union; polygons clipped to receiver before union",
+  "production": "Mahras panel_sample_points and panel_shadow_fraction",
+  "grid_sizes": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    17,
+    21,
+    31
+  ],
+  "units": "metres; local east/north/up",
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "numpy": "2.5.5",
+    "shapely": "2.1.2",
+    "geos": "3.13.1",
+    "commit": "648deb368c4b1f5c128d1d863f97c4001b3ece66",
+    "run_id": "47586222657"
+  },
+  "cases": [
+    {
+      "case": "overlap_pair",
+      "obstacle_count": 2,
+      "reference_fraction": 0.6000000000000001,
+      "reference_runtime_seconds": 0.0014618719999930363,
+      "mae": 0.04895598814004896,
+      "rmse": 0.07022695104151193,
+      "bias": -0.04895598814004896,
+      "max_absolute_error": 0.17142857142857154,
+      "mean_relative_error": 0.08159331356674825,
+      "finest_grid_fraction": 0.5806451612903226,
+      "finest_grid_absolute_error": 0.01935483870967747
+    },
+    {
+      "case": "three_way_overlap",
+      "obstacle_count": 3,
+      "reference_fraction": 0.6960015201528416,
+      "reference_runtime_seconds": 0.0013232420000122147,
+      "mae": 0.05824358244588494,
+      "rmse": 0.0674707568158943,
+      "bias": -0.05824358244588494,
+      "max_absolute_error": 0.12457294872427016,
+      "mean_relative_error": 0.0836831253372761,
+      "finest_grid_fraction": 0.676378772112383,
+      "finest_grid_absolute_error": 0.019622748040458604
+    },
+    {
+      "case": "disjoint_pair",
+      "obstacle_count": 2,
+      "reference_fraction": 0.35,
+      "reference_runtime_seconds": 0.0011250999999958822,
+      "mae": 0.0407483908669867,
+      "rmse": 0.04904948880301058,
+      "bias": 0.007245200508957647,
+      "max_absolute_error": 0.09444444444444444,
+      "mean_relative_error": 0.11642397390567628,
+      "finest_grid_fraction": 0.3225806451612903,
+      "finest_grid_absolute_error": 0.027419354838709664
+    },
+    {
+      "case": "contained_pair",
+      "obstacle_count": 2,
+      "reference_fraction": 0.5999999999999999,
+      "reference_runtime_seconds": 0.001139797999996972,
+      "mae": 0.05203927424041276,
+      "rmse": 0.07244339517138257,
+      "bias": -0.03496065393598587,
+      "max_absolute_error": 0.17142857142857132,
+      "mean_relative_error": 0.08673212373402128,
+      "finest_grid_fraction": 0.6129032258064516,
+      "finest_grid_absolute_error": 0.012903225806451757
+    },
+    {
+      "case": "rotated_height_mix",
+      "obstacle_count": 2,
+      "reference_fraction": 0.20810652917099828,
+      "reference_runtime_seconds": 0.0010277080000093974,
+      "mae": 0.024968486432186226,
+      "rmse": 0.027150855811474285,
+      "bias": 0.024968486432186226,
+      "max_absolute_error": 0.03880705107591528,
+      "mean_relative_error": 0.11997935159290443,
+      "finest_grid_fraction": 0.21748178980228927,
+      "finest_grid_absolute_error": 0.009375260631290988
+    },
+    {
+      "case": "behind_and_front",
+      "obstacle_count": 2,
+      "reference_fraction": 0.4000000000000001,
+      "reference_runtime_seconds": 0.0007788909999817406,
+      "mae": 0.04323344271162109,
+      "rmse": 0.054912465707256955,
+      "bias": -0.017615512254981022,
+      "max_absolute_error": 0.11428571428571438,
+      "mean_relative_error": 0.10808360677905271,
+      "finest_grid_fraction": 0.41935483870967744,
+      "finest_grid_absolute_error": 0.019354838709677358
+    }
+  ],
+  "limitations": [
+    "Synthetic planar receiver and convex vertical rectangular-prism obstacles only.",
+    "Direct-beam shadow union only; no diffuse sky, terrain DEM, arbitrary OBJ, field-survey truth, refraction or penumbra.",
+    "GEOS performs robust planar overlay; this is a computational-geometry reference, not a symbolic closed-form union.",
+    "Sampling error remains resolution-dependent; no claim of field accuracy."
+  ]
+}

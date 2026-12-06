@@ -1,0 +1,727 @@
+{
+  "classification": "REAL_MOUNTAIN_LIDAR_GEOMETRY_VALIDATION",
+  "stage": "01_real_geometry_mountain_extension",
+  "dataset": "2014–2015 USGS Glacier Peak, Washington LiDAR",
+  "workunit": "WA_GlacierPeak_2014",
+  "source_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+  "raw_file": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+  "raw_file_size_bytes": 674192676,
+  "raw_file_sha256": "4d6448d3fcf472f77da7696d679fd140a30fcd7f82da8b7ae19712a8480f09e5",
+  "download_provenance": {
+    "dataset": "USGS Glacier Peak 2014–2015 LiDAR (NOAA Coast PDS mirror)",
+    "version": "wa2014_glacier_peak_m9042 / NAVD88 GEOID18",
+    "source_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+    "retrieved_at_utc": "2026-12-03T16:36:47.360874+00:00",
+    "file_name": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+    "file_size_bytes": 674192676,
+    "sha256": "4d6448d3fcf472f77da7696d679fd140a30fcd7f82da8b7ae19712a8480f09e5",
+    "http_status": 200,
+    "integrity": "sha256-recorded"
+  },
+  "selected_tile": {
+    "selected_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+    "filename": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+    "tile_attributes": {
+      "fid": 1318,
+      "filename": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+      "srs": "EPSG:6782",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz"
+    },
+    "tile_index_srs_id": 100000,
+    "tile_index_crs_name": "NAD83_CORS96_UTM_Zone_10N",
+    "tile_index_epsg": null,
+    "target_lonlat": [
+      -121.113,
+      48.112
+    ],
+    "target_xy_in_index_crs_m": [
+      640454.0478032166,
+      5330470.805444936
+    ],
+    "tile_contains_target": true,
+    "tile_distance_to_target_m": 0.0,
+    "tile_representative_point_wgs84": [
+      -121.11237338074807,
+      48.11225228596562
+    ],
+    "processing_center_wgs84": [
+      -121.11237338074807,
+      48.11225228596562
+    ],
+    "tile_bbox_wgs84": [
+      -121.11925130722683,
+      48.107866268037505,
+      -121.105494284198,
+      48.11663787331183
+    ],
+    "indexed_tile_count": 1403
+  },
+  "target": {
+    "name": "Glacier Peak, Washington",
+    "longitude": -121.113,
+    "latitude": 48.112,
+    "coordinate_order": "longitude_latitude",
+    "max_tile_distance_m": 2000.0
+  },
+  "processing_center_wgs84": [
+    -121.11237338074807,
+    48.11225228596562
+  ],
+  "sun_direction_screening": {
+    "grid_azimuths_deg": [
+      0.0,
+      45.0,
+      90.0,
+      135.0,
+      180.0,
+      225.0,
+      270.0,
+      315.0
+    ],
+    "grid_altitudes_deg": [
+      10.0,
+      20.0,
+      30.0,
+      40.0
+    ],
+    "direction_count": 32,
+    "roi_center_wgs84": [
+      -121.11237338074807,
+      48.11225228596562
+    ],
+    "roi_width_m": 500.0,
+    "cell_size_m": 2.0,
+    "receiver_half_width_m": 2.5,
+    "candidate_spacing_m": 20.0,
+    "screen_samples_per_axis": 9,
+    "screening_classification": "PRESELECTION_ONLY_NOT_ACCURACY_VALIDATION",
+    "source_terrain_metrics": {
+      "ground_valid_cells": 62466,
+      "ground_valid_fraction": 0.999456,
+      "ground_elevation_min_m": 2932.5285569165776,
+      "ground_elevation_max_m": 3213.4739445134765,
+      "ground_elevation_p05_m": 2971.336375792736,
+      "ground_elevation_median_m": 3092.1982715284494,
+      "ground_elevation_p95_m": 3199.2277953535795,
+      "ground_relief_p95_p05_m": 227.8914195608436,
+      "slope_method": "3x3_valid_neighbour_mean_then_central_finite_difference",
+      "slope_cell_size_m": 2.0,
+      "slope_valid_cells": 61504,
+      "slope_p50_deg": 35.87309608699324,
+      "slope_p90_deg": 52.759660563052115,
+      "slope_p95_deg": 60.397150274665336,
+      "slope_max_deg": 82.51321555325545,
+      "slope_fraction_ge_10deg": 0.9467676899063475,
+      "slope_fraction_ge_20deg": 0.867016779396462,
+      "slope_fraction_ge_30deg": 0.6605098855359001
+    },
+    "directions": [
+      {
+        "case_name": "az000_el10",
+        "solar_azimuth_deg": 0.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.1111111111111111,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640520.9988500001,
+          5330700.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az045_el10",
+        "solar_azimuth_deg": 45.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.6666666666666666,
+        "partial_candidate_count": 2,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640340.9988500001,
+          5330560.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az090_el10",
+        "solar_azimuth_deg": 90.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.48148148148148145,
+        "partial_candidate_count": 3,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640300.9988500001,
+          5330660.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az135_el10",
+        "solar_azimuth_deg": 135.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.8271604938271605,
+        "partial_candidate_count": 2,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640520.9988500001,
+          5330700.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az180_el10",
+        "solar_azimuth_deg": 180.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.1111111111111111,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640440.9988500001,
+          5330480.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az225_el10",
+        "solar_azimuth_deg": 225.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.5185185185185185,
+        "partial_candidate_count": 6,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640300.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az270_el10",
+        "solar_azimuth_deg": 270.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 1.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az315_el10",
+        "solar_azimuth_deg": 315.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.25925925925925924,
+        "partial_candidate_count": 3,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640460.9988500001,
+          5330420.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az000_el20",
+        "solar_azimuth_deg": 0.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.7530864197530864,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640400.9988500001,
+          5330460.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az045_el20",
+        "solar_azimuth_deg": 45.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az090_el20",
+        "solar_azimuth_deg": 90.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.20987654320987653,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640280.9988500001,
+          5330680.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az135_el20",
+        "solar_azimuth_deg": 135.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.18518518518518517,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640520.9988500001,
+          5330700.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az180_el20",
+        "solar_azimuth_deg": 180.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 1.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az225_el20",
+        "solar_azimuth_deg": 225.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.6419753086419753,
+        "partial_candidate_count": 3,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640440.9988500001,
+          5330680.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az270_el20",
+        "solar_azimuth_deg": 270.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.35802469135802467,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640480.9988500001,
+          5330700.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az315_el20",
+        "solar_azimuth_deg": 315.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.37037037037037035,
+        "partial_candidate_count": 7,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640660.9988500001,
+          5330660.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az000_el30",
+        "solar_azimuth_deg": 0.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.8641975308641975,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640340.9988500001,
+          5330340.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az045_el30",
+        "solar_azimuth_deg": 45.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az090_el30",
+        "solar_azimuth_deg": 90.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az135_el30",
+        "solar_azimuth_deg": 135.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.8148148148148148,
+        "partial_candidate_count": 2,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640400.9988500001,
+          5330660.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az180_el30",
+        "solar_azimuth_deg": 180.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.5432098765432098,
+        "partial_candidate_count": 4,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640400.9988500001,
+          5330700.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az225_el30",
+        "solar_azimuth_deg": 225.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 1.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az270_el30",
+        "solar_azimuth_deg": 270.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.654320987654321,
+        "partial_candidate_count": 2,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640640.9988500001,
+          5330680.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az315_el30",
+        "solar_azimuth_deg": 315.0,
+        "solar_altitude_deg": 30.0,
+        "selected_pilot_shadow_fraction": 0.7654320987654321,
+        "partial_candidate_count": 3,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640520.9988500001,
+          5330680.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az000_el40",
+        "solar_azimuth_deg": 0.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az045_el40",
+        "solar_azimuth_deg": 45.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az090_el40",
+        "solar_azimuth_deg": 90.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az135_el40",
+        "solar_azimuth_deg": 135.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az180_el40",
+        "solar_azimuth_deg": 180.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.30864197530864196,
+        "partial_candidate_count": 2,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az225_el40",
+        "solar_azimuth_deg": 225.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.3950617283950617,
+        "partial_candidate_count": 3,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640700.9988500001,
+          5330660.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az270_el40",
+        "solar_azimuth_deg": 270.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.5432098765432098,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640600.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az315_el40",
+        "solar_azimuth_deg": 315.0,
+        "solar_altitude_deg": 40.0,
+        "selected_pilot_shadow_fraction": 0.16049382716049382,
+        "partial_candidate_count": 1,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640520.9988500001,
+          5330700.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      }
+    ],
+    "selected_cases": [
+      {
+        "case_name": "az225_el10",
+        "solar_azimuth_deg": 225.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.5185185185185185,
+        "partial_candidate_count": 6,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640300.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az090_el10",
+        "solar_azimuth_deg": 90.0,
+        "solar_altitude_deg": 10.0,
+        "selected_pilot_shadow_fraction": 0.48148148148148145,
+        "partial_candidate_count": 3,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640300.9988500001,
+          5330660.989000001
+        ],
+        "selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5",
+        "status": "SCREENED"
+      },
+      {
+        "case_name": "az045_el20",
+        "solar_azimuth_deg": 45.0,
+        "solar_altitude_deg": 20.0,
+        "selected_pilot_shadow_fraction": 0.0,
+        "partial_candidate_count": 0,
+        "eligible_candidate_patch_count": 70,
+        "selected_receiver_xy_m": [
+          640540.9988500001,
+          5330620.989000001
+        ],
+        "selection_strategy": "median_neighbour_obstruction_fallback",
+        "status": "SCREENED"
+      }
+    ]
+  },
+  "acceptance_thresholds": {
+    "terrain_slope_p95_deg_min": 12.0,
+    "terrain_relief_p95_p05_m_min": 30.0,
+    "max_taser_vs_dense_uniform_abs_fraction_difference": 0.005,
+    "taser_status_required": "CONVERGED",
+    "partial_shadow_fraction_interval": [
+      0.05,
+      0.95
+    ],
+    "minimum_partial_shadow_sun_cases": 2,
+    "predeclared_screen_grid_azimuths_deg": [
+      0.0,
+      45.0,
+      90.0,
+      135.0,
+      180.0,
+      225.0,
+      270.0,
+      315.0
+    ],
+    "predeclared_screen_grid_altitudes_deg": [
+      10.0,
+      20.0,
+      30.0,
+      40.0
+    ],
+    "maximum_unshaded_or_fully_shaded_sun_cases": 1,
+    "receiver_ground_relief_p95_p05_m_max": 2.0
+  },
+  "terrain_summary": {
+    "minimum_slope_p95_deg_across_sun_cases": 60.397150274665336,
+    "minimum_relief_p95_p05_m_across_sun_cases": 227.8914195608436
+  },
+  "runs": [
+    {
+      "case": "az225_el10",
+      "scene_id": "glacier_peak_az225_el10",
+      "azimuth_deg": 225.0,
+      "altitude_deg": 10.0,
+      "terrain_ok": true,
+      "converged": true,
+      "numerical_agreement_ok": true,
+      "partial_shadow_context_ok": true,
+      "passed": true,
+      "taser_shadow_fraction": 0.5194370599440589,
+      "reference_shadow_fraction": 0.519500732421875,
+      "absolute_fraction_difference": 6.367247781613461e-05,
+      "taser_rays": 3465,
+      "reference_rays": 65536,
+      "terrain_slope_p95_deg": 60.397150274665336,
+      "terrain_relief_p95_p05_m": 227.8914195608436,
+      "receiver_ground_relief_p95_p05_m": 1.9409999999993488,
+      "receiver_selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5"
+    },
+    {
+      "case": "az090_el10",
+      "scene_id": "glacier_peak_az090_el10",
+      "azimuth_deg": 90.0,
+      "altitude_deg": 10.0,
+      "terrain_ok": true,
+      "converged": true,
+      "numerical_agreement_ok": true,
+      "partial_shadow_context_ok": true,
+      "passed": true,
+      "taser_shadow_fraction": 0.48579764660493835,
+      "reference_shadow_fraction": 0.4844512939453125,
+      "absolute_fraction_difference": 0.001346352659625849,
+      "taser_rays": 765,
+      "reference_rays": 65536,
+      "terrain_slope_p95_deg": 60.397150274665336,
+      "terrain_relief_p95_p05_m": 227.8914195608436,
+      "receiver_ground_relief_p95_p05_m": 1.4698904151405259,
+      "receiver_selection_strategy": "coarse_9x9_partial_shadow_screen_target_0.5"
+    },
+    {
+      "case": "az045_el20",
+      "scene_id": "glacier_peak_az045_el20",
+      "azimuth_deg": 45.0,
+      "altitude_deg": 20.0,
+      "terrain_ok": true,
+      "converged": true,
+      "numerical_agreement_ok": true,
+      "partial_shadow_context_ok": false,
+      "passed": true,
+      "taser_shadow_fraction": 0.0,
+      "reference_shadow_fraction": 0.0,
+      "absolute_fraction_difference": 0.0,
+      "taser_rays": 45,
+      "reference_rays": 65536,
+      "terrain_slope_p95_deg": 60.397150274665336,
+      "terrain_relief_p95_p05_m": 227.8914195608436,
+      "receiver_ground_relief_p95_p05_m": 1.2304070695977316,
+      "receiver_selection_strategy": "median_neighbour_obstruction_fallback"
+    }
+  ],
+  "sun_case_coverage": {
+    "complete_sun_case_set": true,
+    "all_cases_pass_core_quality_gates": true,
+    "partial_shadow_case_count": 2,
+    "minimum_partial_shadow_cases_required": 2,
+    "saturated_case_count": 1,
+    "maximum_saturated_cases_allowed": 1,
+    "passed": true
+  },
+  "failures": [],
+  "passed": true,
+  "limitations": [
+    "The tested receiver remains horizontal; this does not validate tilted or terrain-conforming PV receivers.",
+    "The source mesh is a 2.5D first-return DSM surface, not a watertight solid or complete subsurface terrain model.",
+    "A dense uniform ray grid on the same mesh is a numerical reference, not independent observed shadow truth.",
+    "No field shadow photographs, irradiance, electrical power or energy-yield measurements are included.",
+    "Slope metrics are computed from the class-2 ground grid after a 3x3 neighbourhood mean filter.",
+    "One fully unshaded or fully shaded solar direction is allowed as a saturation control; at least two of three directions must have partial shadow."
+  ]
+}

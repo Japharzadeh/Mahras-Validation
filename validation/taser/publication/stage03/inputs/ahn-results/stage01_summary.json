@@ -1,0 +1,10 @@
+{
+  "classification": "REAL_LIDAR_GEOMETRY_NUMERICAL_REFERENCE",
+  "completed_scenes": [
+    "enschede_centre",
+    "enschede_rigtersbleek",
+    "tollebeek_rural"
+  ],
+  "failed_scenes": [],
+  "important_note": "Only completed scenes with JSON records count as executed; download alone is not validation."
+}

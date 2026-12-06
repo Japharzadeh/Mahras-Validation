@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "reference": "independent convex-box projection, convex hull and Sutherland-Hodgman clipping",
+  "secondary_reference": "independent Moller-Trumbore ray-triangle routine; unit tested",
+  "production": "Mahras panel_sample_points and panel_shadow_fraction",
+  "grid_sizes": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    17,
+    21,
+    31
+  ],
+  "units": "metres; local east/north/up",
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "numpy": "2.5.5",
+    "commit": "648deb368c4b1f5c128d1d863f97c4001b3ece66",
+    "run_id": "47586222657"
+  },
+  "cases": [
+    {
+      "case": "partial_strip",
+      "reference_fraction": 0.4000000000000001,
+      "reference_runtime_seconds": 0.0012424210000006042,
+      "mae": 0.05310739229145298,
+      "rmse": 0.07890026029246326,
+      "bias": -0.017405428221367585,
+      "max_absolute_error": 0.20000000000000007,
+      "mean_relative_error": 0.13276848072863245,
+      "finest_grid_fraction": 0.41935483870967744,
+      "finest_grid_absolute_error": 0.019354838709677358
+    },
+    {
+      "case": "behind_receiver",
+      "reference_fraction": 0.0,
+      "reference_runtime_seconds": 0.00022033300001567113,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "max_absolute_error": 0.0,
+      "mean_relative_error": null,
+      "finest_grid_fraction": 0.0,
+      "finest_grid_absolute_error": 0.0
+    },
+    {
+      "case": "full_cover",
+      "reference_fraction": 0.9999999999999999,
+      "reference_runtime_seconds": 0.0003578010000069298,
+      "mae": 1.1102230246251565e-16,
+      "rmse": 1.1102230246251565e-16,
+      "bias": 1.1102230246251565e-16,
+      "max_absolute_error": 1.1102230246251565e-16,
+      "mean_relative_error": 1.1102230246251568e-16,
+      "finest_grid_fraction": 1.0,
+      "finest_grid_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "rotated_wall",
+      "reference_fraction": 0.19999999999999998,
+      "reference_runtime_seconds": 0.0002375150000091253,
+      "mae": 0.042119918875137094,
+      "rmse": 0.05009166070715086,
+      "bias": -0.0002703705739758727,
+      "max_absolute_error": 0.08888888888888888,
+      "mean_relative_error": 0.21059959437568548,
+      "finest_grid_fraction": 0.22580645161290322,
+      "finest_grid_absolute_error": 0.025806451612903236
+    },
+    {
+      "case": "oblique_sun",
+      "reference_fraction": 0.4218260834104916,
+      "reference_runtime_seconds": 0.0002370240000004742,
+      "mae": 0.010835028504058972,
+      "rmse": 0.012063653891397503,
+      "bias": -0.006291549356681872,
+      "max_absolute_error": 0.0181739165895084,
+      "mean_relative_error": 0.025686008832021608,
+      "finest_grid_fraction": 0.41935483870967744,
+      "finest_grid_absolute_error": 0.002471244700814168
+    }
+  ],
+  "limitations": [
+    "Reference is exact only for one planar rectangular receiver and one convex vertical rectangular prism per synthetic case.",
+    "Not surveyed field ground truth; does not validate DEM, arbitrary OBJ, overlapping obstacles, diffuse sky, or turbine motion.",
+    "Relative error is null for zero reference."
+  ]
+}

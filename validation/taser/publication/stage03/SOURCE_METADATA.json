@@ -1,0 +1,72 @@
+{
+  "archive_workflow_run_id": "47228676344",
+  "branch": "feature/solar-structures",
+  "files": [
+    {
+      "path": "raw/STAGE03_COMPARATIVE_ABLATION_REPORT.md",
+      "sha256": "a453ad633c869905b92bb35aa1760ce1f80960da3038b37c7dfe166c023787dc",
+      "size_bytes": 7156
+    },
+    {
+      "path": "raw/stage03_ablation_error_and_rays.svg",
+      "sha256": "19240410899651fcdfda9b0e1805c3e9b040ed6fd967598ed50a6e2d054337e8",
+      "size_bytes": 3166
+    },
+    {
+      "path": "raw/stage03_ablation_summary.csv",
+      "sha256": "bff8bcb847515a6a6c83ad50a6c846b2db9abea836142cd0fa57971bb8ebdbb2",
+      "size_bytes": 25078
+    },
+    {
+      "path": "raw/stage03_budget_comparison.csv",
+      "sha256": "c64a8ef6cd5f251476fa36de2329806dad37a2018ccc565b35051d2ace512e91",
+      "size_bytes": 8945
+    },
+    {
+      "path": "raw/stage03_deterministic_method_measurements.csv",
+      "sha256": "0a692ad9cd6cfc0e2c6248905c78eb7f2c084d760571c6050d0764f59cc4305b",
+      "size_bytes": 353939
+    },
+    {
+      "path": "raw/stage03_mc_budget_error.svg",
+      "sha256": "bc275fdd383209aa4b406148b41bc1fee91967c146e82a423e00291733a7b553",
+      "size_bytes": 2426
+    },
+    {
+      "path": "raw/stage03_method_summary.csv",
+      "sha256": "e4c302ea9b2175b8827a71422b7ff466e799dd6d406eb5c96a2e9b9b025e373b",
+      "size_bytes": 44509
+    },
+    {
+      "path": "raw/stage03_monte_carlo_seed_measurements.csv",
+      "sha256": "25f36322af6fc7acc354883c95aee014a71fd83a051ffd60900256c3d9595cef",
+      "size_bytes": 60623
+    },
+    {
+      "path": "raw/stage03_summary.json",
+      "sha256": "e969e5d59b4088097a23c6d11206e9e498cf4ca7b4d66c151aaec15cad128763",
+      "size_bytes": 215750
+    },
+    {
+      "path": "inputs/ahn-results/stage01_summary.json",
+      "sha256": "c75824d3220fbbe8fa0066b58bc08d05a7fb1ee783476bdc2be52e0c3075644e",
+      "size_bytes": 308
+    },
+    {
+      "path": "inputs/discovery/selection.json",
+      "sha256": "5975b9d75a7f65aa1dba8e814d9195d1fdc6ac7ba8512616d1497125ed1bb30e",
+      "size_bytes": 3698
+    },
+    {
+      "path": "inputs/mountain-results/mountain_stage01_summary.json",
+      "sha256": "da9afd11e90c2b022c2572595846c9679bd9bbcb1704c94f83c220d3f09553f8",
+      "size_bytes": 24867
+    }
+  ],
+  "repository": "Japharzadeh/Mahras",
+  "source_artifact_id": 15761828992,
+  "source_artifact_name": "taser-stage03-comparative-ablation-47162466917",
+  "source_artifact_sha256": "066922e6f1bd86308a414765512eb74975dff9911621477490cea6eaf0398e83",
+  "source_commit": "cebe359f4815c66971d203208841f4cecff35d4c",
+  "source_workflow_run_id": "47162466917"
+}

@@ -1,0 +1,4 @@
+scenario,rows,columns,dx_m,dy_m,solar_altitude_deg,solar_azimuth_deg,reference_shadow_fraction,production_shadow_fraction,agreement,disagreement_fraction,tp,fp,fn,tn
+linear_ridge,25,25,10.0,10.0,20.0,180.0,0.144,0.144,1.0,0.0,90,0,0,535
+gaussian_hill,25,25,10.0,10.0,18.0,90.0,0.0256,0.0256,1.0,0.0,16,0,0,609
+diagonal_ridge,25,25,10.0,15.0,25.0,135.0,0.0656,0.0384,0.9696,0.0304,23,1,18,583

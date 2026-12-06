@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic triangulated DEM terrain; not field validation",
+  "cases": [
+    {
+      "scenario": "linear_ridge",
+      "rows": 25,
+      "columns": 25,
+      "dx_m": 10.0,
+      "dy_m": 10.0,
+      "solar_altitude_deg": 20.0,
+      "solar_azimuth_deg": 180.0,
+      "reference_shadow_fraction": 0.144,
+      "production_shadow_fraction": 0.144,
+      "agreement": 1.0,
+      "disagreement_fraction": 0.0,
+      "tp": 90,
+      "fp": 0,
+      "fn": 0,
+      "tn": 535
+    },
+    {
+      "scenario": "gaussian_hill",
+      "rows": 25,
+      "columns": 25,
+      "dx_m": 10.0,
+      "dy_m": 10.0,
+      "solar_altitude_deg": 18.0,
+      "solar_azimuth_deg": 90.0,
+      "reference_shadow_fraction": 0.0256,
+      "production_shadow_fraction": 0.0256,
+      "agreement": 1.0,
+      "disagreement_fraction": 0.0,
+      "tp": 16,
+      "fp": 0,
+      "fn": 0,
+      "tn": 609
+    },
+    {
+      "scenario": "diagonal_ridge",
+      "rows": 25,
+      "columns": 25,
+      "dx_m": 10.0,
+      "dy_m": 15.0,
+      "solar_altitude_deg": 25.0,
+      "solar_azimuth_deg": 135.0,
+      "reference_shadow_fraction": 0.0656,
+      "production_shadow_fraction": 0.0384,
+      "agreement": 0.9696,
+      "disagreement_fraction": 0.0304,
+      "tp": 23,
+      "fp": 1,
+      "fn": 18,
+      "tn": 583
+    }
+  ],
+  "mean_disagreement_fraction": 0.010133333333333333,
+  "limitations": [
+    "Synthetic DEMs only; no surveyed terrain or independently measured shadow masks.",
+    "Reference triangulates each raster cell with a fixed diagonal and uses scalar ray-triangle tests.",
+    "Finite DEM boundaries truncate terrain horizons; no curvature/refraction or atmospheric effects.",
+    "The production method samples along grid directions at cell-scale intervals and is not expected to match continuous mesh intersections exactly.",
+    "No assessment of Copernicus vertical accuracy, geolocation error, vegetation/buildings, or native-resolution resampling bias."
+  ]
+}

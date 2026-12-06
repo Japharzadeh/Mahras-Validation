@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مقاله پژوهشی TASER درباره تخمین سایه، عدم‌قطعیت و پالایش تطبیقی در سامانه‌های خورشیدی">
+<title>TASER | چارچوب تطبیقی تخمین سایه در سامانه‌های خورشیدی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]'], ['$$','$$']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{--ink:#17212b;--muted:#526170;--line:#dce3e9;--paper:#fff;--bg:#edf1f4;--accent:#176b87;--accent-soft:#e8f3f6;--code:#f4f6f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:2.05;font-size:16px}
+.page{max-width:1120px;margin:36px auto;padding:0 22px}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,70px);box-shadow:0 14px 45px rgba(20,40,55,.07)}
+h1,h2,h3,h4{line-height:1.75;color:#132b3a;font-weight:800}
+h1{font-size:clamp(1.7rem,3.8vw,2.5rem);margin:.1em 0 .7em;border-bottom:3px solid var(--accent);padding-bottom:22px}
+h2{font-size:1.55rem;margin:2.3em 0 1em;padding-right:14px;border-right:4px solid var(--accent)}
+h3{font-size:1.18rem;margin:1.8em 0 .6em;color:#20576b}
+h4{font-size:1.04rem}
+p{margin:.75em 0;text-align:justify}
+strong{font-weight:700}
+a{color:#08688c;text-decoration:none;overflow-wrap:anywhere}
+a:hover{text-decoration:underline}
+ul,ol{padding-right:1.6em}
+li{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+blockquote{border-right:4px solid var(--accent);padding:10px 18px;margin:1.2em 0;background:var(--accent-soft)}
+.table-wrap{overflow-x:auto;margin:1.3em 0}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.92rem;line-height:1.8}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:right;vertical-align:top}
+th{background:#edf5f7;color:#173b4b;font-weight:700}
+tr:nth-child(even) td{background:#fafcfd}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:18px;line-height:1.65;font-size:.88rem}
+code{font-family:Consolas,"Cascadia Code",monospace;background:var(--code);padding:.08em .35em;border-radius:4px}
+pre code{padding:0;background:transparent}
+.math-block{direction:ltr;text-align:center;overflow-x:auto;padding:14px 8px;margin:1.2em 0;background:#fbfcfd;border:1px solid #e8edf1;border-radius:10px}
+.math-inline{direction:ltr;unicode-bidi:isolate}
+.checklist{list-style:"☐  "}
+@media print{body{background:#fff;font-size:11pt}.page{max-width:none;margin:0;padding:0}.article{border:0;box-shadow:none;padding:0;border-radius:0}a{color:inherit;text-decoration:none}h2,h3{break-after:avoid}table,pre{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}}
+@media(max-width:650px){body{font-size:14px}.page{margin:0;padding:0}.article{border-radius:0;padding:20px 16px;border:0}.table-wrap table{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page"><main class="article">
+<h1>TASER: چارچوب تطبیقی آگاه از توپوگرافی برای تخمین سایه، کمّی‌سازی عدم‌قطعیت و پالایش در سامانه‌های خورشیدی</h1>
+<p><strong>عنوان انگلیسی:</strong> TASER: A Terrain-Adaptive Framework for Shadow Estimation, Uncertainty Quantification, and Refinement in Solar Energy Systems</p>
+<p><strong>نام چارچوب:</strong> Terrain-Adaptive Shadow Estimation and Refinement (TASER) <strong>نسخه سند:</strong> ۱٫۲ ـ هم‌راستاسازی مقاله با پیاده‌سازی اجرایی و ممیزی فنی <strong>تاریخ نسخه:</strong> ۳ دسامبر ۲۰۲۶ <strong>نوع مقاله:</strong> پژوهش روش‌شناختی، محاسباتی و پروتکل تجربی قابل بازتولید <strong>وضعیت شواهد:</strong> هسته هندسی نمونه در مهراس پیاده‌سازی و آزمون‌های تحلیلی اولیه در GitHub Actions اجرا شده‌اند؛ اعتبارسنجی مستقل با LiDAR و اندازه‌گیری میدانی برای TASER هنوز انجام نشده است. <strong>نویسنده/وابستگی سازمانی:</strong> در نسخه نهایی ارسالی تکمیل شود.</p>
+<hr>
+<h2>چکیده</h2>
+<h3>چکیده فارسی</h3>
+<p><strong>زمینه و مسئله:</strong> برآورد سایه در سامانه‌های فتوولتائیک به هندسه پنل، موقعیت خورشید، توپوگرافی، ساختمان‌ها، پوشش گیاهی و تفکیک مکانی مدل وابسته است. افزایش یکنواخت تعداد پرتوها یا ریزکردن یکنواخت شبکه، هزینه محاسباتی را بالا می‌برد؛ در مقابل، نمونه‌برداری کم‌تراکم ممکن است مرز سایه‌های باریک، انسدادهای موضعی و تغییرات سریع سایه را از دست بدهد. افزون بر این، خطای ارتفاع، ثبت مکانی و زمان، مستقیماً به عدم‌قطعیت مکان و مساحت سایه منتقل می‌شود. ازاین‌رو یک روش مهندسی قابل اتکا باید هم‌زمان کیفیت هندسی، عدم‌قطعیت ورودی، اهمیت انرژی و هزینه محاسباتی را در نظر بگیرد.</p>
+<p><strong>روش:</strong> در این مقاله چارچوب TASER ارائه می‌شود که زنجیره‌ای از داده‌های ارتفاعی و هندسه موانع، تبدیل مختصات، محاسبه موقعیت خورشید با الگوریتم SPA، رهگیری پرتو در ساختار سه‌بعدی، انتگرال‌گیری روی سطح پنل، پالایش تطبیقی و انتشار عدم‌قطعیت را به هم متصل می‌کند. در نسخه کامل روش، چهار شاخص بی‌بُعد شامل عدم‌قطعیت محلی U، پیچیدگی مرز سایه B، اختلاف برآورد در دو تفکیک D و اهمیت فیزیکی/انرژی I برای اولویت‌بندی سلول‌های محاسباتی استفاده می‌شوند. اولویت نهایی بر اساس کاهش تخمینی خطای کمیت موردنظر به ازای هزینه محاسباتی پیش‌بینی‌شده تعریف می‌شود. برای حفظ صحت فیزیکی، تابش مستقیم، پخشی و بازتابی جداگانه محاسبه می‌شوند؛ انسداد پرتو مستقیم به‌عنوان ضریب کلی کاهش تابش پخشی به‌کار نمی‌رود. اثر سایه جزئی بر توان الکتریکی نیز از برآورد هندسی مستقل نگه داشته شده و به توپولوژی سلول‌ها و دیودهای بای‌پس وابسته است.</p>
+<p><strong>پیاده‌سازی و آزمون:</strong> نمونه اجرایی فعلی، انتگرال‌گیری تطبیقی کسر سایه مستقیم هندسی را برای گیرنده مستطیلی افقی پیاده‌سازی می‌کند. معادله اولویت و محدودیت‌های عمق/تعداد سلول/تعداد نمونه پرتو اصلاح شده‌اند؛ BVH برای هندسه ثابت reuse می‌شود و footprint تصویرشده مانع در حالت از دست‌رفتن تمام نمونه‌های quadrature به‌عنوان cue پالایش به‌کار می‌رود. ۱۷ آزمون هندسی TASER و ۶ آزمون downloader در GitHub Actions ثبت شده‌اند. این نمونه هنوز نسخه کامل TASER نیست و عدم‌قطعیت تصادفی، گیرنده مایل، قرص خورشید، diffuse sky، بازتاب زمین، پوشش نیمه‌شفاف گیاه و مدل الکتریکی پنل را اجرا نمی‌کند.</p>
+<p><strong>اعتبارسنجی و وضعیت نتایج:</strong> پروتکل کامل ارزیابی، مقایسه با روش‌های شبکه یکنواخت و پالایش تک‌معیاره، آزمون حذف مؤلفه‌ها، اعتبارسنجی هندسی با ابرنقاط LiDAR و اعتبارسنجی مستقل تابش با پیرانومتر را مشخص می‌کند. داده‌های فعلی پوشه اعتبارسنجی مهراس عمدتاً مربوط به تابش و تولید PV هستند و نباید به‌عنوان حقیقت مبنای سایه یا داده LiDAR معرفی شوند. در نسخه حاضر هیچ درصد دقت، کاهش خطا، شتاب محاسباتی یا برتری تجربی برای TASER ادعا نمی‌شود.</p>
+<p><strong>نتیجه‌گیری:</strong> TASER یک چارچوب قابل پیاده‌سازی برای تخصیص تطبیقی منابع محاسباتی به نواحی مؤثر بر سایه و انرژی است. ادعای عملکرد نهایی آن منوط به اجرای مجموعه آزمایش‌های مستقل، دسترسی به داده‌های LiDAR با تاریخ برداشت مشخص و مقایسه با سایه‌های مشاهده‌شده یا تابش اندازه‌گیری‌شده است.</p>
+<p><strong>کلیدواژه‌ها:</strong> سایه‌اندازی خورشیدی، توپوگرافی، LiDAR، DEM، DSM، رهگیری پرتو، BVH، پالایش تطبیقی، عدم‌قطعیت، سامانه فتوولتائیک، اعتبارسنجی هندسی، تابش روی صفحه پنل.</p>
+<h3>Abstract</h3>
+<p>Reliable photovoltaic shadow estimation depends on solar position, receiver geometry, terrain, buildings, vegetation, data registration, and spatial discretization. Uniformly increasing ray density is computationally expensive, while coarse sampling may miss narrow shadow boundaries and small obstructions. TASER (Terrain-Adaptive Shadow Estimation and Refinement) is proposed as an integrated workflow combining terrain-aware 3D geometry, solar-position computation, ray-based visibility, adaptive receiver-surface integration, uncertainty propagation, and energy-oriented error control. The full method uses four normalized indicators—local uncertainty U, shadow-boundary complexity B, multi-resolution discrepancy D, and physical or energy importance I—to prioritize refinement according to the estimated reduction in quantity-of-interest error per unit computational cost. Direct, diffuse, and ground-reflected irradiance are treated separately, and geometric shading is not converted linearly into electrical power loss. A deterministic prototype for a horizontal rectangular receiver has been added to the Mahras repository and reuses its BVH ray-tracing implementation. Seven analytical unit tests pass in GitHub Actions. This prototype does not yet implement stochastic terrain uncertainty, solar-disc integration, diffuse-sky visibility, or cell-level electrical mismatch. The manuscript defines a reproducible benchmark suite and a LiDAR/field-validation protocol. No empirical accuracy or speedup is claimed for TASER until independent LiDAR and time-synchronized field measurements have been processed.</p>
+<p><strong>Keywords:</strong> photovoltaic shading; terrain-aware modelling; LiDAR; digital elevation model; ray tracing; bounding volume hierarchy; adaptive refinement; uncertainty quantification; irradiance; validation.</p>
+<hr>
+<h2>۱. مقدمه</h2>
+<p>افزایش استقرار سامانه‌های خورشیدی روی بام، زمین‌های شیب‌دار و محیط‌های شهری باعث شده است که مدل‌های ساده مبتنی بر افق یا سایه‌اندازی دوبعدی برای برخی کاربردهای طراحی کافی نباشند. مانع نزدیک پنل، دیوار، دودکش، برج، درخت، شکست توپوگرافی و اختلاف ارتفاع میان اجزای سایت می‌توانند الگوی سایه‌ای غیرهموار و وابسته به زمان ایجاد کنند. خطای کوچک در ارتفاع یا موقعیت افقی مانع، به‌ویژه در ارتفاع خورشیدی کم، ممکن است به جابه‌جایی قابل ملاحظه مرز سایه منجر شود.</p>
+<p>دو راه‌حل ساده متداول، افزایش یکنواخت تراکم نمونه‌های سطح گیرنده و افزایش یکنواخت تعداد پرتوها هستند. هر دو راه‌حل قابل فهم‌اند، اما الزاماً اقتصادی نیستند: بخش بزرگی از سطح پنل ممکن است در یک بازه زمانی بدون سایه و از نظر هندسی هموار باشد، در حالی که یک نوار باریک نزدیک مرز سایه یا یک انسداد کوچک می‌تواند سهم بزرگی از خطای مساحت یا انرژی را ایجاد کند. تخصیص یکنواخت محاسبات، منابع را به نقاط کم‌اهمیت نیز اختصاص می‌دهد.</p>
+<p>از سوی دیگر، داده هندسی قطعی نیست. DEM حاصل از LiDAR دارای خطای اندازه‌گیری و درون‌یابی است؛ ثبت افقی ابرنقاط، تبدیل دستگاه مختصات، انتخاب datum ارتفاعی، طبقه‌بندی زمین و ساختمان، مدل‌سازی تاج درخت و زمان‌سنجی داده‌های هواشناسی نیز عدم‌قطعیت وارد می‌کنند. این خطاها مستقل و سفید نیستند؛ خطاهای ارتفاعی و ثبتی غالباً هم‌بستگی مکانی دارند. در نتیجه، گزارش یک نقشه سایه قطعی بدون توصیف عدم‌قطعیت می‌تواند اطمینان کاذب ایجاد کند.</p>
+<p>چارچوب TASER برای حل این مسئله به‌عنوان یک روش ترکیبی طراحی می‌شود. هدف آن صرفاً سریع‌ترکردن رهگیری پرتو نیست؛ هدف، تعیین این است که کدام بخش از سطح گیرنده یا هندسه باید با توجه به عدم‌قطعیت، پیچیدگی مرز، اختلاف چندتفکیکی و اهمیت فیزیکی/انرژی دقیق‌تر محاسبه شود. کمیت هدف (Quantity of Interest; QoI) می‌تواند مساحت سایه، کسر تابش مستقیم عبوری، انرژی روزانه یا سالانه، یا یک شاخص مرتبط با طراحی آرایه باشد.</p>
+<h3>۱ـ۱. پرسش‌های پژوهش</h3>
+<p>این مقاله پنج پرسش اصلی را دنبال می‌کند:</p>
+<ol><li>آیا پالایش موضعی مبتنی بر شاخص‌های U، B، D و I می‌تواند برای یک بودجه پرتو ثابت، خطای مساحت سایه یا انرژی را نسبت به نمونه‌برداری یکنواخت کاهش دهد؟</li><li>آیا انتشار عدم‌قطعیت ارتفاع، ثبت افقی، زمان و موانع می‌تواند احتمال سایه را با پوشش آماری کالیبره‌شده ارائه کند؟</li><li>حساسیت روش به تراکم نقاط LiDAR، تفکیک DEM/DSM، ارتفاع خورشید، نوع عارضه و کیفیت ثبت مکانی چگونه تغییر می‌کند؟</li><li>آیا اولویت‌بندی مبتنی بر QoI انرژی، نسبت به پالایش صرفاً هندسی، خطای انرژی را با هزینه محاسباتی کمتر کاهش می‌دهد؟</li><li>آیا یافته‌های هندسی در صحنه‌های تحلیلی به سایت‌های واقعی با توپوگرافی، ساختمان و پوشش گیاهی قابل انتقال‌اند؟</li></ol>
+<h3>۱ـ۲. سهم و مرز ادعای نوآوری</h3>
+<p>رهگیری پرتو، ساختار BVH، شبکه تطبیقی و استفاده از LiDAR به‌تنهایی نوآوری این مقاله محسوب نمی‌شوند. پیش‌تر مدل‌های سه‌بعدی تابش خورشیدی با مش تطبیقی، توپوگرافی پیچیده، ساختمان و داده LiDAR توسعه و با پیرانومتر ارزیابی شده‌اند؛ نمونه شاخص آن MAPSol است [1]. بنابراین ادعای متمایز TASER باید دقیق‌تر و محدودتر باشد:</p>
+<ul><li>تعریف یک امتیاز پالایش ترکیبی و قابل ممیزی که عدم‌قطعیت، پیچیدگی مرز، اختلاف چندتفکیکی و حساسیت QoI را کنار هم قرار می‌دهد؛</li><li>اولویت‌بندی پالایش بر مبنای کاهش تخمینی خطای QoI به ازای هزینه واقعی محاسباتی، نه صرفاً خطای هندسی سطح؛</li><li>جداسازی صریح عدم‌قطعیت داده و مدل از خطای نمونه‌برداری عددی؛</li><li>تعریف پروتکل اعتبارسنجی سه‌سطحی: حقیقت مبنای تحلیلی، هندسه LiDAR و مشاهده میدانی زمان‌مند؛</li><li>اتصال خروجی هندسی پنل به محاسبه تابش مستقیم، پخشی، بازتابی و سپس مدل الکتریکی مستقل.</li></ul>
+<p>این سهم‌ها باید در آزمایش مستقل سنجیده شوند و تا پیش از آن، فرضیه روش‌شناختی تلقی می‌شوند، نه اثبات برتری.</p>
+<hr>
+<h2>۲. دامنه، واحد تحلیل و مفروضات</h2>
+<h3>۲ـ۱. واحدهای تحلیل</h3>
+<p>TASER در چهار مقیاس قابل استفاده تعریف می‌شود:</p>
+<ul><li><strong>نقطه یا نمونه سطحی:</strong> آزمون دید خورشید و عبور/انسداد پرتو؛</li><li><strong>سلول محاسباتی:</strong> بخش مستطیلی یا مثلثی از سطح گیرنده که انتگرال‌گیری روی آن انجام می‌شود؛</li><li><strong>پنل یا زیرآرایه:</strong> تجمیع کسر سایه و تابش مؤثر در سطح ماژول یا مجموعه ماژول‌ها؛</li><li><strong>سامانه PV:</strong> تجمیع زمانی تابش، دما و پاسخ الکتریکی برای محاسبه انرژی و عدم‌قطعیت عملکرد.</li></ul>
+<h3>۲ـ۲. تفکیک مدل‌ها</h3>
+<p>سه نوع هندسه باید از هم جدا باشند:</p>
+<ol><li><strong>سطح زمین پایه:</strong> از DTM/DEM یا TIN مشتق‌شده از نقاط طبقه‌بندی‌شده زمین؛</li><li><strong>مانع و سطح بالای عوارض:</strong> از DSM، مش ساختمان، مدل سه‌بعدی یا نقاط غیرزمینی LiDAR؛</li><li><strong>سطح گیرنده:</strong> هندسه واقعی پنل یا سطحی که تابش روی آن انتگرال‌گیری می‌شود.</li></ol>
+<p>اگر ساختمان در DSM به‌صورت سطح بسته وجود دارد و همان ساختمان مجدداً به‌صورت منشور اکسترودشده وارد صحنه شود، انسداد دو بار شمرده می‌شود. در نتیجه، هر عارضه باید شناسه، نوع هندسه، منبع ارتفاع و سیاست جلوگیری از خودسایه‌اندازی مشخص داشته باشد.</p>
+<h3>۲ـ۳. مفروضات نسخه پایه</h3>
+<p>نسخه پایه برای هندسه‌های صلب، کدر و ثابت در بازه زمانی شبیه‌سازی تعریف می‌شود. توسعه‌های جداگانه برای موارد زیر در نظر گرفته می‌شوند:</p>
+<ul><li>عبور جزئی نور از تاج درخت و پوشش نیمه‌شفاف؛</li><li>تغییر شکل یا حرکت موانع؛</li><li>ابر و شرایط آسمان متغیر؛</li><li>بازتاب چندگانه میان سطوح؛</li><li>پراکندگی طیفی و پاسخ طیفی پنل؛</li><li>مدل الکتریکی سلول و دیود بای‌پس.</li></ul>
+<p>فرض کدر بودن نباید برای درخت یا سازه‌های مشبک بدون توضیح به کار رود. در مدل پوشش گیاهی، ضریب عبور باید مستقل از انسداد هندسی صلب تعریف شود.</p>
+<hr>
+<h2>۳. پیشینه و جایگاه علمی</h2>
+<h3>۳ـ۱. مدل‌های سه‌بعدی تطبیقی تابش</h3>
+<p>Rodríguez و همکاران مدل MAPSol را برای محاسبه تابش مستقیم، پخشی و بازتابی در مقیاس محلی توسعه دادند. این مدل از مش تطبیقی متناسب با ناهمواری و عوارض، داده ارتفاعی با تفکیک بالا و سایه ساختمان‌ها استفاده می‌کند و با داده پیرانومتر ارزیابی شده است [1]. مقاله MAPSol نشان می‌دهد که استفاده از مش مناسب می‌تواند تعداد عناصر محاسباتی را بدون تغییر محسوس مقدار تابش در محل ابزار اندازه‌گیری کاهش دهد. این پژوهش، سابقه‌ای مهم برای هر ادعای مرتبط با مش تطبیقی و LiDAR در مدل تابش است.</p>
+<p>تفاوت موردنظر TASER با چنین رویکردهایی، تمرکز بر <strong>اولویت پالایش روی سطح دریافت‌کننده و QoI انرژی با انتشار عدم‌قطعیت هندسه</strong> است. این تفاوت صرفاً با تعریف الگوریتم اثبات نمی‌شود و باید با آزمون حذف مؤلفه‌ها و مقایسه هم‌بودجه نشان داده شود.</p>
+<h3>۳ـ۲. موقعیت خورشید</h3>
+<p>الگوریتم Solar Position Algorithm (SPA) ارائه‌شده توسط Reda و Andreas برای محاسبات کاربردی تابش خورشیدی مرجع مناسبی است. NREL برای نسخه منتشرشده، عدم‌قطعیت زاویه‌ای حدود <span class="math-inline">\(0.0003^\circ\)</span> را گزارش می‌کند [2,3]. کد فعلی موقعیت خورشید در مهراس از معادلات ساده‌شده NOAA استفاده می‌کند و در مستندات خود آن را جایگزین SPA برای کاربردهای مترولوژیک نمی‌داند. بنابراین مقاله، SPA را به‌عنوان مسیر مرجع پژوهشی تعریف می‌کند و استفاده از SPA در کد جاری را تا زمان پیاده‌سازی و آزمون مستقل ادعا نمی‌کند.</p>
+<h3>۳ـ۳. داده ارتفاعی و LiDAR</h3>
+<p>کیفیت ابرنقاط فقط با تعداد نقاط توصیف نمی‌شود. دقت عمودی، تراکم، فاصله پالس، طبقه‌بندی، زاویه اسکن، پوشش گیاهی، هم‌پوشانی نوارها و datum ارتفاعی، همگی در ساخت سطح سه‌بعدی اثر دارند. استاندارد 3DEP سازمان USGS کیفیت‌های مختلف داده LiDAR را با معیارهایی مانند RMSE ارتفاعی، تراکم پالس و اندازه سلول DEM تفکیک می‌کند [4]. عدم‌قطعیت DEM نیز به ناهمواری و چگالی نقاط وابسته است؛ Bui و Glennie روش‌هایی برای برآورد عدم‌قطعیت DEMهای شبکه‌ای‌شده از LiDAR ارائه کرده‌اند [5].</p>
+<h3>۳ـ۴. پالایش تطبیقی و رهگیری پرتو</h3>
+<p>پالایش تطبیقی محلی از ادبیات روش‌های عددی و پردازش هندسه سه‌بعدی الهام می‌گیرد. Berger و Oliger از مراجع کلاسیک پالایش موضعی شبکه هستند [6]. در رهگیری پرتو، آزمون برخورد پرتو و مثلث Möller–Trumbore یک روش استاندارد و کم‌هزینه برای ارزیابی تقاطع است [7]. ساختارهای Bounding Volume Hierarchy (BVH) با حذف بخش‌های غیرمرتبط هندسه، تعداد تقاطع‌های دقیق موردنیاز را کاهش می‌دهند. نسخه مهراس از BVH و آزمون Möller–Trumbore برای هندسه مثلثی استفاده می‌کند.</p>
+<h3>۳ـ۵. تابش پخشی و پاسخ الکتریکی</h3>
+<p>مدل‌های همسانگرد، Hay–Davies، Reindl و Perez برای تبدیل مؤلفه‌های تابش به سطح مایل توسعه یافته‌اند [8–11]. مدل تابش پخشی باید زاویه دید آسمان و توزیع روشنایی را لحاظ کند؛ به‌کارگیری مستقیم ماسک سایه خورشید برای کل DHI از نظر فیزیکی صحیح نیست. در سطح الکتریکی نیز سایه جزئی ممکن است موجب عدم تطابق سلول‌ها و فعال‌شدن دیودهای بای‌پس شود. مطالعات Quaschning و Hanitsch و نیز Bishop مبانی مهمی برای مدل‌سازی پاسخ الکتریکی در شرایط سایه جزئی فراهم می‌کنند [12,13].</p>
+<hr>
+<h2>۴. نمادگذاری</h2>
+<div class="table-wrap"><table><thead><tr><th>نماد</th><th>تعریف</th><th>واحد</th></tr></thead><tbody><tr><td><span class="math-inline">\(\mathbf{s}\)</span></td><td>بردار یکه از گیرنده به سمت خورشید</td><td>بدون واحد</td></tr><tr><td><span class="math-inline">\(A_s\)</span></td><td>آزیموت خورشید، ساعت‌گرد از شمال</td><td>درجه یا رادیان</td></tr><tr><td><span class="math-inline">\(h_s\)</span></td><td>ارتفاع زاویه‌ای خورشید</td><td>درجه یا رادیان</td></tr><tr><td><span class="math-inline">\(\theta_z\)</span></td><td>زاویه سمت‌الرأس خورشید</td><td>درجه یا رادیان</td></tr><tr><td><span class="math-inline">\(\mathbf{n}\)</span></td><td>بردار نرمال یکه سطح پنل</td><td>بدون واحد</td></tr><tr><td><span class="math-inline">\(P_j\)</span></td><td>دامنه سطحی پنل یا گیرنده j</td><td>مترمربع</td></tr><tr><td><span class="math-inline">\(A_j\)</span></td><td>مساحت پنل j</td><td>مترمربع</td></tr><tr><td><span class="math-inline">\(V(\mathbf{x},\omega)\)</span></td><td>تابع دید پرتو در نقطه x و جهت ω</td><td>صفر یا یک</td></tr><tr><td><span class="math-inline">\(T(\mathbf{x},\omega)\)</span></td><td>عبور مؤثر در مسیر پرتو</td><td>بین صفر و یک</td></tr><tr><td><span class="math-inline">\(f_{\mathrm{sh}}\)</span></td><td>کسر مساحت سایه‌گرفته</td><td>بین صفر و یک</td></tr><tr><td><span class="math-inline">\(DNI,DHI,GHI\)</span></td><td>تابش مستقیم عمود، پخشی افقی و کل افقی</td><td>W/m²</td></tr><tr><td><span class="math-inline">\(G_{\mathrm{POA}}\)</span></td><td>تابش کل روی صفحه پنل</td><td>W/m²</td></tr><tr><td><span class="math-inline">\(U_C\)</span></td><td>شاخص عدم‌قطعیت سلول محاسباتی C</td><td>بی‌بُعد</td></tr><tr><td><span class="math-inline">\(B_C\)</span></td><td>شاخص پیچیدگی مرز سایه</td><td>بی‌بُعد</td></tr><tr><td><span class="math-inline">\(D_C\)</span></td><td>شاخص اختلاف چندتفکیکی</td><td>بی‌بُعد</td></tr><tr><td><span class="math-inline">\(I_C\)</span></td><td>شاخص اهمیت فیزیکی/انرژی</td><td>بی‌بُعد</td></tr><tr><td><span class="math-inline">\(Q\)</span></td><td>کمیت هدف، مانند انرژی یا مساحت سایه</td><td>وابسته به تعریف</td></tr><tr><td><span class="math-inline">\(\Pi_C\)</span></td><td>اولویت پالایش سلول C</td><td>QoI بر واحد هزینه</td></tr></tbody></table></div>
+<hr>
+<h2>۵. مبانی هندسی و فیزیکی</h2>
+<h3>۵ـ۱. دستگاه مختصات و ثبت مکانی</h3>
+<p>برای هر سایت یک دستگاه مختصات متریک محلی تعریف می‌شود. در تحلیل محلی می‌توان از دستگاه East–North–Up (ENU) استفاده کرد:</p>
+<ul><li>محور x: شرق؛</li><li>محور y: شمال؛</li><li>محور z: بالا.</li></ul>
+<p>اگر داده‌ها در UTM یا دستگاه تصویرشده دیگری باشند، تبدیل مختصات باید با EPSG افقی و datum عمودی مستند انجام شود. مختصات افقی تصویرشده و ارتفاع ارتومتریک یا بیضوی نباید بدون تبدیل مناسب مخلوط شوند.</p>
+<p>آزیموت خورشید در SPA نسبت به شمال حقیقی تعریف می‌شود، اما هندسه محلی UTM نسبت به شمال شبکه است. بنابراین همگرایی نصف‌النهاری یا grid convergence باید لحاظ شود. برای منطقه کوچک می‌توان از تقریب محلی همگرایی استفاده کرد، ولی برای منطقه وسیع باید تبدیل مختصات و جهت‌ها با یک کتابخانه ژئودتیک معتبر انجام شود. در هر خروجی باید مشخص باشد آزیموت نسبت به شمال حقیقی است یا شمال شبکه.</p>
+<h3>۵ـ۲. بردار خورشید در ENU</h3>
+<p>با آزیموت <span class="math-inline">\(A_s\)</span> ساعت‌گرد از شمال حقیقی و ارتفاع خورشید <span class="math-inline">\(h_s\)</span>، بردار یکه به سمت خورشید در دستگاه ENU برابر است با:</p>
+<div class="math-block">\[
+\mathbf{s}=
+\begin{bmatrix}
+\cos h_s\sin A_s\\
+\cos h_s\cos A_s\\
+\sin h_s
+\end{bmatrix}
+\]</div>
+<p>که در آن تمام زاویه‌ها هنگام محاسبه به رادیان تبدیل می‌شوند. زاویه سمت‌الرأس برابر <span class="math-inline">\(\theta_z=90^\circ-h_s\)</span> است.</p>
+<p>برای هر timestamp، ورودی‌های SPA باید شامل تاریخ و ساعت UTC، مختصات جغرافیایی، اختلاف UT1 در صورت دسترس، فشار، دما و پارامترهای لازم برای شکست جوی باشد. برای هندسه سایه باید روشن شود که ارتفاع ظاهری یا هندسی خورشید استفاده شده است. در شرایطی که شکست جوی اهمیت دارد، یک قرارداد واحد باید در همه روش‌های مرجع اعمال شود.</p>
+<h3>۵ـ۳. پارامتردهی سطح پنل</h3>
+<p>یک سطح مستطیلی پنل با نقطه مرجع <span class="math-inline">\(\mathbf{p}_j\)</span>، بردارهای لبه <span class="math-inline">\(\mathbf{e}_{1,j}\)</span> و <span class="math-inline">\(\mathbf{e}_{2,j}\)</span> به شکل زیر پارامتردهی می‌شود:</p>
+<div class="math-block">\[
+\mathbf{x}_j(u,v)=
+\mathbf{p}_j+u\mathbf{e}_{1,j}+v\mathbf{e}_{2,j},
+\qquad (u,v)\in[-1/2,1/2]^2
+\]</div>
+<p>ژاکوبین سطحی آن برابر است با:</p>
+<div class="math-block">\[
+J_j=\|\mathbf{e}_{1,j}\times\mathbf{e}_{2,j}\|
+\]</div>
+<p>و در نتیجه:</p>
+<div class="math-block">\[
+A_j=\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}J_j\,du\,dv
+\]</div>
+<p>برای پنل مسطح، <span class="math-inline">\(J_j\)</span> ثابت است و مساحت برابر حاصل‌ضرب طول دو بردار لبه خواهد بود. برای پنل خمیده یا سطح مثلث‌بندی‌شده، انتگرال روی قطعات سطحی یا مثلث‌ها محاسبه می‌شود.</p>
+<p>بردار نرمال یکه پنل:</p>
+<div class="math-block">\[
+\mathbf{n}_j=
+\frac{\mathbf{e}_{1,j}\times\mathbf{e}_{2,j}}
+{\|\mathbf{e}_{1,j}\times\mathbf{e}_{2,j}\|}
+\]</div>
+<p>است. جهت نرمال باید با سمت فعال ماژول منطبق باشد.</p>
+<h3>۵ـ۴. آزمون انسداد پرتو</h3>
+<p>برای نقطه <span class="math-inline">\(\mathbf{x}\)</span> روی پنل، پرتو رو به خورشید به صورت زیر نوشته می‌شود:</p>
+<div class="math-block">\[
+\mathbf{r}(\lambda)=\mathbf{x}+\lambda\mathbf{s},
+\qquad \lambda\in(\epsilon,d_{\max}]
+\]</div>
+<p>که <span class="math-inline">\(\epsilon\)</span> جابه‌جایی عددی کوچک برای جلوگیری از برخورد خودی و <span class="math-inline">\(d_{\max}\)</span> بیشینه فاصله جست‌وجو است. تابع دید کدر به صورت زیر تعریف می‌شود:</p>
+<div class="math-block">\[
+V(\mathbf{x},\mathbf{s})=
+\begin{cases}
+1, &amp; \text{اگر هیچ تقاطع معتبر با مانع وجود نداشته باشد}\\
+0, &amp; \text{اگر حداقل یک تقاطع معتبر وجود داشته باشد}
+\end{cases}
+\]</div>
+<p>هر تقاطع فقط در صورتی معتبر است که فاصله آن در بازه <span class="math-inline">\((\epsilon,d_{\max}]\)</span> باشد، مختصات آن متناهی باشد و آزمون مختصات باری‌سنتر داخل مثلث برقرار بماند.</p>
+<p>برای هندسه مثلثی، آزمون Möller–Trumbore با ساختار BVH استفاده می‌شود. آزمون AABB ابتدا زیرحجم‌های نامرتبط را کنار می‌گذارد و سپس آزمون دقیق پرتو–مثلث روی برگ‌های BVH اجرا می‌شود [7]. برای کارایی، BVH باید برای هندسه ثابت یک‌بار ساخته و بین timestampها بازیابی شود. اگر صحنه تغییر نکند، ساخت مجدد BVH در هر پرتو یا هر timestamp هزینه غیرضروری ایجاد می‌کند.</p>
+<p><strong>قواعد جلوگیری از خودسایه‌اندازی:</strong></p>
+<ol><li>سطح دریافت‌کننده نباید به‌عنوان مانع خودش در آزمون دید وارد شود.</li><li>حذف کل ساختمان میزبان پنل ممنوع است؛ لبه سقف، جان‌پناه، دودکش یا عارضه مستقل همان بام ممکن است واقعاً سایه ایجاد کند.</li><li>به‌جای حذف کلی میزبان، باید سطح برخوردکننده‌ای که صرفاً سطح دریافت‌کننده است با شناسه و هندسه دقیق مستثنا شود.</li><li>مقدار <span class="math-inline">\(\epsilon\)</span> باید متناسب با مقیاس مدل و تلرانس شناور انتخاب شود؛ مقدار بسیار بزرگ می‌تواند موانع نزدیک را از دست بدهد.</li></ol>
+<h3>۵ـ۵. سایه نقطه‌ای و اندازه زاویه‌ای قرص خورشید</h3>
+<p>مدل نقطه خورشید یک تقریب متداول و سریع است. با این حال، خورشید دارای اندازه زاویه‌ای محدود است و در مرز سایه می‌تواند ناحیه نیم‌سایه ایجاد شود. در حالت دقیق‌تر، قرص خورشید با مجموعه‌ای از جهت‌ها <span class="math-inline">\(\mathbf{s}_\ell\)</span> و وزن‌های <span class="math-inline">\(w_\ell\)</span> تقریب زده می‌شود:</p>
+<div class="math-block">\[
+\sum_{\ell=1}^{L}w_\ell=1,\qquad w_\ell\ge 0
+\]</div>
+<p>زاویه نیم‌قطر ظاهری خورشید در مرتبه حدود <span class="math-inline">\(0.266^\circ\)</span> است و مقدار دقیق باید با فاصله زمین–خورشید تغییر کند. عبور مستقیم در نقطه سطحی برابر است با:</p>
+<div class="math-block">\[
+T_b(\mathbf{x},t)=
+\sum_{\ell=1}^{L}w_\ell
+V(\mathbf{x},\mathbf{s}_\ell(t))
+\]</div>
+<p>در حد <span class="math-inline">\(L=1\)</span>، مدل به تقریب نقطه‌ای بازمی‌گردد. افزایش L هزینه را زیاد می‌کند؛ بنابراین قرص خورشید می‌تواند فقط در سلول‌های نزدیک مرز سایه یا هنگام ارزیابی نیم‌سایه فعال شود.</p>
+<h3>۵ـ۶. کسر سایه و تابش مستقیم روی پنل</h3>
+<p>کسر مساحت سایه‌گرفته برای پنل j در زمان t:</p>
+<div class="math-block">\[
+f_{\mathrm{sh},j}(t)=
+1-\frac{1}{A_j}
+\int_{P_j}T_b(\mathbf{x},t)\,dA
+\]</div>
+<p>این کمیت، سهم هندسی سطحی است و لزوماً با سهم کاهش انرژی برابر نیست. در سطح مایل، زاویه برخورد پرتو اهمیت دارد. تابش مستقیم مؤثر روی صفحه پنل:</p>
+<div class="math-block">\[
+G_{b,j}(t)=
+\frac{DNI(t)}{A_j}
+\int_{P_j}
+\sum_{\ell=1}^{L}
+w_\ell
+V(\mathbf{x},\mathbf{s}_\ell)
+\max(0,\mathbf{n}_j\cdot\mathbf{s}_\ell)
+\,dA
+\]</div>
+<p>و تابش مستقیم بدون مانع:</p>
+<div class="math-block">\[
+G_{b,j}^{0}(t)=
+DNI(t)\sum_{\ell=1}^{L}
+w_\ell\max(0,\mathbf{n}_j\cdot\mathbf{s}_\ell)
+\]</div>
+<p>است. کسر کاهش مستقیم انرژی‌وزن‌دار، در صورتی که مخرج مثبت باشد، از رابطه زیر به دست می‌آید:</p>
+<div class="math-block">\[
+f_{b,\mathrm{loss},j}(t)=
+1-\frac{G_{b,j}(t)}{G_{b,j}^{0}(t)}
+\]</div>
+<p>بنابراین گزارش باید بین «کسر مساحت سایه‌گرفته» و «کسر کاهش تابش مستقیم» تفکیک قائل شود.</p>
+<h3>۵ـ۷. تابش پخشی با میدان دید آسمان</h3>
+<p>تابش پخشی از کل نیم‌کره آسمان وارد سطح می‌شود و به یک جهت خورشید محدود نیست. برای نرمال پنل <span class="math-inline">\(\mathbf n\)</span>، میدان دید محلی آسمان <span class="math-inline">\(V_{\mathrm{sky}}(\mathbf{x},\omega)\)</span> و تابندگی آسمان <span class="math-inline">\(L_{\mathrm{sky}}(\omega,t)\)</span>، داریم:</p>
+<div class="math-block">\[
+G_d(\mathbf{x},t)=
+\int_{\Omega^+}
+L_{\mathrm{sky}}(\omega,t)
+V_{\mathrm{sky}}(\mathbf{x},\omega)
+\max(0,\mathbf n\cdot\omega)
+\,d\omega
+\]</div>
+<p>در حالت آسمان همسانگرد، بدون مانع و برای پنل با شیب <span class="math-inline">\(\beta\)</span>:</p>
+<div class="math-block">\[
+G_{d,\mathrm{iso}}=
+DHI\frac{1+\cos\beta}{2}
+\]</div>
+<p>اما با وجود مانع، میدان دید آسمان باید برای جهت‌های مختلف ارزیابی شود. ضرب‌کردن این مقدار در <span class="math-inline">\(1-f_{\mathrm{sh}}\)</span> یا در ماسک مستقیم خورشید، یک تقریب فیزیکی نادرست برای بسیاری از صحنه‌هاست؛ زیرا مانعی که قرص خورشید را می‌پوشاند، الزاماً کل نیم‌کره آسمان را مسدود نمی‌کند.</p>
+<p>برای محاسبه عددی، نیم‌کره آسمان به قطاع‌های زاویه‌ای تقسیم می‌شود یا از نمونه‌برداری شبه‌تصادفی/تطبیقی روی نیم‌کره استفاده می‌شود. وزن‌دهی باید شامل ضریب <span class="math-inline">\(\max(0,\mathbf n\cdot\omega)\)</span> باشد. در مدل‌های پیشرفته‌تر، توزیع روشنایی آسمان مانند Perez یا مدل‌های ابرپوشی نیز به‌کار می‌رود [8].</p>
+<h3>۵ـ۸. تابش بازتابی از زمین</h3>
+<p>برای سطح زمین با آلبدو <span class="math-inline">\(\rho_g\)</span> و تابندگی بازتابی <span class="math-inline">\(L_g\)</span>، رابطه عمومی:</p>
+<div class="math-block">\[
+G_r(\mathbf{x},t)=
+\int_{\Omega^-}
+L_g(\omega,t)
+V_g(\mathbf{x},\omega)
+\max(0,\mathbf n\cdot\omega)
+\,d\omega
+\]</div>
+<p>است. در تقریب لامبرتی یکنواخت و بدون انسداد:</p>
+<div class="math-block">\[
+G_{r,\mathrm{iso}}=
+\rho_g GHI\frac{1-\cos\beta}{2}
+\]</div>
+<p>است. اگر ساختمان، دیوار یا مانع زمینی بخشی از نیم‌کره پایین را بپوشاند، میدان دید زمین باید جداگانه ارزیابی شود. بازتاب چندگانه بین ساختمان‌ها و پنل‌ها در نسخه پایه لحاظ نمی‌شود و باید به‌عنوان توسعه معرفی گردد.</p>
+<h3>۵ـ۹. تابش کل روی صفحه و انرژی</h3>
+<p>تابش کل صفحه:</p>
+<div class="math-block">\[
+G_{\mathrm{POA}}(t)=G_b(t)+G_d(t)+G_r(t)
+\]</div>
+<p>و انرژی تابشی در بازه زمانی:</p>
+<div class="math-block">\[
+E_{\mathrm{POA}}=
+\sum_{k=1}^{N_t}
+G_{\mathrm{POA}}(t_k)\Delta t_k
+\]</div>
+<p>است. اگر G برحسب W/m² و <span class="math-inline">\(\Delta t\)</span> برحسب ساعت باشد، واحد انرژی Wh/m² خواهد بود. برای مقایسه سالانه باید زمان محلی، UTC، مرکز یا ابتدا/انتهای بازه اندازه‌گیری و تغییر ساعت تابستانی به‌صورت یکنواخت مدیریت شود.</p>
+<h3>۵ـ۱۰. پوشش گیاهی نیمه‌شفاف</h3>
+<p>برای یک مسیر عبور از تاج درخت یا لایه نیمه‌شفاف، می‌توان عبور را با مدل Beer–Lambert تقریب زد:</p>
+<div class="math-block">\[
+T_v(\mathbf{x},\omega)=
+\exp[-\kappa(\omega)L_{\mathrm{path}}(\mathbf{x},\omega)]
+\]</div>
+<p>که در آن <span class="math-inline">\(\kappa\)</span> ضریب تضعیف و <span class="math-inline">\(L_{\mathrm{path}}\)</span> طول مسیر داخل پوشش است. اگر چند لایه پوشش وجود داشته باشد، عبور مؤثر حاصل‌ضرب عبور لایه‌هاست. این مدل باید با اندازه‌گیری یا پارامترهای پوشش گیاهی کالیبره شود؛ مدل درخت به‌شکل منشور کدر برای همه گونه‌ها و همه فصل‌ها قابل تعمیم نیست.</p>
+<hr>
+<h2>۶. کمّی‌سازی عدم‌قطعیت</h2>
+<h3>۶ـ۱. بردار ورودی تصادفی</h3>
+<p>پارامترهای تصادفی TASER را می‌توان در بردار زیر گردآوری کرد:</p>
+<div class="math-block">\[
+\boldsymbol{\theta}=
+[
+Z_{\mathrm{DEM}},
+\Delta x,\Delta y,\Delta z,
+\boldsymbol{\theta}_{\mathrm{mesh}},
+\boldsymbol{\theta}_{\mathrm{veg}},
+A_s,h_s,
+DNI,DHI,GHI,\rho_g,
+\Delta t
+]
+\]</div>
+<p>اجزای آن شامل ارتفاع زمین، خطای ثبت افقی و عمودی، پارامترهای مش، تضعیف پوشش گیاهی، موقعیت خورشید، تابش، آلبدو و خطای زمان است.</p>
+<h3>۶ـ۲. هم‌بستگی مکانی خطای ارتفاع</h3>
+<p>فرض نویز مستقل برای هر سلول DEM غالباً مناسب نیست. یک مدل هم‌بسته را می‌توان به صورت زیر تعریف کرد:</p>
+<div class="math-block">\[
+\epsilon_z(\mathbf{x})\sim\mathcal{GP}(0,C_z)
+\]</div>
+<p>با کوواریانس:</p>
+<div class="math-block">\[
+C_z(\mathbf{x},\mathbf{x}')=
+\sigma_z^2
+\rho(\|\mathbf{x}-\mathbf{x}'\|;\ell,\nu)
+\]</div>
+<p>که در آن <span class="math-inline">\(\sigma_z\)</span> انحراف معیار ارتفاع، <span class="math-inline">\(\ell\)</span> طول هم‌بستگی و <span class="math-inline">\(\nu\)</span> پارامتر شکل تابع هم‌بستگی است. تابع نمایی یا Matérn نمونه‌هایی از انتخاب‌های ممکن‌اند. پارامترها باید از اختلاف با نقاط کنترل مستقل، مشخصات برداشت یا نیم‌واریوگرام استخراج شوند. افزودن نویز مستقل به تک‌سلول‌ها می‌تواند ساختار خطا را نادرست بازنمایی کند.</p>
+<h3>۶ـ۳. خطای ثبت افقی و عمودی</h3>
+<p>خطای ثبت می‌تواند به صورت تبدیل کوچک انتقال/چرخش مدل شود:</p>
+<div class="math-block">\[
+\mathbf{x}'=
+R(\delta\psi)\mathbf{x}+
+[\delta x,\delta y,\delta z]^T
+\]</div>
+<p>که <span class="math-inline">\(\delta x,\delta y,\delta z,\delta\psi\)</span> متغیرهای تصادفی‌اند. توزیع این متغیرها باید با نقاط کنترل یا گزارش ثبت ابرنقاط تنظیم شود.</p>
+<h3>۶ـ۴. انتشار عدم‌قطعیت با Monte Carlo</h3>
+<p>برای <span class="math-inline">\(m=1,\ldots,M\)</span>، یک نمونه از توزیع مشترک ورودی استخراج و مدل هندسی اجرا می‌شود:</p>
+<div class="math-block">\[
+Q^{(m)}=f(\boldsymbol{\theta}^{(m)})
+\]</div>
+<p>میانگین و واریانس نمونه‌ای:</p>
+<div class="math-block">\[
+\bar Q=\frac1M\sum_{m=1}^{M}Q^{(m)}
+\]</div>
+<div class="math-block">\[
+s_Q^2=
+\frac{1}{M-1}
+\sum_{m=1}^{M}
+(Q^{(m)}-\bar Q)^2
+\]</div>
+<p>برای احتمال سایه در یک نقطه:</p>
+<div class="math-block">\[
+\hat p_{\mathrm{sh}}(\mathbf{x},t)=
+\frac1M\sum_{m=1}^{M}
+\mathbb{1}\{V^{(m)}(\mathbf{x},t)=0\}
+\]</div>
+<p>و خطای استاندارد مونت‌کارلو برای برآورد احتمال:</p>
+<div class="math-block">\[
+SE(\hat p)=
+\sqrt{\frac{\hat p(1-\hat p)}{M}}
+\]</div>
+<p>است. استفاده از Latin Hypercube Sampling یا دنباله‌های Sobol می‌تواند پوشش فضای ورودی را نسبت به نمونه‌برداری تصادفی ساده بهبود دهد [14,15]. تعداد نمونه‌ها باید با آزمون همگرایی افزایش یابد؛ یک تعداد ثابت بدون تحلیل همگرایی برای همه هندسه‌ها کافی نیست.</p>
+<h3>۶ـ۵. تجزیه منابع عدم‌قطعیت</h3>
+<p>نتیجه باید حداقل به این منابع تفکیک شود:</p>
+<ul><li>عدم‌قطعیت اندازه‌گیری و درون‌یابی ارتفاع؛</li><li>عدم‌قطعیت ثبت افقی و عمودی؛</li><li>عدم‌قطعیت مدل عوارض و طبقه‌بندی؛</li><li>عدم‌قطعیت زمان و موقعیت خورشید؛</li><li>عدم‌قطعیت تابش و آلبدو؛</li><li>خطای عددی ناشی از نمونه‌برداری سطح پنل و رهگیری پرتو.</li></ul>
+<p>این منابع نباید در یک انحراف معیار کلی ادغام شوند مگر آنکه روش انتشار و استقلال/هم‌بستگی آن‌ها مشخص باشد.</p>
+<h3>۶ـ۶. حساسیت و سهم عوامل</h3>
+<p>برای ورودی‌های مؤثر می‌توان از شاخص‌های حساسیت سوبول استفاده کرد [15]. این تحلیل مشخص می‌کند کدام ورودی‌ها بیشترین سهم را در واریانس QoI دارند. اگر خروجی عمدتاً به ارتفاع مانع یا ثبت مکانی حساس باشد، افزایش تعداد پرتوها بدون بهبود هندسه ورودی، بهبود واقعی ایجاد نمی‌کند.</p>
+<hr>
+<h2>۷. الگوریتم پالایش تطبیقی TASER</h2>
+<h3>۷ـ۱. دامنه پالایش</h3>
+<p>پالایش اصلی در این نسخه روی <strong>دامنه انتگرال‌گیری سطح گیرنده</strong> انجام می‌شود: هر پنل یا سطح دریافت‌کننده به سلول‌های پارامتری تقسیم و سلول‌های مؤثرتر به چهار زیرسلول تقسیم می‌شوند. اگر گیرنده از مثلث تشکیل شده باشد، پالایش مثلثی متناظر قابل استفاده است.</p>
+<p>این فرایند با افزایش تفکیک اطلاعات DEM یکسان نیست. تقسیم یک سلول ۳۰ متری DEM به زیرسلول‌های ۵ متری، اطلاعات جدید ارتفاعی تولید نمی‌کند. داده ارتفاعی باید در تفکیک واقعی خود حفظ و هر نوع درون‌یابی یا مش‌سازی با عدم‌قطعیت همراه شود. پالایش سطح گیرنده فقط محل انتگرال‌گیری و نمونه‌برداری را دقیق‌تر می‌کند.</p>
+<h3>۷ـ۲. تخمین در دو تفکیک</h3>
+<p>برای هر سلول C، یک تخمین در سطح والد و یک تخمین با چهار فرزند محاسبه می‌شود. اگر <span class="math-inline">\(q_C^{(0)}\)</span> تخمین والد و <span class="math-inline">\(q_C^{(1)}\)</span> میانگین وزن‌دار تخمین فرزندان باشد:</p>
+<div class="math-block">\[
+\delta_C=
+|q_C^{(1)}-q_C^{(0)}|
+\]</div>
+<p>شاخص اختلاف چندتفکیکی:</p>
+<div class="math-block">\[
+D_C=
+\min\left(1,\frac{\delta_C}{\tau_q+\varepsilon}\right)
+\]</div>
+<p>است. <span class="math-inline">\(\tau_q\)</span> تلرانس پایه و <span class="math-inline">\(\varepsilon\)</span> عدد کوچک جلوگیری از تقسیم بر صفر است. در پیاده‌سازی باید از نقاط نمونه‌برداری تو‌در‌تو یا حداقل قرارداد یکسان quadrature در دو تفکیک استفاده شود تا اختلاف ناشی از تغییر تصادفی نقاط نباشد.</p>
+<h3>۷ـ۳. شاخص پیچیدگی مرز سایه</h3>
+<p>فرض کنید طول برآوردشده مرز سایه درون سلول C برابر <span class="math-inline">\(\ell_{\partial C}\)</span> و مساحت سلول برابر <span class="math-inline">\(A_C\)</span> باشد. یک شاخص بی‌بُعد پیشنهادی:</p>
+<div class="math-block">\[
+B_C=
+\min\left(
+1,\frac{\ell_{\partial C}}{4\sqrt{A_C}+\varepsilon}
+\right)
+\]</div>
+<p>است. برای سلول مستطیلی ساده، مقدار بزرگ‌تر نشان‌دهنده مرزهای بیشتر یا پیچیده‌تر نسبت به اندازه سلول است. در نمونه اجرایی اولیه مهراس، برآورد مرز به شکل ساده‌تر و از سهم زیرسلول‌هایی که نمونه‌های روشن و مسدود هم‌زمان دارند محاسبه شده است. در نسخه کامل، استفاده از contour length، marching squares یا مرز مثلثی و آزمون پایداری آن پیشنهاد می‌شود.</p>
+<h3>۷ـ۴. شاخص عدم‌قطعیت محلی</h3>
+<p>اگر <span class="math-inline">\(q_C\)</span> احتمال یا کسر سایه تخمین‌زده‌شده باشد، عدم‌قطعیت آن از پراکندگی مونت‌کارلو و خطای نمونه‌گیری به دست می‌آید. یک تعریف نرمال‌شده:</p>
+<div class="math-block">\[
+U_C=
+\min\left[
+1,
+\frac{
+\sqrt{
+\sigma^2_{\mathrm{MC},C}
++\sigma^2_{\mathrm{model},C}
++\frac{q_C(1-q_C)}{N_C}
+}
+}{
+u_0+\varepsilon
+}
+\right]
+\]</div>
+<p>است. <span class="math-inline">\(\sigma_{\mathrm{MC},C}\)</span> عدم‌قطعیت ناشی از انتشار ورودی، <span class="math-inline">\(\sigma_{\mathrm{model},C}\)</span> مؤلفه خطای مدل/هندسه و <span class="math-inline">\(N_C\)</span> تعداد نمونه‌های دید یا نمونه‌های تصادفی است. <span class="math-inline">\(u_0\)</span> مقیاس مرجع نرمال‌سازی است که باید پیش از ارزیابی نهایی تعریف شود. در حالت کاملاً قطعی و بدون انتشار عدم‌قطعیت، <span class="math-inline">\(U_C=0\)</span> قرار می‌گیرد؛ این مقدار به‌معنای بی‌خطابودن داده نیست، بلکه به‌معنای غیرفعال‌بودن ماژول عدم‌قطعیت در آن اجراست.</p>
+<h3>۷ـ۵. شاخص اهمیت انرژی/فیزیکی</h3>
+<p>برای مثال اگر QoI انرژی مستقیم روزانه یا سالانه باشد، سهم خطای سلول C از مشتق حساسیت QoI نسبت به برآورد سایه به دست می‌آید:</p>
+<div class="math-block">\[
+E_C^{QOI}=
+\left|
+\frac{\partial Q}{\partial q_C}
+\right|
+\delta_C
+\]</div>
+<p>شاخص نرمال‌شده اهمیت:</p>
+<div class="math-block">\[
+I_C=
+\min\left(
+1,\frac{E_C^{QOI}}{E_{\mathrm{ref}}+\varepsilon}
+\right)
+\]</div>
+<p>است. <span class="math-inline">\(E_{\mathrm{ref}}\)</span> می‌تواند صدک ۹۵ مقدار <span class="math-inline">\(E_C^{QOI}\)</span> در مجموعه سلول‌های همان مسئله یا مقیاس مرجع از پیش تعیین‌شده باشد. استفاده از صدک به‌جای بیشینه، حساسیت شاخص را نسبت به یک سلول پرت کاهش می‌دهد. برای تابش مستقیم، حساسیت به DNI، زاویه برخورد، مساحت و مدت زمان وابسته است؛ بنابراین سلولی که در یک ساعت تابش مستقیم ندارد، لزوماً اولویت انرژی بالایی نخواهد داشت.</p>
+<h3>۷ـ۶. امتیاز ترکیبی و اولویت محاسباتی</h3>
+<p>چهار شاخص با وزن‌های غیرمنفی که مجموع آن‌ها یک است ترکیب می‌شوند:</p>
+<div class="math-block">\[
+S_C=w_UU_C+w_BB_C+w_DD_C+w_II_C
+\]</div>
+<div class="math-block">\[
+w_U+w_B+w_D+w_I=1,\qquad w_k\ge0
+\]</div>
+<p>برای آزمایش اولیه می‌توان وزن‌های برابر <span class="math-inline">\(0.25\)</span> را به عنوان نقطه شروع از پیش ثبت کرد؛ اما وزن نهایی نباید با داده آزمون انتخاب شود. تحلیل حساسیت وزن‌ها و انتخاب آن‌ها فقط بر مجموعه توسعه/اعتبارسنجی مجاز است.</p>
+<p>اولویت پالایش برای سلول C به صورت زیر تعریف می‌شود:</p>
+<div class="math-block">\[
+\Pi_C=
+\frac{E_C^{QOI}\,S_C}
+{\widehat C_C+\varepsilon}
+\]</div>
+<p>که <span class="math-inline">\(\widehat C_C\)</span> هزینه افزایشی پیش‌بینی‌شده برای پالایش سلول است. هزینه می‌تواند ترکیبی از تعداد پرتو، تعداد آزمون‌های مثلث، تعداد بازدید BVH و زمان اندازه‌گیری‌شده باشد:</p>
+<div class="math-block">\[
+\widehat C_C=
+c_r\Delta N_{\mathrm{ray}}
++c_t\Delta N_{\mathrm{tri}}
++c_b\Delta N_{\mathrm{BVH}}
++c_0
+\]</div>
+<p>ضرایب هزینه باید از پروفایل واقعی اجرا روی سخت‌افزار مشخص برآورد شوند. در نمونه فعلی، تعداد پرتو به‌عنوان جانشین هزینه به‌کار می‌رود؛ این تخمین جایگزین گزارش زمان اجرا، تعداد تقاطع‌ها و حافظه نیست.</p>
+<h3>۷ـ۷. معیار توقف</h3>
+<p>برای هر برگ نهایی، یک تخمین خطای محلی <span class="math-inline">\(\widehat E_C^{QOI}\)</span> نگهداری می‌شود. برآورد خطای کل:</p>
+<div class="math-block">\[
+\widehat E_Q=
+\sum_{C\in\mathcal L}
+\widehat E_C^{QOI}
+\]</div>
+<p>که <span class="math-inline">\(\mathcal L\)</span> مجموعه برگ‌های نهایی درخت است. شرط توقف پیشنهادی:</p>
+<div class="math-block">\[
+\frac{\widehat E_Q}
+{\max(|Q|,Q_{\mathrm{floor}})}
+\le \epsilon_{\mathrm{rel}}
+\quad\text{و}\quad
+\widehat E_Q\le\epsilon_{\mathrm{abs}}
+\]</div>
+<p>است. این شاخص، برآورد a posteriori عددی است و به‌تنهایی یک کران خطای ریاضی تضمین‌شده محسوب نمی‌شود؛ قابلیت اعتماد آن باید در صحنه‌های تحلیلی و مستقل کالیبره شود. همچنین همگرایی این تخمین به معنای انطباق با حقیقت مبنای مستقل نیست.</p>
+<h3>۷ـ۸. شبه‌کد اجرایی</h3>
+<pre><code class="language-text">INPUT:
+    geometry, receiver surfaces, DEM/DSM/LiDAR metadata
+    site coordinates, timestamps, DNI/DHI/GHI, albedo
+    ray budget, max depth, absolute and relative tolerances
+    uncertainty model and refinement weights
+
+VALIDATE:
+    coordinate reference systems and vertical datum
+    finite geometry, valid triangles, NoData masks
+    receiver orientation and self-occlusion policy
+    timezone, timestamp convention, irradiance units
+
+PREPROCESS:
+    transform data to the local metric frame
+    build terrain and obstacle meshes
+    build/cache BVH for static geometry
+    calculate sun direction using SPA
+    filter night times and non-illuminated receiver faces
+
+FOR each timestamp and receiver:
+    create initial integration cells
+    estimate coarse and child-cell visibility
+    calculate U, B, D, I and predicted incremental cost
+    push eligible cells into a max-priority queue
+
+    WHILE estimated QoI error exceeds tolerance:
+        select cell with maximum priority
+        IF depth limit reached:
+            mark MAX_DEPTH_REACHED where relevant
+            continue or stop according to queue policy
+        IF ray/computation budget would be exceeded:
+            mark BUDGET_EXHAUSTED and stop
+        subdivide selected receiver cell into four children
+        evaluate children using nested quadrature and cached geometry
+        update local error, U, B, D, I and priority
+        update global QoI estimate and estimated error
+
+    integrate direct irradiance
+    integrate diffuse sky using local sky visibility
+    integrate ground-reflected irradiance separately
+    store shade probability and uncertainty intervals
+    store computational cost and stopping status
+
+OUTPUT:
+    panel/time shadow fraction, irradiance and energy
+    uncertainty and confidence interval
+    mesh/refinement diagnostics and cost
+    status code and reproducibility manifest</code></pre>
+<h3>۷ـ۹. وضعیت‌های توقف در کد فعلی</h3>
+<p>کد فعلی وضعیت‌های زیر را برمی‌گرداند:</p>
+<ul>
+<li><strong>CONVERGED:</strong> مجموع تخمین داخلی محلی به تلرانس مطلق رسیده است؛ این وضعیت تضمین خطای واقعی نیست.</li>
+<li><strong>BUDGET_EXHAUSTED:</strong> افزودن split بعدی از <code>max_rays</code> عبور می‌کند.</li>
+<li><strong>MAX_DEPTH_REACHED:</strong> برگ‌های باقی‌مانده به عمق مجاز رسیده‌اند و تخمین هنوز بالاتر از تلرانس است.</li>
+<li><strong>MAX_CELLS_REACHED:</strong> split بعدی از سقف برگ‌های فعال <code>max_cells</code> عبور می‌کند.</li>
+<li><strong>MIN_CELL_SIZE_REACHED:</strong> bounds یک برگ دیگر از نظر عددی قابل تقسیم به چهار سلول مثبت نیستند.</li>
+<li><strong>NO_ELIGIBLE_REFINEMENT:</strong> هیچ برگ قابل تقسیم و مجاز دیگری در صف باقی نمانده است.</li>
+</ul>
+<p>ورودی نامعتبر با <code>ValueError</code> رد می‌شود، نه با یک status result. در این نسخه <code>NUMERICAL_FAILURE</code> یک status استاندارد خروجی نیست و خطاهای عددی غیرمنتظره به لایه فراخواننده منتقل می‌شوند. اگر خطای داخلی هنوز بالاتر از تلرانس است، وضعیت خروجی نباید <code>CONVERGED</code> باشد.</p>
+<hr><h2>۸. معماری نرم‌افزاری و جایگاه پیاده‌سازی در مهراس</h2>
+<h3>۸ـ۱. ماژول‌های پیشنهادی TASER</h3>
+<div class="table-wrap"><table><thead><tr><th>ماژول</th><th>مسئولیت</th><th>ورودی اصلی</th><th>خروجی اصلی</th></tr></thead><tbody><tr><td>TASER-G</td><td>هندسه، تبدیل مختصات، دید و BVH</td><td>DEM/DSM، مش، پنل</td><td>تابع دید و برخورد</td></tr><tr><td>TASER-A</td><td>پالایش تطبیقی و صف اولویت</td><td>سلول‌ها، U/B/D/I، هزینه</td><td>مش/سلول‌های نهایی</td></tr><tr><td>TASER-U</td><td>انتشار عدم‌قطعیت</td><td>کوواریانس‌ها و توزیع ورودی</td><td>احتمال سایه و بازه اطمینان</td></tr><tr><td>TASER-E</td><td>تابش و انرژی</td><td>دید مستقیم/آسمان/زمین و داده هوا</td><td>POA و انرژی</td></tr><tr><td>TASER-V</td><td>آزمون، معیارها و گزارش</td><td>پیش‌بینی و حقیقت مبنا</td><td>جداول و نمودارهای اعتبارسنجی</td></tr></tbody></table></div>
+<h3>۸ـ۲. اجزای موجود مهراس که قابل استفاده مجددند</h3>
+<p>در شاخه feature/solar-structures مخزن Japharzadeh/Mahras، بخش‌های زیر وجود دارند:</p>
+<ul><li>solar_shadow_geometry.py در پوشه view: BVH، آزمون AABB، آزمون پرتو–مثلث و رهگیری پرتوهای موازی؛</li><li>obstacle_shadow_geometry.py در پوشه solar: هندسه پنل، نمونه‌برداری سطح پنل، موانع منشوری، مش OBJ و تبدیل آزیموت به شمال شبکه؛</li><li>solar_position.py در پوشه solar: محاسبه موقعیت خورشید با الگوریتم ساده‌شده NOAA؛</li><li>solar_shadow_analysis.py در پوشه solar: تحلیل ساعتی سایه و CSV جزئیات پنل؛</li><li>shading_simulation_3d.py در پوشه solar: نمایش سه‌بعدی و نمونه‌برداری سلولی روی پنل؛</li><li>validations/: ابزارها، گزارش‌های تابش و تولید و نمودارهای اعتبارسنجی؛</li><li>tests/: آزمون‌های هندسه سایه، موانع، توپوگرافی و موقعیت خورشید.</li></ul>
+<p>مستندات فعلی مهراس توضیح می‌دهند که شبکه نمایشی پنل، هندسه نمونه‌برداری‌شده است و نباید به‌تنهایی به‌عنوان توپولوژی الکتریکی سلول و دیود بای‌پس تفسیر شود. همچنین بعضی موانع کتابخانه‌ای در صحنه عمومی می‌توانند با منشور چرخیده تقریب زده شوند، نه مش CAD کامل. این محدودیت‌ها باید هنگام استفاده مهندسی در گزارش خروجی آشکار باشند.</p>
+<h3>۸ـ۳. پیاده‌سازی قطعی فعلی و مرز ادعاها</h3>
+<p>فایل‌های اجرایی این نسخه:</p>
+<ul>
+<li><code>solar/taser_adaptive.py</code>: هسته پالایش تطبیقی کسر سایه روی گیرنده افقی؛</li>
+<li><code>view/solar_shadow_geometry.py</code>: رهگیری پرتو BVH و امکان استفاده از BVH آماده؛</li>
+<li><code>tests/test_taser_analytic.py</code>: آزمون‌های صحنه تحلیلی، بودجه و اولویت؛</li>
+<li><code>tests/test_3d_solar_shadow_geometry.py</code>: آزمون برابری مسیر BVH آماده و مسیر ساخت معمولی؛</li>
+<li><code>validation/taser/dataset_fetch.py</code>: downloader عمومی HTTPS با checksum و provenance؛</li>
+<li><code>tests/test_taser_dataset_fetch.py</code>: آزمون‌های retry، integrity، cache و path traversal.</li>
+</ul>
+<p>نمونه فعلی یک گیرنده مستطیلی افقی در صفحه z=0، مش موانع مثلثی کدر و بردار خورشید ENU را می‌پذیرد؛ برای هر سلول quadrature گوس سه‌درسه را در والد و چهار فرزند اجرا می‌کند؛ BVH موانع را یک‌بار در شروع اجرا می‌سازد و reuse می‌کند؛ footprint قائم مثلث‌های مانع را در صفحه z=0 می‌سازد تا اگر همه نمونه‌های quadrature سایه را ندیدند، سلول دارای احتمال برخورد هندسی نادیده گرفته نشود؛ سقف <code>max_rays</code>، <code>max_cells</code> و <code>max_depth</code> را اعمال می‌کند؛ و baseline شبکه یکنواخت midpoint دارد.</p>
+<h4>تطبیق دقیق معادلات نظری و کد</h4>
+<p>کمیت هدف اجرایی در این نسخه <span class="math-inline">\(Q^{shadow}\)</span>، کسر مساحت سایه‌افتاده روی گیرنده افقی است؛ نه تابش POA، توان DC/AC یا انرژی سالانه. برای سلول C:</p>
+<div class="math-block">\[
+\delta_C=|q_C^{fine}-q_C^{coarse}|
+\]</div>
+<div class="math-block">\[
+D_C=\min\left(1,\frac{\delta_C}{\max(\tau_q,10^{-12})}\right)
+\]</div>
+<div class="math-block">\[
+\widehat E_C^{shadow}=\frac{A_C}{A_P}\delta_C
+\]</div>
+<p>در حالتی که تمام نمونه‌های والد و فرزندان روشن باشند، footprint هندسی تصویرشده مانع نیز به‌عنوان ریسک از دست‌رفتن سایه وارد می‌شود:</p>
+<div class="math-block">\[
+\widehat E_C^{shadow}\leftarrow\max\left(\widehat E_C^{shadow},\frac{A_{C,projected}^{possible}}{A_P}\right)
+\]</div>
+<p><span class="math-inline">\(A_{C,projected}^{possible}\)</span> جمع مساحت footprintهای مثلثی پس از clipping به سلول است؛ چون هم‌پوشانی چندضلعی‌ها حذف نمی‌شود، این مقدار ممکن است محافظه‌کارانه بیش‌برآورد شود. این cue فقط در صفحه افقی z=0 تعریف شده است و bound عمومی برای receiver مایل یا هندسه نیمه‌شفاف نیست.</p>
+<div class="math-block">\[
+B_C=\frac{n_{mixed,C}}{4},\qquad U_C=0
+\]</div>
+<p><span class="math-inline">\(B_C\)</span> سهم فرزندان دارای دست‌کم یک نمونه روشن و یک نمونه مسدود در میان ۹ نمونه آن فرزند است؛ proxy بی‌بُعد فعالیت مرز است، نه طول واقعی contour. <span class="math-inline">\(U_C=0\)</span> چون انتشار عدم‌قطعیت ورودی/هندسه و Monte Carlo هنوز به کد متصل نشده است.</p>
+<div class="math-block">\[
+I_C=\texttt{direct\_energy\_weight}\in[0,1]
+\]</div>
+<p>این پارامتر امتیاز اهمیت انرژی نرمال‌شده و بی‌بُعد است؛ نه DNI، انرژی فیزیکی یا مشتق حساسیت <span class="math-inline">\(\left|\partial Q/\partial q_C\right|\)</span>.</p>
+<div class="math-block">\[
+S_C=w_UU_C+w_BB_C+w_DD_C+w_II_C,\qquad
+\Pi_C=\frac{\widehat E_C^{shadow}S_C}{180}
+\]</div>
+<p>وزن‌های پیش‌فرض چهار مؤلفه ۰٫۲۵ و مجموع آن‌ها یک است. عدد ۱۸۰ هزینه افزایشی بر حسب تعداد sample-ray برای ارزیابی چهار فرزند است: چهار فرزند × ۴۵ نمونه. این عدد تعداد تقاطع مثلث، بازدید nodeهای BVH یا زمان CPU نیست. وزن اهمیت انرژی دیگر به‌صورت جبری خنثی نمی‌شود و یک آزمون مستقل تغییر اولویت آن را بررسی می‌کند.</p>
+<p>مقدار <code>estimated_absolute_error</code> جمع estimatorهای محلی coarse/fine و footprint-risk است و <strong>کران خطای تضمین‌شده ریاضی نیست</strong>. <code>max_cells</code> سقف برگ‌های فعال است و هر split تعداد برگ‌ها را سه واحد افزایش می‌دهد. ریشه ۴۵ sample-ray و هر split تعداد ۱۸۰ sample-ray به شمارنده اضافه می‌کند.</p>
+<p><strong>قرارداد ورودی نامعتبر:</strong> تابع اجرایی در ورودی نامعتبر <code>ValueError</code> می‌دهد. وضعیت‌های توقف تولیدشده عبارت‌اند از <code>CONVERGED</code>، <code>BUDGET_EXHAUSTED</code>، <code>MAX_DEPTH_REACHED</code>، <code>MAX_CELLS_REACHED</code>، <code>MIN_CELL_SIZE_REACHED</code> و <code>NO_ELIGIBLE_REFINEMENT</code>.</p>
+<p><strong>محدودیت قطعی:</strong> گیرنده مایل، سطح غیرمستطیلی، زمین شیب‌دار در دستگاه سطح receiver، عدم‌قطعیت تصادفی، قرص خورشید و penumbra، diffuse sky، ground-reflected، vegetation transmission و پاسخ الکتریکی آرایه PV در هسته adaptive این فایل وجود ندارند. آزمون پنل مایل در ماژول عمومی هندسه مهراس به‌معنای پشتیبانی پنل مایل در TASER نیست.</p>
+<h3>۸ـ۴. جلوگیری از تغییر ناخواسته نرم‌افزار اصلی</h3>
+<p>افزودن هسته TASER باید تا زمان تأیید آزمون‌های مستقل، از مسیر تولید انرژی مهراس جدا بماند. کد پژوهشی نباید بدون آزمون رگرسیون جایگزین مدل فعلی تولید شود. داده‌های پایگاه‌های موجود، پنل‌ها و تنظیمات کاربران نباید برای آزمایش پژوهشی بازنویسی شوند. تمام خروجی‌های TASER باید در مسیر مستقل و دارای شناسه اجرا ذخیره شوند.</p>
+<hr>
+<h2>۹. آزمون صحنه‌های تحلیلی</h2>
+<h3>۹ـ۱. هدف آزمون تحلیلی</h3>
+<p>صحنه‌های تحلیلی برای بررسی صحت محاسبات هندسی و انتگرال‌گیری استفاده می‌شوند؛ آن‌ها جایگزین داده میدانی نیستند. در این آزمون‌ها، حقیقت مبنا از هندسه و معادله معلوم به دست می‌آید. این سطح آزمون باید پیش از هر مقایسه با LiDAR اجرا شود.</p>
+<h3>۹ـ۲. صحنه A: صفحه بدون مانع</h3>
+<p>گیرنده مستطیلی با نرمال رو به آسمان و هیچ مانع متقاطع در مسیر پرتو تعریف می‌شود. برای هر نمونه:</p>
+<div class="math-block">\[
+V(\mathbf{x},\mathbf{s})=1,\qquad f_{\mathrm{sh}}=0
+\]</div>
+<p>معیار پذیرش: خطای مطلق کسر سایه در حد تلرانس عددی تعریف‌شده و وضعیت CONVERGED.</p>
+<h3>۹ـ۳. صحنه B: گیرنده کاملاً مسدود</h3>
+<p>یک صفحه کدر افقی در بالای تمام سطح گیرنده قرار می‌گیرد و محدوده آن از تصویر پرتوهای همه نقاط گیرنده بزرگ‌تر است. در این حالت:</p>
+<div class="math-block">\[
+V(\mathbf{x},\mathbf{s})=0,\qquad f_{\mathrm{sh}}=1
+\]</div>
+<p>معیار پذیرش: کسر سایه برابر یک با تلرانس عددی و بدون وابستگی به تعداد نقاط سطح.</p>
+<h3>۹ـ۴. صحنه C: دیوار قائم با سایه تحلیلی</h3>
+<p>دیوار قائم مستطیلی با footprint در بازه <span class="math-inline">\(x\in[x_1,x_2]\)</span>، محل <span class="math-inline">\(y=y_w\)</span> و ارتفاع <span class="math-inline">\(H\)</span> را در نظر بگیرید. بردار خورشید <span class="math-inline">\(\mathbf{s}=(s_x,s_y,s_z)\)</span> و <span class="math-inline">\(s_z&gt;0\)</span> است. سایه روی صفحه افقی، تصویر footprint دیوار در امتداد خلاف جهت افقی خورشید است. اگر footprint دیوار را F بنامیم، ناحیه سایه ایده‌آل:</p>
+<div class="math-block">\[
+F_{\mathrm{shadow}}=
+\operatorname{conv}
+\left(
+F,\,
+F-\frac{H}{s_z}(s_x,s_y)
+\right)
+\]</div>
+<p>است که سپس با چندضلعی گیرنده تقاطع داده می‌شود. مساحت تقاطع با الگوریتم clipping چندضلعی به‌دست می‌آید. این صحنه معیار مهم دقت مرز سایه و مساحت است.</p>
+<p>برای fixture موجود در آزمون مهراس:</p>
+<ul><li>گیرنده: مربع <span class="math-inline">\(1\times1\)</span> متر؛</li><li>دیوار: بازه <span class="math-inline">\(x=[0.25,0.75]\)</span>، <span class="math-inline">\(y=1.5\)</span>، ارتفاع <span class="math-inline">\(H=1\)</span> متر؛</li><li>بردار خورشید: <span class="math-inline">\((0,0.5,\sqrt{3}/2)\)</span>.</li></ul>
+<p>طول گسترش افقی سایه:</p>
+<div class="math-block">\[
+L=H\frac{s_y}{s_z}
+=\frac{0.5}{\sqrt{3}/2}
+\approx0.577350
+\]</div>
+<p>است. سهم سایه در تقاطع با گیرنده:</p>
+<div class="math-block">\[
+f_{\mathrm{sh}}^{\mathrm{exact}}
+=0.5\,[1-(1.5-L)]
+\approx0.038675
+\]</div>
+<p>خواهد بود. آزمون فعلی اختلاف کسر سایه را حداکثر <span class="math-inline">\(0.006\)</span> و تخمین خطای محلی تجمیعی را حداکثر <span class="math-inline">\(0.0015\)</span> مطالبه می‌کند. این مقادیر آستانه آزمون نرم‌افزارند و به‌عنوان دقت میدانی تعبیر نمی‌شوند.</p>
+<h3>۹ـ۵. صحنه D: مانع پشت گیرنده نسبت به خورشید</h3>
+<p>یک مانع در نیم‌فضای مخالف جهت خورشید قرار می‌گیرد. هیچ پرتو رو به خورشید نباید با آن برخورد کند؛ بنابراین سهم سایه باید صفر باشد. این آزمون جهت پرتو و ترتیب مختصات را کنترل می‌کند.</p>
+<h3>۹ـ۶. صحنه E: سطح شیب‌دار و برخورد پرتو</h3>
+<p>برای صفحه زمین یا پنل با رابطه تحلیلی:</p>
+<div class="math-block">\[
+z(x,y)=a x+b y+c
+\]</div>
+<p>تقاطع پرتو <span class="math-inline">\(\mathbf{x}_0+\lambda\mathbf{s}\)</span> با صفحه از حل خطی معادله زیر به‌دست می‌آید:</p>
+<div class="math-block">\[
+z_0+\lambda s_z
+=
+a(x_0+\lambda s_x)
++b(y_0+\lambda s_y)+c
+\]</div>
+<p>و در نتیجه:</p>
+<div class="math-block">\[
+\lambda=
+\frac{a x_0+b y_0+c-z_0}
+{s_z-a s_x-b s_y}
+\]</div>
+<p>است، مشروط به اینکه مخرج نزدیک صفر نباشد و <span class="math-inline">\(\lambda\)</span> در محدوده مجاز باشد. این آزمون باید جهت صحیح برخورد، عدم برخورد و حالت پرتو تقریباً موازی صفحه را پوشش دهد.</p>
+<h3>۹ـ۷. صحنه F: مانع چرخیده و ناوردا بودن مختصات</h3>
+<p>یک صحنه شامل دیوار یا منشور با زاویه چرخش مشخص ساخته می‌شود. سپس کل صحنه، گیرنده و بردار خورشید با یک تبدیل صلب یکسان چرخانده می‌شوند. کسر سایه باید ثابت بماند. این آزمون خطاهای تبدیل آزیموت، چرخش footprint و تبدیل دستگاه محلی را آشکار می‌کند.</p>
+<h3>۹ـ۸. صحنه G: مانع باریک و مرز سایه</h3>
+<p>مانعی باریک‌تر از فاصله نمونه‌برداری شبکه درشت تعریف می‌شود. این صحنه باید نشان دهد آیا معیار B یا اختلاف چندتفکیکی D قادر به تحریک پالایش موضعی هست یا خیر. برای این مورد، آزمون چند پهنای مانع و چند زاویه خورشید لازم است.</p>
+<h3>۹ـ۹. صحنه H: ارتفاع خورشید کم</h3>
+<p>برای ارتفاع‌های کوچک خورشید، طول سایه افزایش می‌یابد:</p>
+<div class="math-block">\[
+L=H\cot h_s
+\]</div>
+<p>در نتیجه، خطای ارتفاع <span class="math-inline">\(\delta H\)</span> تقریباً به خطای طول سایه زیر منتقل می‌شود:</p>
+<div class="math-block">\[
+\delta L\approx \cot(h_s)\delta H
+\]</div>
+<p>این رابطه نشان می‌دهد که خطای ارتفاع در ارتفاع خورشیدی پایین تقویت می‌شود. آزمون باید ray distance، دقت مختصات و حذف نقاط NoData را در شرایط کم‌ارتفاع بررسی کند.</p>
+<h3>۹ـ۱۰. صحنه I: نیم‌سایه قرص خورشید</h3>
+<p>با استفاده از چند جهت روی قرص خورشید، نوار انتقالی بین سایه کامل و روشنایی کامل باید ظاهر شود. مدل نقطه‌ای خروجی دوحالته خواهد داشت، در حالی که مدل قرص خورشید باید ناحیه انتقالی را نشان دهد. معیار مقایسه، همگرایی با افزایش تعداد نقاط quadrature روی قرص خورشید است.</p>
+<h3>۹ـ۱۱. صحنه J: داده ارتفاعی ناقص یا نامعتبر</h3>
+<p>NoData نباید به ارتفاع صفر تبدیل شود. ورودی نامعتبر باید شناسایی و با وضعیت مناسب یا خطای کنترل‌شده گزارش شود. این آزمون از سایه‌های مصنوعی ناشی از پرکردن نادرست خلأهای DEM جلوگیری می‌کند.</p>
+<h3>۹ـ۱۲. آزمون‌های موجود و وضعیت اجرا</h3>
+<p>۱۷ آزمون فعلی TASER موارد زیر را پوشش می‌دهند: صحنه بدون مانع، انسداد کامل، دیوار با مساحت تحلیلی، شبکه یکنواخت تکرارپذیر، مانع پشت گیرنده، بودجه پرتو، عمق صفر و محدود، سقف سلول فعال، اثر وزن اهمیت انرژی بر اولویت، تطبیق رابطه اولویت، ورودی نامعتبر/NaN/Infinity، مانع باریک بین نمونه‌های quadrature و footprint چندمانعی با ترتیب ورودی متفاوت.</p>
+<p>در آخرین گردش‌کار هندسه، ۱۰ آزمون هندسه رهگیری، ۲۷ آزمون هندسه موانع بام/پنل و ۱۷ آزمون TASER موفق بودند. گردش‌کار اختصاصی TASER نیز ۱۷ آزمون هندسی و ۶ آزمون downloader را با موفقیت اجرا کرد. این آزمون‌ها پنل مایل در هسته adaptive، نیم‌سایه قرص خورشید، vegetation transmission یا اعتبارسنجی سایه زمان‌مند را پوشش نمی‌دهند.</p>
+<hr>
+<h2>۱۰. مقایسه با روش‌های مرجع</h2>
+<h3>۱۰ـ۱. روش‌های پایه</h3>
+<p>برای مقایسه منصفانه، روش‌ها باید از هندسه، تاریخ/زمان، بردار خورشید، داده تابش، سطح پنل و موانع یکسان استفاده کنند.</p>
+<p><strong>B0 ـ نمونه‌برداری یکنواخت درشت:</strong> شبکه منظم با تعداد کم نقاط؛ هزینه پایین و خطر از دست دادن مانع باریک.</p>
+<p><strong>B1 ـ نمونه‌برداری یکنواخت ریز:</strong> شبکه منظم با تراکم بالا؛ معیار کیفیت عددی و هزینه بیشتر.</p>
+<p><strong>B2 ـ رهگیری پرتو یکنواخت با BVH:</strong> همان نقاط B1 اما با BVH. این مقایسه اثر ساختار داده را از اثر پالایش تفکیک می‌کند.</p>
+<p><strong>B3 ـ پالایش مرزمحور:</strong> فقط شاخص B فعال است.</p>
+<p><strong>B4 ـ پالایش عدم‌قطعیت‌محور:</strong> فقط U فعال است.</p>
+<p><strong>B5 ـ پالایش اختلاف چندتفکیکی:</strong> فقط D فعال است.</p>
+<p><strong>B6 ـ پالایش اهمیت انرژی:</strong> فقط I فعال است.</p>
+<p><strong>B7 ـ TASER کامل:</strong> هر چهار شاخص فعال و هزینه واقعی در اولویت منظور می‌شود.</p>
+<p><strong>B8 ـ مرجع هندسی پرتفکیک:</strong> اجرای شبکه بسیار ریز یا تقاطع دقیق روی مش مرجع. این روش مرجع عددی است، نه لزوماً حقیقت مشاهده‌شده.</p>
+<p><strong>B9 ـ مدل یا نرم‌افزار مستقل:</strong> در صورت دسترسی و امکان همسان‌سازی ورودی‌ها، خروجی نرم‌افزارهای معتبر مانند مدل‌های تابش محلی، pvlib یا ابزارهای مستقل دیگر مقایسه می‌شود. مدل تابش یا انرژی یک نرم‌افزار دیگر بدون ورودی و مرز فیزیکی همسان، حقیقت مبنای سایه محسوب نمی‌شود.</p>
+<h3>۱۰ـ۲. مقایسه هم‌بودجه</h3>
+<p>دو مقایسه جداگانه لازم است:</p>
+<ol><li><strong>بودجه پرتو برابر:</strong> تعداد پرتوهای مجاز برای تمام روش‌ها برابر باشد؛</li><li><strong>تلرانس هدف برابر:</strong> هر روش تا رسیدن به تلرانس یکسان اجرا شود و زمان، حافظه، تعداد پرتو و خطای نهایی ثبت شود.</li></ol>
+<p>گزارش یک عدد سرعت بدون کنترل تعداد پرتو و دقت خروجی کافی نیست. همچنین ساخت BVH، آماده‌سازی هندسه و پیش‌پردازش باید یا در همه روش‌ها لحاظ شود یا جداگانه گزارش گردد.</p>
+<h3>۱۰ـ۳. آزمون حذف مؤلفه‌ها (Ablation)</h3>
+<p>برای تعیین سهم هر عامل، اجرای زیر انجام می‌شود:</p>
+<ul><li>TASER بدون U؛</li><li>TASER بدون B؛</li><li>TASER بدون D؛</li><li>TASER بدون I؛</li><li>TASER با وزن‌های برابر؛</li><li>TASER با وزن‌های حساسیت‌سنجی‌شده روی مجموعه توسعه.</li></ul>
+<p>اگر حذف یک شاخص تغییر معناداری در کیفیت-هزینه ایجاد نکند، ضرورت آن شاخص باید دوباره بررسی شود. وزن‌ها نباید بر اساس مجموعه آزمون نهایی تنظیم شوند.</p>
+<h3>۱۰ـ۴. معیارهای مقایسه</h3>
+<ul><li>کیفیت ماسک سایه در برابر حقیقت مبنای مستقل؛</li><li>خطای مساحت و مرز؛</li><li>خطای تابش مستقیم/پخشی و انرژی؛</li><li>تعداد پرتو و تعداد آزمون مثلث؛</li><li>زمان ساخت BVH و زمان کل؛</li><li>حافظه اوج؛</li><li>حساسیت به تعداد پنل، تعداد مثلث، زمان‌بندی و تراکم موانع.</li></ul>
+<p>خروجی اصلی باید منحنی کیفیت در برابر هزینه باشد، نه صرفاً یک جدول از یک اجرای انتخاب‌شده.</p>
+<hr>
+<h2>۱۱. اعتبارسنجی با داده واقعی LiDAR</h2>
+<h3>۱۱ـ۱. تفاوت «هندسه LiDAR» با «حقیقت مبنای سایه»</h3>
+<p>ابرنقاط LiDAR می‌تواند هندسه زمین، بام و مانع را با دقت بالا بازسازی کند. با این حال، خود ابرنقاط به‌تنهایی برچسب مشاهده‌شده سایه در یک زمان مشخص نیستند. اگر همان LiDAR برای ساخت مش مانع و سپس تولید سایه استفاده شود، مقایسه خروجی با سایه محاسبه‌شده از همان مش، اعتبارسنجی مستقل سایه محسوب نمی‌شود.</p>
+<p>بنابراین دو سطح ارزیابی باید جدا باشند:</p>
+<ul><li><strong>اعتبارسنجی هندسه/سازگاری عددی:</strong> بررسی فاصله سطح، دقت ارتفاع و سایه نسبت به یک مش مرجع پرتفریک مستقل؛</li><li><strong>اعتبارسنجی مشاهده‌ای سایه/تابش:</strong> مقایسه زمان‌مند با تصویر برچسب‌خورده، دوربین آسمان، پیرانومتر یا حسگر تابش روی صفحه پنل.</li></ul>
+<h3>۱۱ـ۲. دیتاست‌های پیشنهادی</h3>
+<h4>الف) H3D ـ Hessigheim 3D</h4>
+<p>بنچمارک H3D از ابرنقاط متراکم LiDAR و تصویر هوایی استفاده می‌کند. صفحه ISPRS، چگالی حدود ۸۰۰ نقطه بر مترمربع، GSD حدود ۲ تا ۳ سانتی‌متر، مش سه‌بعدی بافت‌دار و کلاس‌های برچسب‌گذاری‌شده را برای این بنچمارک توصیف می‌کند [16]. این دیتاست برای ساخت صحنه‌های شهری و بررسی هندسه ساختمان، زمین و عوارض مناسب است. با این حال، نباید بدون داده زمان‌مند مستقل، برچسب سایه مشاهده‌شده برای آن فرض کرد. تاریخ برداشت و دسترسی واقعی فایل‌ها در زمان دانلود باید ثبت شود؛ تغییرات ساختمان و پوشش گیاهی بین epochها می‌تواند هندسه را تغییر دهد.</p>
+<h4>ب) AHN4 ـ مدل ارتفاعی هلند</h4>
+<p>AHN4 از داده LiDAR هوابرد و حداقل ۱۰ اندازه‌گیری ارتفاعی مشتق‌شده در هر مترمربع استفاده می‌کند. داده‌های برداشت‌شده در سال‌های ۲۰۲۰ تا ۲۰۲۲، رستر با تفکیک ۰٫۵ متر، دستگاه افقی Amersfoort/RD New (EPSG:28992)، datum عمودی NAP (EPSG:5709) و مجوز CC0 دارد [17]. این داده برای پوشش منطقه وسیع و آزمون مقیاس‌پذیری مفید است. برای استفاده در مهراس باید تبدیل دستگاه مختصات و ارتفاعی به‌صورت دقیق انجام شود.</p>
+<h4>ج) USGS 3DEP LiDAR</h4>
+<p>داده‌های USGS 3DEP بر اساس Quality Level طبقه‌بندی می‌شوند. در جدول مشخصات منتشرشده، QL0 با RMSE عمودی ۵ سانتی‌متر، تراکم اسمی حداقل ۸ نقطه در مترمربع و اندازه سلول DEM برابر ۰٫۵ متر؛ QL1 با RMSE عمودی ۱۰ سانتی‌متر و تراکم حداقل ۸ نقطه در مترمربع؛ QL2 با RMSE عمودی ۱۰ سانتی‌متر و تراکم حداقل ۲ نقطه در مترمربع معرفی شده‌اند [4]. مقادیر دقیق هر tile باید از متادیتای همان برداشت استخراج شود؛ نام QL به‌تنهایی جایگزین گزارش خطای واقعی و datum نمی‌شود.</p>
+<h4>د) DALES یا داده‌های مشابه</h4>
+<p>داده‌های دارای برچسب اشیای شهری از جمله DALES می‌توانند برای آزمون طبقه‌بندی و تشخیص کلاس‌های هندسی مکمل باشند؛ اما برای اعتبارسنجی مستقیم مرز سایه به داده زمان‌مند نور و برچسب واقعی سایه نیاز است.</p>
+<h3>۱۱ـ۳. خط لوله پردازش LiDAR</h3>
+<ol><li><strong>دریافت و ثبت متادیتا:</strong> فرمت LAZ/LAS، تاریخ برداشت، پلتفرم، اسکنر، مختصات افقی، datum عمودی، تراکم نقطه، طبقه‌بندی و دقت گزارش‌شده ذخیره شود.</li><li><strong>بررسی کیفیت:</strong> نقاط پرت، نوارهای برداشت، خطای ثبت و شکاف پوشش بررسی شوند.</li><li><strong>طبقه‌بندی:</strong> زمین، ساختمان، درخت، عوارض مصنوعی و کلاس نامعلوم از هم جدا شوند.</li><li><strong>ساخت DTM و DSM:</strong> زمین پایه و سطوح بالای عوارض جداگانه ساخته شوند. در ساختمان‌های مهم، استفاده از مش سه‌بعدی با نما/بام کامل بر اکسترود ساده footprints ترجیح دارد.</li><li><strong>حفظ تاریخ برداشت:</strong> داده قدیمی نباید بدون بررسی به ساختمان یا درخت امروزی نسبت داده شود.</li><li><strong>ثبت مستقل:</strong> نقاط کنترل RTK یا Total Station که در ساخت سطح استفاده نشده‌اند برای ارزیابی ثبت استفاده شوند.</li><li><strong>عدم‌قطعیت:</strong> residual ارتفاعی و ثبت افقی به‌صورت مکانی ثبت و در مدل UQ استفاده شود.</li><li><strong>ساخت مش:</strong> مش نهایی همراه با حد خطای ساده‌سازی و آزمون حفظ سیلوئت موانع ذخیره شود.</li></ol>
+<h3>۱۱ـ۴. معیارهای هندسی LiDAR</h3>
+<p>برای نقاط کنترل مستقل:</p>
+<div class="math-block">\[
+RMSE_z=
+\sqrt{\frac1N\sum_{i=1}^{N}(z_i^{model}-z_i^{check})^2}
+\]</div>
+<div class="math-block">\[
+MAE_z=
+\frac1N\sum_{i=1}^{N}|z_i^{model}-z_i^{check}|
+\]</div>
+<p>برای ثبت سه‌بعدی می‌توان فاصله عمود نقطه تا سطح، median absolute distance، صدک ۹۵ و Chamfer distance را گزارش کرد. ارزیابی باید بر اساس کلاس عارضه تفکیک شود؛ RMSE زمین ممکن است مناسب باشد، درحالی‌که لبه بام یا تاج درخت خطای بیشتری داشته باشد.</p>
+<h3>۱۱ـ۵. ارزیابی مرز سایه واقعی</h3>
+<p>برای اعتبارسنجی واقعی ماسک سایه، یکی از راه‌های زیر لازم است:</p>
+<ul><li>تصویر زمان‌مند از پنل/سطح زمین با برچسب دستی یا نیمه‌خودکار مرز سایه؛</li><li>دوربین fisheye یا دوربین ثابت همراه با کالیبراسیون جهت، زمان و مختصات؛</li><li>تصویر هوایی یا پهپادی در زمان دقیق رخداد سایه؛</li><li>پیرانومتر یا حسگر تابش روی صفحه (POA) با ثبت timestamp و کالیبراسیون؛</li><li>داده توان/جریان ماژول برای بررسی مرحله الکتریکی، پس از کنترل دما و تابش.</li></ul>
+<p>در تمام موارد، زمان ثبت باید با ساعت خورشیدی و قرارداد UTC/local هم‌تراز شود. برای مقایسه تصویر، مختصات و مقیاس پیکسل باید کالیبره شوند. برای مقایسه تابش، ابرناکی، تغییرات DNI/DHI و خطای حسگر باید از هندسه سایه تفکیک شوند.</p>
+<h3>۱۱ـ۶. طراحی اعتبارسنجی مکانی و زمانی</h3>
+<p>تقسیم داده تصادفی پیکسل‌ها به train/test مناسب نیست؛ پیکسل‌های مجاور از نظر هندسه و خطا هم‌بسته‌اند. تقسیم باید در سطح سایت، روز برداشت یا بلوک مکانی مستقل انجام شود:</p>
+<ul><li>مجموعه توسعه برای تعیین وزن‌ها و پارامترها؛</li><li>مجموعه اعتبارسنجی برای انتخاب تنظیمات و بررسی حساسیت؛</li><li>مجموعه آزمون نهایی با سایت/epoch مستقل که تا پایان انتخاب پارامترها دست‌نخورده بماند.</li></ul>
+<p>بهتر است سایت‌ها دست‌کم شامل محیط شهری متراکم، بام با مانع نزدیک، توپوگرافی ناهموار و پوشش گیاهی باشند. تعداد لازم سایت و روز باید از مطالعه مقدماتی و تحلیل توان آماری تعیین شود، نه با یک عدد دلخواه.</p>
+<hr>
+<h2>۱۲. معیارهای ارزیابی و تحلیل آماری</h2>
+<h3>۱۲ـ۱. معیارهای ماسک سایه</h3>
+<p>برای کلاس سایه، با TP، FP و FN:</p>
+<div class="math-block">\[
+Precision=\frac{TP}{TP+FP+\varepsilon}
+\]</div>
+<div class="math-block">\[
+Recall=\frac{TP}{TP+FN+\varepsilon}
+\]</div>
+<div class="math-block">\[
+F1=\frac{2\,Precision\,Recall}{Precision+Recall+\varepsilon}
+\]</div>
+<div class="math-block">\[
+IoU=\frac{TP}{TP+FP+FN+\varepsilon}
+\]</div>
+<p>گزارش باید تعریف کلاس مثبت، تفکیک مکانی، روش هم‌ترازی و سیاست پیکسل‌های نامعتبر را مشخص کند. در صحنه‌های با عدم‌توازن شدید سطح سایه و روشن، Accuracy ساده معیار کافی نیست.</p>
+<h3>۱۲ـ۲. خطای مساحت</h3>
+<div class="math-block">\[
+E_A=
+\frac{|\hat A_{\mathrm{sh}}-A_{\mathrm{sh}}|}
+{A_{\mathrm{sh}}+\varepsilon}\times100
+\]</div>
+<p>Bias مساحت نیز با علامت گزارش می‌شود تا بیش‌برآورد و کم‌برآورد از هم تفکیک شوند.</p>
+<h3>۱۲ـ۳. خطای مرز</h3>
+<ul><li>ASSD: متوسط فاصله متقارن نقاط مرز؛</li><li>HD95: صدک ۹۵ فاصله Hausdorff؛</li><li>Mean Boundary Displacement: جابه‌جایی متوسط عمود بر مرز؛</li><li>خطای زمان آغاز و پایان سایه در سری زمانی.</li></ul>
+<p>HD95 نسبت به یک نقطه پرت از Hausdorff بیشینه مقاوم‌تر است، ولی باید همراه با ASSD گزارش شود.</p>
+<h3>۱۲ـ۴. خطای تابش و انرژی</h3>
+<p>برای پیش‌بینی <span class="math-inline">\(\hat y_i\)</span> و مرجع <span class="math-inline">\(y_i\)</span>:</p>
+<div class="math-block">\[
+MAE=\frac1N\sum_i|\hat y_i-y_i|
+\]</div>
+<div class="math-block">\[
+RMSE=\sqrt{\frac1N\sum_i(\hat y_i-y_i)^2}
+\]</div>
+<div class="math-block">\[
+MBE=\frac1N\sum_i(\hat y_i-y_i)
+\]</div>
+<div class="math-block">\[
+Bias_{\%}=
+100\frac{\sum_i(\hat y_i-y_i)}
+{\sum_i y_i+\varepsilon}
+\]</div>
+<p>نرمال‌سازی NRMSE باید شفاف باشد؛ تقسیم بر میانگین، دامنه یا صدک ۹۵ نتایج یکسانی نمی‌دهد. همبستگی زمانی فقط معیار کمکی است و جایگزین خطای مطلق و Bias نمی‌شود.</p>
+<h3>۱۲ـ۵. کیفیت عدم‌قطعیت</h3>
+<p>اگر مدل احتمال سایه ارائه کند، Brier score و log score برای ارزیابی پیش‌بینی احتمالاتی استفاده می‌شوند. همچنین:</p>
+<ul><li>پوشش بازه‌های ۸۰، ۹۰ و ۹۵ درصد؛</li><li>میانگین پهنای بازه؛</li><li>نمودار reliability/calibration؛</li><li>پوشش تفکیک‌شده بر حسب ارتفاع خورشید، نوع مانع و کلاس سطح.</li></ul>
+<p>بازه باریک با پوشش کمتر از مقدار هدف، عدم‌قطعیت را کمتر از واقع نشان می‌دهد؛ بازه بسیار عریض نیز اطلاع‌رسانی محدودی دارد. هر دو مؤلفه پوشش و sharpness باید گزارش شوند.</p>
+<h3>۱۲ـ۶. هزینه محاسباتی</h3>
+<p>حداقل موارد زیر ثبت شوند:</p>
+<ul><li>تعداد کل پرتوها؛</li><li>تعداد آزمون‌های دقیق پرتو–مثلث؛</li><li>تعداد گره‌های BVH بازدیدشده؛</li><li>زمان ساخت BVH؛</li><li>زمان پیش‌پردازش و زمان رهگیری؛</li><li>زمان کل wall-clock؛</li><li>حافظه اوج؛</li><li>زمان میانه و صدک ۹۵ در اجرای تکراری؛</li><li>مقیاس‌پذیری برحسب تعداد پنل، مثلث، timestamp و تراکم موانع.</li></ul>
+<h3>۱۲ـ۷. طراحی آزمون آماری</h3>
+<p>واحد مستقل تحلیل، سایت، روز یا صحنه است؛ نه تک‌تک پیکسل‌ها یا timestampهای هم‌بسته. برای مقایسه دو روش روی یک مجموعه، اختلاف زوجی در سطح صحنه/روز محاسبه می‌شود. فاصله اطمینان با paired block bootstrap در سطح سایت-روز یا صحنه و حداقل ۲۰۰۰ بازنمونه‌گیری قابل برآورد است. آزمون Wilcoxon signed-rank یا paired permutation برای مقایسه زوجی قابل استفاده است، مشروط بر اینکه واحدهای مستقل کافی موجود باشند.</p>
+<p>برای مدل‌سازی چند سایت و روز می‌توان مدل اثرات آمیخته تعریف کرد:</p>
+<div class="math-block">\[
+y_{m,s,d}=
+\beta_0+\beta_m+u_s+v_{d(s)}+\epsilon_{m,s,d}
+\]</div>
+<p>که در آن روش m اثر ثابت، سایت s و روز d اثر تصادفی/گروهی‌اند. تعامل روش با نوع زمین یا مانع نیز باید بررسی شود. در مجموعه‌ای از آزمون‌های متعدد، اصلاح Holm برای کنترل خطای خانواده‌ای پیشنهاد می‌شود. سطح معناداری، اندازه اثر و فاصله اطمینان باید همراه هم گزارش شوند.</p>
+<h3>۱۲ـ۸. تحلیل حساسیت وزن‌ها</h3>
+<p>وزن‌های <span class="math-inline">\(w_U,w_B,w_D,w_I\)</span> باید به‌صورت نظام‌مند تغییر کنند. یک طرح ساده:</p>
+<ul><li>وزن مساوی؛</li><li>وزن U غالب؛</li><li>وزن B غالب؛</li><li>وزن D غالب؛</li><li>وزن I غالب؛</li><li>وزن منتخب روی داده توسعه.</li></ul>
+<p>نتیجه روی داده آزمون فقط برای ارزیابی گزارش شود؛ انتخاب وزن پس از مشاهده آزمون، نشت اطلاعات و خوش‌بینی عملکرد ایجاد می‌کند.</p>
+<hr>
+<h2>۱۳. برنامه نمودارها و جدول‌های خروجی</h2>
+<p>هیچ نمودار ساختگی یا مقدار شبیه‌سازی‌نشده در این مقاله درج نمی‌شود. نمودارهای زیر پس از اجرای آزمایش واقعی تولید می‌شوند:</p>
+<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نمودار</th><th>محور افقی</th><th>محور عمودی</th><th>هدف</th></tr></thead><tbody><tr><td>Fig. 1</td><td>کیفیت در برابر بودجه</td><td>تعداد پرتو/هزینه</td><td>IoU یا خطای مساحت/انرژی</td><td>مقایسه کیفیت-هزینه</td></tr><tr><td>Fig. 2</td><td>زمان اجرا</td><td>روش/تراکم هندسه</td><td>زمان میانه و P95</td><td>کارایی محاسباتی</td></tr><tr><td>Fig. 3</td><td>نقشه مرجع و پیش‌بینی</td><td>مختصات سطح</td><td>ماسک سایه</td><td>نمایش کیفی سه صحنه</td></tr><tr><td>Fig. 4</td><td>نقشه باقیمانده مکانی</td><td>مختصات</td><td>خطای مرز یا مساحت محلی</td><td>کشف خطای موضعی</td></tr><tr><td>Fig. 5</td><td>اندازه‌گیری در برابر مدل</td><td>تابش اندازه‌گیری‌شده</td><td>تابش مدل</td><td>ارزیابی تابش با خط همانی</td></tr><tr><td>Fig. 6</td><td>کالیبراسیون احتمال سایه</td><td>احتمال پیش‌بینی</td><td>فراوانی مشاهده‌شده</td><td>ارزیابی UQ</td></tr><tr><td>Fig. 7</td><td>تراکم LiDAR در برابر خطا</td><td>نقطه بر مترمربع</td><td>RMSE/HD95/IoU</td><td>حساسیت به داده هندسی</td></tr><tr><td>Fig. 8</td><td>ارتفاع خورشید در برابر خطا</td><td>ارتفاع خورشیدی</td><td>IoU/خطای مساحت</td><td>حساسیت هندسی</td></tr><tr><td>Fig. 9</td><td>مطالعه حذف مؤلفه‌ها</td><td>مؤلفه حذف‌شده</td><td>تغییر خطا یا هزینه</td><td>سهم U/B/D/I</td></tr><tr><td>Fig. 10</td><td>توزیع باقیمانده‌ها</td><td>خطای مدل</td><td>فراوانی</td><td>تشخیص Bias و دنباله‌ها</td></tr></tbody></table></div>
+<h3>۱۳ـ۱. جدول نتایج صحنه‌های تحلیلی</h3>
+<div class="table-wrap"><table><thead><tr><th>صحنه</th><th>مقدار تحلیلی</th><th>مقدار TASER</th><th>خطای مطلق</th><th>وضعیت</th></tr></thead><tbody><tr><td>بدون مانع</td><td>0</td><td>پس از اجرای گزارش عددی تکمیل شود</td><td>پس از اجرا</td><td>آزمون واحد موجود</td></tr><tr><td>انسداد کامل</td><td>1</td><td>پس از اجرای گزارش عددی تکمیل شود</td><td>پس از اجرا</td><td>آزمون واحد موجود</td></tr><tr><td>دیوار قائم</td><td>0.038675 در fixture مشخص</td><td>پس از اجرای گزارش عددی تکمیل شود</td><td>پس از اجرا</td><td>آزمون واحد موجود</td></tr><tr><td>مانع پشت گیرنده</td><td>0</td><td>پس از اجرا</td><td>پس از اجرا</td><td>آزمون واحد موجود</td></tr></tbody></table></div>
+<h3>۱۳ـ۲. جدول مقایسه روش‌ها</h3>
+<div class="table-wrap"><table><thead><tr><th>روش</th><th>IoU</th><th>خطای مساحت</th><th>ASSD</th><th>RMSE تابش</th><th>زمان</th><th>تعداد پرتو</th></tr></thead><tbody><tr><td>یکنواخت درشت</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>یکنواخت ریز</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>BVH یکنواخت</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>مرزمحور</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>عدم‌قطعیت‌محور</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>اختلاف‌تفکیکی</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>اهمیت انرژی</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>TASER کامل</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>علامت «—» نشان‌دهنده نبود نتیجه تجربی است، نه صفر بودن خطا.</p>
+<hr>
+<h2>۱۴. شواهد موجود در مخزن مهراس و تفسیر مجاز آن‌ها</h2>
+<h3>۱۴ـ۱. وضعیت آزمون‌های هندسه موجود</h3>
+<p>در ۱ دسامبر ۲۰۲۶، گردش‌کار موجود «3D solar shadow geometry tests» در اجرای شماره ۱۰۷ روی commit با پیشوند ae067018 موفق بود. این گردش‌کار، کامپایل و آزمون‌های هندسی رهگیری پرتو و موانع پنل را اجرا می‌کند. این نتیجه، وضعیت پایه هندسه مهراس را نشان می‌دهد و به‌تنهایی اعتبارسنجی LiDAR یا دقت فیزیکی سایه در سایت واقعی نیست.</p>
+<h3>۱۴ـ۲. آزمون‌های تحلیلی TASER و شواهد CI جاری</h3>
+<p>پس از اصلاح اولویت، کنترل بودجه، reuse کردن BVH، cue هندسی مانع باریک و batch کردن نقاط quadrature، آخرین commit هسته اجرایی آزمون‌شده <code>7e5bb17d5b33850da2053d9e1206d96e5c9909b0</code> است:</p>
+<ul>
+<li><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47090463188">Workflow اختصاصی TASER، run #17</a>: ۱۷ آزمون هندسی TASER و ۶ آزمون downloader موفق؛</li>
+<li><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47090463255">Workflow هندسه مهراس، run #120</a>: ۱۰ آزمون هندسه رهگیری، ۲۷ آزمون هندسه موانع بام/پنل و ۱۷ آزمون TASER موفق.</li>
+</ul>
+<p>در run اختصاصی، ۱۷ آزمون در ۰٫۲۲۹ ثانیه و ۶ آزمون downloader در ۰٫۰۰۹ ثانیه اجرا شدند. در workflow هندسه، ۱۰ آزمون در ۰٫۰۲۹ ثانیه، ۲۷ آزمون در ۰٫۰۸۲ ثانیه و ۱۷ آزمون در ۰٫۱۴۰ ثانیه اجرا شدند. این زمان‌ها فقط مدت تست روی GitHub-hosted runner هستند، نه benchmark الگوریتم یا اثبات شتاب.</p>
+<p>این موفقیت نشان می‌دهد آزمون‌های تعریف‌شده با کد و رهگیر BVH مخزن پاس شده‌اند. اجرای benchmark تحلیلی مصنوعی نیز در همان run #17 موفق بود و فایل‌های CSV/JSON/SVG را به‌عنوان artifact تولید کرد. هیچ‌یک از این اجراها LiDAR validation، تطبیق سایه زمان‌مند یا اعتبارسنجی میدانی را انجام نداده‌اند.</p>
+<h3>۱۴ـ۳. شواهد موجود اعتبارسنجی تابش و تولید مهراس</h3>
+<p>در پوشه validations/results/component_yield_2026-10-25/ گزارش مقایسه تابش و تولید برای موقعیت <span class="math-inline">\(37.642870^\circ N,48.532053^\circ E\)</span> و سال مرجع ۲۰۲۳ موجود است. نکات مجاز برای گزارش:</p>
+<ol><li>تابع تولید مهراس در برابر مرجع مستقل pvlib با ورودی ساعتی یکسان، در شیب صفر اختلاف سالانه <span class="math-inline">\(-0.1174\%\)</span> و در شیب <span class="math-inline">\(32^\circ\)</span> اختلاف <span class="math-inline">\(-0.1201\%\)</span> نشان داده است. این آستانه تطبیق پیاده‌سازی است، نه دقت میدانی.</li><li>اصلاح قرارداد مرکز بازه تابش ساعتی، MAE را در شیب صفر از <span class="math-inline">\(24.792\)</span> به <span class="math-inline">\(0.866\,W/m^2\)</span> و در شیب <span class="math-inline">\(32^\circ\)</span> از <span class="math-inline">\(31.319\)</span> به <span class="math-inline">\(0.623\,W/m^2\)</span> کاهش داده است.</li><li>در مقایسه مدل انتقال روی صفحه با مؤلفه‌های PVGIS در شیب <span class="math-inline">\(32^\circ\)</span>، مدل Isotropic دارای MAE برابر <span class="math-inline">\(9.343\,W/m^2\)</span>، Hay–Davies برابر <span class="math-inline">\(2.567\,W/m^2\)</span> و Perez برابر <span class="math-inline">\(2.719\,W/m^2\)</span> گزارش شده است. این مقایسه تطبیق مدل‌های انتقال با داده مرجع PVGIS و ورودی یکسان است؛ مشاهده میدانی مستقل محسوب نمی‌شود.</li><li>گزارش، چند ماه با Bias بالاتر از غربالگری داخلی ±۲۰٪ مشخص کرده است. این ماه‌ها باید پیش از نتیجه‌گیری درباره مدل تابش بررسی شوند.</li><li>گزارش تصریح می‌کند داده اندازه‌گیری‌شده مستقل POA یا انرژی AC برای آن سایت در دسترس نبوده و اعتبارسنجی میدانی انجام نشده است.</li></ol>
+<p>بنابراین این اعداد فقط برای توصیف بلوغ مدل تابش و تولید مهراس درج می‌شوند. آن‌ها شاهد خطای هندسی TASER، دقت ماسک سایه، عملکرد الگوریتم تطبیقی یا اعتبارسنجی LiDAR نیستند.</p>
+<h3>۱۴ـ۴. وضعیت داده LiDAR</h3>
+<p>در خروجی‌های فعلی پوشه اعتبارسنجی مهراس، داده خام LiDAR، نقاط کنترل مستقل، حقیقت مبنای مشاهده‌ای ماسک سایه یا تصاویر زمان‌مند برچسب‌خورده برای TASER ثبت نشده است. بنابراین اجرای اعتبارسنجی LiDAR در این نسخه انجام نشده است. دیتاست‌های H3D، AHN4 و USGS 3DEP به‌عنوان مسیر داده پیشنهادی معرفی شده‌اند؛ هیچ‌کدام نباید پیش از دانلود، کنترل متادیتا و پردازش، «نتیجه استفاده‌شده در آزمایش TASER» نامیده شوند.</p>
+<hr>
+<h3>۱۴ـ۵. نتیجه Benchmark تحلیلی مصنوعی (SYNTHETIC_ANALYTIC)</h3>
+<p>اسکریپت <code>validation/taser/benchmark_analytic.py</code> چهار روش TASER، Uniform midpoint، Monte Carlo با seed ثابت و یک baseline ساده Adaptive Quadtree را روی چهار صحنه تحلیلی اجرا می‌کند. بودجه ثابت روش‌های یکنواخت و Monte Carlo برابر ۱۵٬۸۷۶ نمونه است. گیرنده یک مربع افقی یک مترمربعی است. نتایج این بخش صرفاً هندسه مصنوعی با مرجع تحلیلی‌اند و <strong>داده LiDAR یا مشاهده میدانی نیستند</strong>.</p>
+<h4>دیوار قائم با سایه تحلیلی</h4>
+<p>کسر سایه مرجع ۰٫۰۳۸۶۷۵۱۳۴۶ است.</p>
+<table><thead><tr><th>روش</th><th>تخمین</th><th>خطای مطلق</th><th>خطای نسبی</th><th>نمونه/پرتو</th><th>زمان (ثانیه)</th></tr></thead><tbody>
+<tr><td>TASER</td><td>0.0390625000</td><td>0.0003873654</td><td>1.0016%</td><td>5,265</td><td>0.631582</td></tr>
+<tr><td>Uniform midpoint</td><td>0.0403124213</td><td>0.0016372867</td><td>4.2334%</td><td>15,876</td><td>0.070822</td></tr>
+<tr><td>Monte Carlo</td><td>0.0378558831</td><td>0.0008192515</td><td>2.1183%</td><td>15,876</td><td>0.006762</td></tr>
+<tr><td>Adaptive Quadtree ساده</td><td>0</td><td>0.0386751346</td><td>100.0000%</td><td>9</td><td>0.000808</td></tr>
+</tbody></table>
+<p>در این اجرای منفرد، TASER نسبت به Uniform خطای کمتر و حدود ۶۶٫۸٪ نمونه کمتر داشت، اما زمان اجرا حدود ۸٫۹۲ برابر Uniform و ۹۳٫۴ برابر Monte Carlo بود. بنابراین صرفه‌جویی در تعداد نمونه به معنی کاهش زمان اجرا نیست. baseline ساده Quadtree به‌علت از دست‌دادن دیوار در نمونه‌های ریشه، با ۹ نمونه به‌اشتباه متوقف شد و سایه صفر گزارش کرد؛ این نتیجه منفی حفظ شده است.</p>
+<h4>مانع باریک بین نمونه‌های quadrature</h4>
+<p>کسر سایه مرجع ۰٫۰۰۲۳۲۰۵۰۸۱ است.</p>
+<table><thead><tr><th>روش</th><th>تخمین</th><th>خطای مطلق</th><th>خطای نسبی</th><th>نمونه/پرتو</th><th>زمان (ثانیه)</th></tr></thead><tbody>
+<tr><td>TASER</td><td>0.0022243924</td><td>0.0000961157</td><td>4.1420%</td><td>765</td><td>0.066150</td></tr>
+<tr><td>Uniform midpoint</td><td>0.0025195263</td><td>0.0001990183</td><td>8.5765%</td><td>15,876</td><td>0.074739</td></tr>
+<tr><td>Monte Carlo</td><td>0.0023935500</td><td>0.0000730419</td><td>3.1477%</td><td>15,876</td><td>0.004896</td></tr>
+<tr><td>Adaptive Quadtree ساده</td><td>0</td><td>0.0023205081</td><td>100.0000%</td><td>9</td><td>0.000799</td></tr>
+</tbody></table>
+<p>در این صحنه TASER با ۹۵٫۲٪ نمونه کمتر از روش‌های ثابت، خطای کمتری از Uniform داشت و در همین اجرای تک‌باره حدود ۱۱٫۵٪ سریع‌تر از Uniform بود؛ Monte Carlo برای seed منتخب خطای کمتری داشت و حدود ۱۳٫۵ برابر سریع‌تر اجرا شد. بنابراین این مشاهده، برتری مطلق TASER را نشان نمی‌دهد.</p>
+<p>در صحنه بدون مانع و انسداد کامل، هر چهار روش در این اجرا جواب دقیق صفر و یک تولید کردند. خطای نسبی برای مرجع صفر تعریف نمی‌شود و گزارش نشده است. این benchmark تنها چهار صحنه و یک اجرا برای هر روش دارد؛ تکرارهای مستقل، فاصله اطمینان، آزمون آماری و ارزیابی حساسیت seed انجام نشده است. زمان‌ها مختص GitHub-hosted runner هستند. حافظه گزارش‌شده از <code>tracemalloc</code> می‌آید و همه تخصیص‌های native NumPy یا RSS کل فرایند را پوشش نمی‌دهد.</p>
+<p>با batch کردن parent/child ray queries، زمان تک‌اجرای دیوار از ۰٫۸۹۵۶۹۹ به ۰٫۶۳۱۵۸۲ ثانیه و مانع باریک از ۰٫۰۸۷۲۸۱ به ۰٫۰۶۶۱۵۰ ثانیه کاهش مشاهده‌شده داشت؛ این اختلاف تک‌اجراست و به‌عنوان شتاب آماری یا درصد بهبود تعمیم‌یافته گزارش نمی‌شود.</p>
+<p>فایل‌های نتیجه در مسیر <code>validation/taser/results/analytic/</code> ذخیره شده‌اند: CSV، JSON manifest، SVG و گزارش Markdown.</p>
+<h2>۱۵. تهدیدهای اعتبار و محدودیت‌ها</h2>
+<ol><li><strong>وابستگی به هندسه ورودی:</strong> هیچ الگوریتم پالایش نمی‌تواند جزئیاتی را که در DEM یا مش وجود ندارند بازیابی کند. افزایش نمونه‌برداری از یک DEM کم‌تفکیک، داده جدید تولید نمی‌کند.</li><li><strong>عدم‌قطعیت ثبت:</strong> اختلاف افقی کوچک در ارتفاع خورشیدی پایین می‌تواند طول سایه را تغییر دهد.</li><li><strong>مدل مانع:</strong> جعبه محدودکننده چرخیده، جایگزین همیشگی مش CAD یا سطح LiDAR نیست؛ برای دودکش باریک، درخت و اجزای معماری ممکن است خطای سیلوئت ایجاد کند.</li><li><strong>مدل خورشید:</strong> استفاده از NOAA ساده‌شده در نسخه جاری مهراس، جایگزین آزمون SPA نیست.</li><li><strong>قرص خورشید:</strong> مدل نقطه‌ای، نیم‌سایه را بازنمایی نمی‌کند.</li><li><strong>تابش پخشی:</strong> تقریب همسانگرد و مدل میدان دید باید از هم تفکیک شوند. سایه مستقیم به‌تنهایی برای کاهش DHI کافی نیست.</li><li><strong>پوشش گیاهی:</strong> مانع کدر برای تاج درخت ممکن است اثر را بیش‌برآورد کند.</li><li><strong>سایه جزئی و توان:</strong> کسر مساحت سایه، به‌صورت خطی معادل افت توان الکتریکی نیست؛ آرایش سری/موازی، دیود بای‌پس و مشخصات ماژول باید مدل شوند.</li><li><strong>برآورد خطای داخلی:</strong> اختلاف دو تفکیک یک estimator است و تا زمانی که با خطای واقعی در مجموعه تحلیلی و میدانی کالیبره نشده، bound تضمین‌شده نیست.</li><li><strong>استقلال آماری:</strong> پیکسل‌ها و timestampهای مجاور هم‌بسته‌اند. تحلیل مبتنی بر فرض استقلال تمام پیکسل‌ها می‌تواند فاصله اطمینان را بیش‌ازحد کوچک نشان دهد.</li><li><strong>نمایندگی داده:</strong> یک سایت شهری یا یک دوره LiDAR برای نتیجه‌گیری در تمام اقلیم‌ها و انواع ساختمان کافی نیست.</li><li><strong>نتایج فعلی محدود:</strong> هسته اجرایی فعلی، نمونه‌ای قطعی برای صفحه افقی مستطیلی است و ادعای اجرای همه معادلات کامل مقاله را ندارد.</li></ol>
+<hr>
+<h2>۱۶. بازتولیدپذیری و ساختار گزارش هر اجرا</h2>
+<p>هر اجرای پژوهشی TASER باید دارای manifest ماشینی باشد که حداقل این موارد را نگهداری کند:</p>
+<ul><li>شناسه اجرا، commit SHA و نسخه کد؛</li><li>سیستم‌عامل، نسخه Python و کتابخانه‌ها؛</li><li>CPU، تعداد thread و RAM؛</li><li>EPSG افقی، datum عمودی و واحدها؛</li><li>منبع، نسخه و تاریخ برداشت DEM/DSM/LiDAR؛</li><li>روش طبقه‌بندی و ساده‌سازی مش؛</li><li>شناسه پنل، مختصات، ابعاد، زاویه و نرمال؛</li><li>timestamp، timezone، قرارداد زمانی و نسخه SPA؛</li><li>منبع DNI/DHI/GHI و مدل انتقال؛</li><li>آلبدو و مدل پوشش گیاهی؛</li><li>تعداد پرتو، عمق، تلرانس، وزن‌های U/B/D/I و بودجه؛</li><li>seed یا روش تولید نمونه تصادفی؛</li><li>تعداد نمونه‌های Monte Carlo؛</li><li>خروجی تخمین، عدم‌قطعیت، هزینه، وضعیت توقف و checksum داده.</li></ul>
+<p>فایل‌های خروجی پیشنهادشده:</p>
+<ul><li>manifest.json</li><li>shadow_probability.tif یا فایل شبکه‌ای معادل</li><li>shadow_mask.tif</li><li>panel_hourly.csv</li><li>irradiance_hourly.csv</li><li>adaptive_cells.geojson یا VTK</li><li>metrics.json</li><li>figures/</li><li>report.md</li></ul>
+<p>داده ورودی و خروجی هر run باید تغییرناپذیر و با شناسه نسخه ذخیره شود. نتایج اجراهای مختلف نباید بدون گزارش نسخه و پارامترها در یک پوشه latest با هم مخلوط شوند.</p>
+<hr>
+<h2>۱۷. نتیجه‌گیری</h2>
+<p>TASER یک چارچوب روش‌شناختی برای ادغام هندسه سه‌بعدی، موقعیت دقیق خورشید، رهگیری پرتو، پالایش تطبیقی سطح پنل، تحلیل عدم‌قطعیت و محاسبه تابش/انرژی ارائه می‌کند. اصل روش آن است که منابع محاسباتی نه به‌صورت یکنواخت، بلکه با توجه به اختلاف چندتفکیکی، پیچیدگی مرز، عدم‌قطعیت و حساسیت QoI تخصیص یابند.</p>
+<p>در مخزن Mahras، هسته اولیه انتگرال‌گیری تطبیقی روی گیرنده مستطیلی افقی با استفاده از BVH موجود افزوده شده و هفت آزمون تحلیلی اولیه در GitHub Actions موفق بوده‌اند. این دستاورد یک گام پیاده‌سازی است، نه اثبات برتری روش. داده‌های موجود اعتبارسنجی مهراس درباره تابش و تولید هستند و به‌عنوان اعتبارسنجی سایه یا LiDAR تفسیر نمی‌شوند.</p>
+<p>گام بعدی پژوهش، تکمیل پوشش گیرنده‌های مایل و مش مثلثی، اتصال مدل هم‌بسته عدم‌قطعیت ارتفاع، قرص خورشید، میدان دید diffuse و مدل الکتریکی سلول است. سپس باید پروتکل LiDAR مستقل و داده میدانی زمان‌مند روی چند سایت اجرا شود. فقط پس از آن می‌توان درباره دقت، کالیبراسیون عدم‌قطعیت، کاهش خطا و صرفه‌جویی محاسباتی TASER نتیجه تجربی گزارش کرد.</p>
+<hr>
+<h2>منابع</h2>
+<p>[1] Rodríguez, E., García-Ferrero, J., Sánchez-Aparicio, M., Iglesias, J. M., Oliver-Serra, A., Santos, M. J., Andrés-Anaya, P., Cascón, J. M., Montero García, G., et al. (2024). Validation of a 3D Local-Scale Adaptive Solar Radiation Model by Using Pyranometer Measurements and a High-Resolution Digital Elevation Model. <em>Sensors</em>, 24(6), 1823. <a href="https://doi.org/10.3390/s24061823" target="_blank" rel="noopener">https://doi.org/10.3390/s24061823</a></p>
+<p>[2] Reda, I., &amp; Andreas, A. (2004). Solar position algorithm for solar radiation applications. <em>Solar Energy</em>, 76(5), 577–589. <a href="https://doi.org/10.1016/j.solener.2003.12.003" target="_blank" rel="noopener">https://doi.org/10.1016/j.solener.2003.12.003</a></p>
+<p>[3] Reda, I., &amp; Andreas, A. (2008). <em>Solar Position Algorithm for Solar Radiation Applications (Revised)</em>. NREL/TP-560-34302. <a href="https://doi.org/10.2172/15003974" target="_blank" rel="noopener">https://doi.org/10.2172/15003974</a></p>
+<p>[4] U.S. Geological Survey. (2025). <em>3D Elevation Program (3DEP) Lidar Base Specification and Topographic Data Quality Levels</em>. <a href="https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls" target="_blank" rel="noopener">https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls</a></p>
+<p>[5] Bui, L. K., &amp; Glennie, C. L. (2023). Estimation of lidar-based gridded DEM uncertainty with varying terrain roughness and point density. <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>, 7, 100028. <a href="https://doi.org/10.1016/j.ophoto.2022.100028" target="_blank" rel="noopener">https://doi.org/10.1016/j.ophoto.2022.100028</a></p>
+<p>[6] Berger, M. J., &amp; Oliger, J. (1984). Adaptive mesh refinement for hyperbolic partial differential equations. <em>Journal of Computational Physics</em>, 53(3), 484–512. <a href="https://doi.org/10.1016/0021-9991(84)90073-1" target="_blank" rel="noopener">https://doi.org/10.1016/0021-9991(84)90073-1</a></p>
+<p>[7] Möller, T., &amp; Trumbore, B. (1997). Fast, minimum storage ray-triangle intersection. <em>Journal of Graphics Tools</em>, 2(1), 21–28. <a href="https://doi.org/10.1080/10867651.1997.10487468" target="_blank" rel="noopener">https://doi.org/10.1080/10867651.1997.10487468</a></p>
+<p>[8] Perez, R., Seals, R., &amp; Michalsky, J. (1990). Modeling daylight availability and irradiance components from direct and global irradiance. <em>Solar Energy</em>, 44(5), 271–289. <a href="https://doi.org/10.1016/0038-092X(90)90055-H" target="_blank" rel="noopener">https://doi.org/10.1016/0038-092X(90)90055-H</a></p>
+<p>[9] Hay, J. E., &amp; Davies, J. A. (1980). Calculation of the solar radiation incident on an inclined surface. In <em>Proceedings of the First Canadian Solar Radiation Data Workshop</em>.</p>
+<p>[10] Reindl, D. T., Beckman, W. A., &amp; Duffie, J. A. (1990). Evaluation of hourly tilted surface radiation models. <em>Solar Energy</em>, 45(1), 9–17. <a href="https://doi.org/10.1016/0038-092X(90)90061-G" target="_blank" rel="noopener">https://doi.org/10.1016/0038-092X(90)90061-G</a></p>
+<p>[11] Klucher, T. M. (1979). Evaluation of models to predict insolation on tilted surfaces. <em>Solar Energy</em>, 23(2), 111–114. <a href="https://doi.org/10.1016/0038-092X(79)90110-5" target="_blank" rel="noopener">https://doi.org/10.1016/0038-092X(79)90110-5</a></p>
+<p>[12] Quaschning, V., &amp; Hanitsch, R. (1996). Numerical simulation of current-voltage characteristics of photovoltaic systems with shaded solar cells. <em>Solar Energy</em>, 56(6), 513–520. <a href="https://doi.org/10.1016/0038-092X(96)00006-0" target="_blank" rel="noopener">https://doi.org/10.1016/0038-092X(96)00006-0</a></p>
+<p>[13] Bishop, J. W. (1988). Computer simulation of the effects of electrical mismatches in photovoltaic cell interconnection circuits. <em>Solar Cells</em>, 25(1), 73–89. <a href="https://doi.org/10.1016/0379-6787(88)90059-2" target="_blank" rel="noopener">https://doi.org/10.1016/0379-6787(88)90059-2</a></p>
+<p>[14] McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics</em>, 21(2), 239–245. <a href="https://doi.org/10.1080/00401706.1979.10489755" target="_blank" rel="noopener">https://doi.org/10.1080/00401706.1979.10489755</a></p>
+<p>[15] Sobol, I. M. (2001). Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates. <em>Mathematics and Computers in Simulation</em>, 55(1–3), 271–280. <a href="https://doi.org/10.1016/S0378-4754(00)00270-6" target="_blank" rel="noopener">https://doi.org/10.1016/S0378-4754(00)00270-6</a></p>
+<p>[16] ISPRS. <em>Benchmark on Semantic Segmentation of High-Resolution 3D Point Clouds and Meshes: Hessigheim 3D (H3D).</em> <a href="https://www2.isprs.org/commissions/comm2/wg2/benchmark/" target="_blank" rel="noopener">https://www2.isprs.org/commissions/comm2/wg2/benchmark/</a></p>
+<p>[17] Actueel Hoogtebestand Nederland (AHN). (2026). <em>The Netherlands Digital Elevation Model (AHN4)</em>. Distributed by OpenTopography. DOI: <a href="https://doi.org/10.5069/G9CN725M" target="_blank" rel="noopener">https://doi.org/10.5069/G9CN725M</a></p>
+<p>[18] Holmgren, W. F., Hansen, C. W., &amp; Mikofski, M. A. (2018). pvlib python: a Python package for modeling solar energy systems. <em>Journal of Open Source Software</em>, 3(29), 884. <a href="https://doi.org/10.21105/joss.00884" target="_blank" rel="noopener">https://doi.org/10.21105/joss.00884</a></p>
+<p>[19] Wechsler, S. P. (2007). Uncertainties associated with digital elevation models for hydrologic applications: a review. <em>Hydrology and Earth System Sciences</em>, 11, 1481–1500. <a href="https://doi.org/10.5194/hess-11-1481-2007" target="_blank" rel="noopener">https://doi.org/10.5194/hess-11-1481-2007</a></p>
+<hr>
+<h2>پیوست A. قرارداد اجرای نمونه موجود</h2>
+<p>نمونه فعلی در مهراس از API زیر استفاده می‌کند:</p>
+<pre><code class="language-python">from solar.taser_adaptive import taser_adaptive_shadow_fraction
+
+result = taser_adaptive_shadow_fraction(
+    receiver_bounds=(0.0, 1.0, 0.0, 1.0),
+    obstacle_triangles=triangles,        # shape: (n_triangles, 3, 3), metres
+    sun_direction=(0.0, 0.5, 0.8660254), # receiver-to-sun direction in ENU
+    absolute_tolerance=0.002,
+    max_rays=200_000,
+    max_depth=12,
+    direct_energy_weight=1.0,
+)
+
+print(result.shadow_fraction)
+print(result.estimated_absolute_error)
+print(result.rays_cast, result.refined_cells, result.status)</code></pre>
+<p>این رابط فقط برای صفحه مستطیلی افقی با موانع مثلثی کدر تعریف شده است. ورودی‌ها باید در یک دستگاه مختصات متریک مشترک باشند. پارامتر direct_energy_weight یک امتیاز اهمیت انرژی نرمال‌شده در [0,1] است و هنوز حساسیت مشتق‌محور QOI، DNI، POA یا انرژی الکتریکی را محاسبه نمی‌کند.</p>
+<h2>اسناد ممیزی و دیتاست</h2>
+<p><a href="TASER_technical_audit_2026-12-03.md">ممیزی فنی و علمی TASER در ۳ دسامبر ۲۰۲۶</a> | <a href="TASER_dataset_register_2026-12-03.md">ثبت دیتاست‌ها، مجوز، CRS و شرایط دسترسی</a></p>
+<p>تا زمان نسخه ۱٫۲ هیچ‌یک از H3D، AHN4، USGS 3DEP یا DALES در مخزن دانلود و برای shadow validation استفاده نشده‌اند.</p>
+<h2>پیوست B. چک‌لیست پیش از ادعای دقت تجربی</h2>
+<ul><li>[ ] نسخه SPA در برابر پیاده‌سازی مرجع مستقل آزمون شده است.</li><li>[ ] تبدیل شمال حقیقی/شمال شبکه و datum ارتفاعی مستند شده است.</li><li>[ ] هندسه مانع از DTM/DSM/مش با جلوگیری از double-counting ساخته شده است.</li><li>[ ] صحنه‌های تحلیلی A تا J پاس شده‌اند.</li><li>[ ] مدل قرص خورشید و نیم‌سایه آزمون شده است.</li><li>[ ] انتشار عدم‌قطعیت ارتفاعی هم‌بسته اجرا شده است.</li><li>[ ] روش‌های B0 تا B9 تحت بودجه یکسان مقایسه شده‌اند.</li><li>[ ] آزمون حذف U/B/D/I و حساسیت وزن‌ها اجرا شده است.</li><li>[ ] LiDAR با نقاط کنترل مستقل ارزیابی شده است.</li><li>[ ] سایه با تصویر یا تابش اندازه‌گیری‌شده و timestamp دقیق مقایسه شده است.</li><li>[ ] تقسیم داده مکانی/زمانی مستقل بوده است.</li><li>[ ] فاصله اطمینان و تحلیل bootstrap در سطح سایت/روز محاسبه شده است.</li><li>[ ] زمان، حافظه، تعداد پرتو و آزمون مثلث گزارش شده‌اند.</li><li>[ ] هیچ نتیجه‌ای از شبیه‌سازی هندسی به‌عنوان اندازه‌گیری میدانی معرفی نشده است.</li></ul>
+</main></div>
+</body></html>

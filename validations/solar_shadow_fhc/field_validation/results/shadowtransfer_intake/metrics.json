@@ -1,0 +1,2849 @@
+{
+  "schema_version": 1,
+  "status": "dataset_intake_qc_only_not_mahras_field_validation",
+  "dataset": "shagunmittal/ShadowTransfer",
+  "revision": "5bef90e",
+  "doi": "10.57967/hf/11483",
+  "subset": "data_loco/fold_0_holdout_phoenix/highres/test",
+  "sample_count": 150,
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "numpy": "2.5.5",
+    "commit": "b9ddb7b90a23bd91798cc25ad222792d4d3b6e24",
+    "run_id": "47589351943"
+  },
+  "summary": {
+    "mean_shadow_pixel_fraction": 0.05920921043113426,
+    "median_shadow_pixel_fraction": 0.043921576605902776,
+    "min_shadow_pixel_fraction": 0.0,
+    "max_shadow_pixel_fraction": 0.279052734375,
+    "empty_mask_count": 21,
+    "full_mask_count": 0
+  },
+  "samples": [
+    {
+      "filename": "phoenix_session01_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9366706534047,
+      "center_lat": 33.623700967449764,
+      "tile_name": "m_3311117_se_12_030_20230615",
+      "pair_id": "001",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.24400499131944445,
+      "image_sha256": "34a63a231155d18a515b907e8fb8a80eee9b11b4c32142de4a4a5d92effd147b",
+      "mask_sha256": "6827c50c11156b4b0c92ede804f68a94890bbc768b07c7d93ed932b8ffe81661"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.96527378860175,
+      "center_lat": 33.35174840789776,
+      "tile_name": "m_3311141_nw_12_030_20230917",
+      "pair_id": "002",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.2017144097222222,
+      "image_sha256": "64d9263c11da4a78b49be74d7949e5b7fc7b78564dd47fb0b4aa68d9fde0889c",
+      "mask_sha256": "6457e8d2ee7d572275d1448933dc2bac5db77414b5ce8e94407432052506d26a"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.96775387561594,
+      "center_lat": 33.31029435066052,
+      "tile_name": "m_3311141_nw_12_030_20230917",
+      "pair_id": "003",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.14848497178819445,
+      "image_sha256": "965963b4a3d976aaaba3a21aa8928f2240c082ec30a0c3b568722243122fc58b",
+      "mask_sha256": "f0c90b52a38283cfc37e0ecfc09885db445268407c8d1e251916ece68b2b38e8"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.06784116237573,
+      "center_lat": 33.87493645476312,
+      "tile_name": "m_3311216_nw_12_030_20230616",
+      "pair_id": "004",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.027547200520833332,
+      "image_sha256": "57af04abbd0709e6e25c9b1171775b758eb40a54c0c31ddd7eba2d0522afec09",
+      "mask_sha256": "220555f457ab27bb1ac93114ff46b1f67f971df61b27af8ec66efa44771a0dc8"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.02549451076376,
+      "center_lat": 33.26506529959525,
+      "tile_name": "m_3311248_se_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06175401475694445,
+      "image_sha256": "c9b81f134e70e87fc1ae233ca05d4e8b7eb071231cbe5617a3526d190f708a80",
+      "mask_sha256": "9faf7ff985b0399600db885ac3d1782ede1247de5cb9edfdb3989f29cc1fa794"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24490893633461,
+      "center_lat": 33.737153331224924,
+      "tile_name": "m_3311223_nw_12_030_20230616",
+      "pair_id": "006",
+      "shadow_types": [
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03367784288194445,
+      "image_sha256": "b6dd6dd4ee3df70112723b0445f4830bc7603264fe80e1ddceeeb860c6ec34af",
+      "mask_sha256": "a6021190b160775706867eec72c661087eec91a9ca780d047d76b101dd224776"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.32927527528716,
+      "center_lat": 33.505272083919046,
+      "tile_name": "m_3311230_sw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.08095296223958333,
+      "image_sha256": "e900832d73093114d741f185c551de144bacd9b91c07c9fca2208b3cfbc75b2c",
+      "mask_sha256": "02ecdb57df95c06adfa00eda638d09ce124c1a2206613ab9e63034b9dc7b0407"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.08481491177744,
+      "center_lat": 33.698492313829256,
+      "tile_name": "m_3311224_nw_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.04836697048611111,
+      "image_sha256": "359f53a3b52b5aad8f53dfea6699627fcbb2fcef7995f7c703a2122e8b0279c2",
+      "mask_sha256": "6eaa8cc185e7917cd72bbdfa55333bed413ce18c7ed2c2d4d57f03d5e157fdf5"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.16471424563424,
+      "center_lat": 33.51954778112836,
+      "tile_name": "m_3311231_se_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.09490966796875,
+      "image_sha256": "f0954714970240818ac83849987f653e10cf7e9f6e79b6a5dd232797c2cdf1a1",
+      "mask_sha256": "a7766b1b9eabba1fd0ec670107b308a22bd413ce5b0755a5b09910dfdac3419a"
+    },
+    {
+      "filename": "phoenix_session01_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.17278007840696,
+      "center_lat": 33.443872697021,
+      "tile_name": "m_3311239_ne_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.04185655381944445,
+      "image_sha256": "0f57cd15b85427b024d7347f764d9a99e7cad0f597230d82075b730277bb6529",
+      "mask_sha256": "62e4856820784c80cc8930b4c98269e68f58986590cf848640cac65f06100288"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.93908263843517,
+      "center_lat": 33.77495122482142,
+      "tile_name": "m_3311109_sw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.04885525173611111,
+      "image_sha256": "0e1f4852d380b66f56ebe35efd06d6587a023cb771cf88df4b5abfc2d65f56f8",
+      "mask_sha256": "0ab8be767e5c93c1872829667ca6a77683c5165b77aff41828d0edd92a625598"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.89659894176022,
+      "center_lat": 33.606977441867365,
+      "tile_name": "m_3311125_ne_12_030_20230915",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.12773301866319445,
+      "image_sha256": "298409fad5a70652497685c043857d7348e1cdc10511eaf77892489874e478b1",
+      "mask_sha256": "bce26e1081ec1b391c54c45d7479163d2ae3bae858a9f283c5b807f22d0a6b7f"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9128315667804,
+      "center_lat": 33.53671382455777,
+      "tile_name": "m_3311125_se_12_030_20230915",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.08585611979166667,
+      "image_sha256": "eb973b60e2e405b519ff4b6a6ca3af4034d3f02774020fe77510645c889f5e1b",
+      "mask_sha256": "6cd93217dcc15c1d8fc0854515fe2760febd5bca484882a7bebd87e42204babc"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.89678165378174,
+      "center_lat": 33.49991125811398,
+      "tile_name": "m_3311125_se_12_030_20230915",
+      "pair_id": "004",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.059590657552083336,
+      "image_sha256": "d72a1a78990d705ed146c3dcc3ef40db2d0a74f3c9238e0fee0ac43482c73b3a",
+      "mask_sha256": "4b9e29cfde8524ae693b181a8538ec1750b9da83334ca73321391626f5f8ccb2"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.09297901740942,
+      "center_lat": 33.51199626256258,
+      "tile_name": "m_3311232_sw_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.059807671440972224,
+      "image_sha256": "81f469dc011431880795ffe8c794297169a482fcca1e3845612c60ac11db1a0a",
+      "mask_sha256": "a8f496cef91f75f847b91f8e5195e9e72022164dc6a952801fabbf70799b3e19"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.05506631834025,
+      "center_lat": 33.3198592631994,
+      "tile_name": "m_3311248_ne_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.019883897569444444,
+      "image_sha256": "709e7b501e910fc2d38008481e8dc8ef3ef33f73f3a39a42a77514853ab4f158",
+      "mask_sha256": "ed10c69ed02ab1daef2541423d629c522223b223d4a1f3fd439dec44e3de7fc0"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.2734306004938,
+      "center_lat": 33.508239638090245,
+      "tile_name": "m_3311230_se_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03535291883680555,
+      "image_sha256": "29ab6372f1480020a7ffdd5f0b9f12ce71e7052d03d01a637411ef5c52940e16",
+      "mask_sha256": "a79c18ca64564b1e272ef9ca43c8be9cc1dac4e2fb8630b6f931942602c627e0"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.215410012965,
+      "center_lat": 33.502024345442855,
+      "tile_name": "m_3311231_sw_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.017130533854166668,
+      "image_sha256": "8deee26ff933f1f426c14825e29f0eb2252ad1813468d9a65bb35df37c7f6c23",
+      "mask_sha256": "d328bebf475765400aaf02fd6555ff3d7132c0591fb9449392a1379966ffb3ab"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24737207709053,
+      "center_lat": 33.34630370910971,
+      "tile_name": "m_3311247_nw_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "f670c3b280debe5b19c5d74380d9bc653007d933b82f4ce7e15db91ad58c11d9",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session02_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.12543221249754,
+      "center_lat": 33.62012900017793,
+      "tile_name": "m_3311231_ne_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.08817545572916667,
+      "image_sha256": "4f7be2064ea5cfd20c3c17a64261047603e22de93c6e4d14a530f8d8329583ca",
+      "mask_sha256": "38925f8c6336057a79741c262eed59ea32346fc581276a728678f5dbbed9c59e"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.94324055519884,
+      "center_lat": 33.779211693581985,
+      "tile_name": "m_3311109_sw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.059427897135416664,
+      "image_sha256": "530bfe07e1644a125a5ba6282aa0ae90f3d713cc29aa9e18329b3fb0c13fb2d8",
+      "mask_sha256": "34263c31ee5d728c41665b84cef5bb3e130722359728dbf32743f0fa24f054a4"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.94686608318021,
+      "center_lat": 33.730375325103886,
+      "tile_name": "m_3311117_nw_12_030_20230616",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.05113389756944445,
+      "image_sha256": "03762f89136f1d639c4e04439a690b1a62d7788c3086ba76cccea7dec3f0978f",
+      "mask_sha256": "a6362209baeb8b785a257e5c6ebeab77a2af9cab2267eae5205023b0c09c1e1c"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.237573060669,
+      "center_lat": 33.911690845317565,
+      "tile_name": "m_3311207_sw_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.020372178819444444,
+      "image_sha256": "53d95e7263ffd2ee93d7ce9a006336efba06a3c2d295d968590e7567742d3da6",
+      "mask_sha256": "bf90e0be5ee8b88509cf7f9eb09f19a5e7bade98d71b69d8d82f558b9f003ac1"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.25318204807623,
+      "center_lat": 33.81387044055844,
+      "tile_name": "m_3311214_ne_12_030_20230616",
+      "pair_id": "004",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "88922b564efce8b0a1fb72bff294ae9bb48ba174778aa2cc96043f50b44934ef",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24808112362645,
+      "center_lat": 33.55152283986573,
+      "tile_name": "m_3311230_se_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.11334228515625,
+      "image_sha256": "1b248b607088705d45f29f958b38ec8f454f579b359ad935aeff1a95204264f6",
+      "mask_sha256": "17d3d3126b193a84925899b8aa5ea1045fd03a52c869a3a0a3bd5e904006f14f"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.2760823330032,
+      "center_lat": 33.45401815879645,
+      "tile_name": "m_3311238_ne_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0874362521701389,
+      "image_sha256": "d4bde1d14f468c55f139fbe8de053fbb99e6b644944d4b8d2351e5942fbd4641",
+      "mask_sha256": "cbc17767d980f03fd7976ce13ad330274bcbd071edf7dcd4acfcff0e2890f52a"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.23173064809609,
+      "center_lat": 33.403021249016824,
+      "tile_name": "m_3311239_sw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "13544074878cc06bbc3a1368e9846c7011fe87baaf1cc82f334d5abca9b4ca48",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.27916971387495,
+      "center_lat": 33.41995647787496,
+      "tile_name": "m_3311238_se_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.08420817057291667,
+      "image_sha256": "f442e9487d505f6745987db3e039d7953b8834e96ad17d286ec7f8655fadadf9",
+      "mask_sha256": "87b5ccb3388d1b5829a65898e0dc08ad1e960e69463a084b49ffb031f4dc57ef"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.08686389079128,
+      "center_lat": 33.29660509269835,
+      "tile_name": "m_3311248_sw_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Under-structure shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.015021430121527778,
+      "image_sha256": "a451da9e090a6ed07108c5a52dd345ecab9dbcc3501f27e2ce647a2a42434486",
+      "mask_sha256": "66e70e9bf348381eb924bad97a7f19ae14e3b3fbc9dba9b90077f1aae3be709b"
+    },
+    {
+      "filename": "phoenix_session03_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.16274081564636,
+      "center_lat": 33.854943881832305,
+      "tile_name": "m_3311215_ne_12_030_20230616",
+      "pair_id": "010",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.035210503472222224,
+      "image_sha256": "507e8d650a8d0b0c4ab2c1cc71553da76eaaaea7cd43f9a9bd4a610d0521d5e4",
+      "mask_sha256": "8b2b925bbba88e963794ddfc86b91918c160379b3ebbc3b23ba8b51cd6d91084"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.96152806838596,
+      "center_lat": 33.76115030395856,
+      "tile_name": "m_3311109_sw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1400146484375,
+      "image_sha256": "bcc57128cb22794391aadf1ff7c99629c23a5a2d7b9201ce380117b5fb0916d4",
+      "mask_sha256": "82d83a021ba9c4af473c9479ccf44597b30afd4235f33fafc78f519dba2f3199"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.97755284478474,
+      "center_lat": 33.64229169411878,
+      "tile_name": "m_3311117_sw_12_030_20230616",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1485663519965278,
+      "image_sha256": "499bf9fc9dfa4f1061e4b0bc98a99aec78e8e9de1ad4a6fd19ba5339d352f385",
+      "mask_sha256": "0d45eb79fcdca602b2e7996792b068727e5ec856cb28f9f9ac3a7a84a1c7bf9f"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.90237113870175,
+      "center_lat": 33.4778189985122,
+      "tile_name": "m_3311133_ne_12_030_20230915",
+      "pair_id": "003",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.20060899522569445,
+      "image_sha256": "a0765e295a48f80a5174da3850380136b6e5bf2595bf4ce915d3b884e10003df",
+      "mask_sha256": "6579a3349c04a0703d299b8a309ec62e6fe27cc15a9cf6905845bfe39860b801"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.03826740280746,
+      "center_lat": 33.60140406540869,
+      "tile_name": "m_3311232_ne_12_030_20230917",
+      "pair_id": "004",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0799289279513889,
+      "image_sha256": "5650e426c505063576d7fd3fdbe59366b4d918e79e96ee61854aa495e04e184e",
+      "mask_sha256": "3f6b1bc1f7e38f1f31bb739676e756743aa99012971dd646981bfe13f4c4d77f"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.2000732112735,
+      "center_lat": 33.8178854558053,
+      "tile_name": "m_3311215_nw_12_030_20230616",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.013088650173611112,
+      "image_sha256": "d77db50cb2e81774218d3b78dc59c708e20064b2b6a631e3aa72c8ab86d4d9d8",
+      "mask_sha256": "300aad77316a30bd520f6016dcee2d3d44c556b31ba57e64720da00913954b26"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.35300761661412,
+      "center_lat": 33.47975006790033,
+      "tile_name": "m_3311238_nw_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1555514865451389,
+      "image_sha256": "5442bd0a077f48a9d231d41c71d3ea98b0337a3869626d2d4474aa1f2c2b654a",
+      "mask_sha256": "28628dcfa41aa3abeca522bc8fa0f0eeb92c4630720cf4e335e63b1c4a29d475"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.22500382346331,
+      "center_lat": 33.319757930948896,
+      "tile_name": "m_3311247_nw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03618028428819445,
+      "image_sha256": "8cc154cb4eeac6801a557d333af108293a9e2d759206532e8a062a6448dfbc1b",
+      "mask_sha256": "1ada0456f6e65be8f3ddbc63bf3743ede3a4013599b1487f3269ce4cb4f94d3e"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.3121860227483,
+      "center_lat": 33.414530274954245,
+      "tile_name": "m_3311238_se_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.008314344618055556,
+      "image_sha256": "643ca3439c0c714872f62e2da62a59b6748d4633276a0db41cc1f7b6a22369d0",
+      "mask_sha256": "5cac0eff3084e9a3050ff10001d8af06555d2afd9c198d4449969edb2acc6381"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.16373764982775,
+      "center_lat": 33.32045558636182,
+      "tile_name": "m_3311247_ne_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.021525065104166668,
+      "image_sha256": "d78ed826455b0d4d520a1af61b2e3e010d5ea10350d25218d5c184c0809749f5",
+      "mask_sha256": "f252ee317cd4667dbf36c564cb6e508e35010bbf51049e084311c342ce314dc4"
+    },
+    {
+      "filename": "phoenix_session04_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.12582061826457,
+      "center_lat": 33.50944795045516,
+      "tile_name": "m_3311231_se_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.08878580729166667,
+      "image_sha256": "790d00becf7cb7220eb6a62a3f4a691c15faf7c77201614ca5aba5cca3855946",
+      "mask_sha256": "d51a76dd06406327f2606e18e702316a8ff15191a974afab942819a505d3dcb7"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.90358305314724,
+      "center_lat": 33.722412120151475,
+      "tile_name": "m_3311117_ne_12_030_20230615",
+      "pair_id": "001",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0634494357638889,
+      "image_sha256": "20e7836028c062ee7ed232b271c06d271a750921b5db19d7c110534a674a9a66",
+      "mask_sha256": "92c8a16ec6249d2fc64be08b7f12fc22482555676f69a8be021b644e6fee9383"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.8876893921192,
+      "center_lat": 33.66475090726877,
+      "tile_name": "m_3311117_se_12_030_20230615",
+      "pair_id": "002",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.027574327256944444,
+      "image_sha256": "397bfaaa99e7f5644a1873cfdaa9ff853c8ee83e5ef15d2a631ea7bda53d7c2f",
+      "mask_sha256": "16cd05035a4c39955dee6a9c5546b8d4241946354b44577b54f37316a161a64e"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.90662996863107,
+      "center_lat": 33.59786254068797,
+      "tile_name": "m_3311125_ne_12_030_20230915",
+      "pair_id": "003",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.13862440321180555,
+      "image_sha256": "3d84872260a5574004161c011b14339fbbf75f5c92fb28d59b1384a3ca793c24",
+      "mask_sha256": "8b443bc03da7c722544ef14d3e5434e40a41db9a5f103bf26720b274ec47214d"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.87437105376493,
+      "center_lat": 33.525496552135415,
+      "tile_name": "m_3311125_se_12_030_20230915",
+      "pair_id": "004",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.012973361545138888,
+      "image_sha256": "c9fa4f84cbdc2d69d34a074af1d9a8baa1191a5636a21c90656750b8941bd26d",
+      "mask_sha256": "c97d0326b3e8d5113cdd8dd2f860fd033a5fe51c450d6ab617b4917b0a60c1d7"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.04126930040371,
+      "center_lat": 33.76779258443107,
+      "tile_name": "m_3311216_se_12_030_20230616",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.00152587890625,
+      "image_sha256": "507142cd9512ad2dcf7e95849b14d343a184ab837049d30021433adddacf7dab",
+      "mask_sha256": "c49ce06dfba757f9f90b8d52dd53832cabd65632807ec3bfd89e4efcd30e907f"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0069140538082,
+      "center_lat": 33.53075044096146,
+      "tile_name": "m_3311232_se_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.034708658854166664,
+      "image_sha256": "91ab801f82573fc0a2fea834e7e9218e29e8a32dbfd85700e5b981cdfbafc978",
+      "mask_sha256": "4bba9a2342c991efd830f0f958802dc6a0e2f13668e2cae34c53260f49f5a42c"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.36926819123653,
+      "center_lat": 33.50141126114368,
+      "tile_name": "m_3311230_sw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.043721516927083336,
+      "image_sha256": "e0935c00e741b1cc1f20a1ea3619efa56d08cf959063d056e167e84af6ed42ff",
+      "mask_sha256": "e7c7afe6eee2b5d0ed8fb682f696899d7eac3c6813f7cb19821c3017e07442e7"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18289315384581,
+      "center_lat": 33.27880030704682,
+      "tile_name": "m_3311247_se_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.002631293402777778,
+      "image_sha256": "800fc1cfde5070e02857de1075808deb95a0f2eef8a7103aa32ef8e54ac13bcc",
+      "mask_sha256": "6fafa9139b38bdcaf9ab518c6943dadce7ac2bdbe03cabe3a4bf2a61482296d8"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.13587141637794,
+      "center_lat": 33.80403782246464,
+      "tile_name": "m_3311215_se_12_030_20230616",
+      "pair_id": "009",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0034586588541666665,
+      "image_sha256": "3d1e4f926ae98f8865da46ed757f2c18fa4faf724faa9f524aa96d72010f9349",
+      "mask_sha256": "31fb89c1779cbde0556f47c75e107b0071931123525466d5dd9a3f165b5bf092"
+    },
+    {
+      "filename": "phoenix_session05_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.1606085997858,
+      "center_lat": 33.47338726255855,
+      "tile_name": "m_3311239_ne_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.056877983940972224,
+      "image_sha256": "b8ccced0e944662631c2ed61b186ffe5c9a490f5b1d08bdcb76983867b45b878",
+      "mask_sha256": "ea8f7731cfa803f3e14db94d446f2ee1365a54dcbf934b84cd8a8c2dba2290c3"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9243483613715,
+      "center_lat": 33.64413834646545,
+      "tile_name": "m_3311117_se_12_030_20230615",
+      "pair_id": "001",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple",
+        "Under-structure shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06614176432291667,
+      "image_sha256": "db4322d083677c29f66e46884fcdc1501e4393fec773075315d88bb958b85412",
+      "mask_sha256": "9fc18be149adaba0389c497329f40beb4572e41c90ab6219f4d4015e23a299bb"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9458171325862,
+      "center_lat": 33.66102720629801,
+      "tile_name": "m_3311117_sw_12_030_20230616",
+      "pair_id": "002",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "b353d0d0aaa2137a7ff634ebbafccc1b805e19956f543e0f293c16408d4eda0c",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.93537674363078,
+      "center_lat": 33.612947864474656,
+      "tile_name": "m_3311125_ne_12_030_20230915",
+      "pair_id": "003",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Under-structure shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.2484673394097222,
+      "image_sha256": "fa1f06feae8bd4dd7bf1f486b878a7e983bf3f9a8fae03e597496b7e86c20120",
+      "mask_sha256": "4dafde93926ade89d2e46406a13b367eeebceef56909121738f3b698d5e36831"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9358664843471,
+      "center_lat": 33.5377964644697,
+      "tile_name": "m_3311125_se_12_030_20230915",
+      "pair_id": "004",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Under-structure shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.279052734375,
+      "image_sha256": "aba59ad356b142c9ee28d39fde6f6d182fd8a5cf866f26c7f3f11bffe74c608f",
+      "mask_sha256": "4a02d024b9a0de97366fe0cc7e69b95e8f54918eab043cebe74789be11051e13"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.99782028281629,
+      "center_lat": 33.55380368018986,
+      "tile_name": "m_3311125_sw_12_030_20230915",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.010776095920138888,
+      "image_sha256": "f11dd84727baca8dd92815daa7708c7314adc228e533666b049c625df60875d0",
+      "mask_sha256": "9068438ee96ac7011e68862c39cf65af19891948760ee543f3cbff3ea3dcde00"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.96024461965959,
+      "center_lat": 33.366604109207096,
+      "tile_name": "m_3311141_nw_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.15285237630208334,
+      "image_sha256": "d864059ecebabbc78a2a323714ac8c6e7d5ba19a3f8ba69c04c500ae6efafd99",
+      "mask_sha256": "2152029d72f0cbcf5bca73780b53b59008ce414c5e390fe8aa17178864343068"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.99527933757487,
+      "center_lat": 33.30409671764175,
+      "tile_name": "m_3311141_sw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.07301839192708333,
+      "image_sha256": "7914a95ab3dfef901480a63686b3491db8ec6d227a518aa2fcd09a450e34b7dd",
+      "mask_sha256": "0078d4c3a86658500164e8cbc865a1f671727a14afb3b2c2488afee9e484fd02"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24732071472542,
+      "center_lat": 33.39808471746422,
+      "tile_name": "m_3311239_sw_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "af9b1a128c80255d5dbee37d396ac1f7bccf9062b5b3b4794ec9ba1f9d04d859",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.1368913071861,
+      "center_lat": 33.34092696022483,
+      "tile_name": "m_3311247_ne_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "2f1a9a2703a29cd348f048b9dcb0c003c3fb6519dc0571e57c47c5fd7d7bb0b6",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session06_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.14354454685778,
+      "center_lat": 33.529219266019496,
+      "tile_name": "m_3311231_se_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.052619086371527776,
+      "image_sha256": "3f2a7aa2ef9604c476da58bbc2953c9c89b5fb0a215ce5f930c6937ccd1cf465",
+      "mask_sha256": "2ec050da907c7db26eb9ea306a7276d1a8e0fb6921d86b55af44ed2fc478b0bc"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.00181247653752,
+      "center_lat": 33.77548039084195,
+      "tile_name": "m_3311109_sw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.006089952256944444,
+      "image_sha256": "86408b9cc17c07e7493b1b77abdc39ce5391d175520bcd7655b1914f75d56cb1",
+      "mask_sha256": "69dabd7d0aa00479c1051d122b35fac1e48bfd1fd6cfe1ba170c7b341cba7051"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9551159367309,
+      "center_lat": 33.720067216907026,
+      "tile_name": "m_3311117_nw_12_030_20230616",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.010457356770833334,
+      "image_sha256": "703da384d7ebcc1e91f3543260f4c222d62810e757d4f7e054e3b77dc363f7ec",
+      "mask_sha256": "7bc4e79c5e88893d88e4b5ad5020d8f0c80e63ad82180c85e9c7da1e9b4f82a0"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.94119301543343,
+      "center_lat": 33.65223008639848,
+      "tile_name": "m_3311117_sw_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.015055338541666666,
+      "image_sha256": "ff894d69f36bcc6146d7c51f590231779722e2540d2122b77bcf84c82822fce1",
+      "mask_sha256": "edc0014fb294502055bbbfadddb1648f1090d06ae7322ec3aa447729341f8521"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.06872927873128,
+      "center_lat": 33.81176340065578,
+      "tile_name": "m_3311216_nw_12_030_20230616",
+      "pair_id": "004",
+      "shadow_types": [
+        "Under-structure shadow",
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.060248480902777776,
+      "image_sha256": "dd804a2d969834bb7eb455afcf80dfe1b33183259114dcfb7ab7c7affc1cd2f7",
+      "mask_sha256": "d7e4d96444b115d14dbcaac7b4b49c395f6d83a31bf9622a60ed4077c88aeda9"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.03257525552117,
+      "center_lat": 33.81340297969594,
+      "tile_name": "m_3311216_se_12_030_20230616",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.014411078559027778,
+      "image_sha256": "26d0c8699c8cc25354be59be69cb6c96a38f899a196dd108c362b0b1647a7447",
+      "mask_sha256": "0553dce3122512bec73ac2fa73d7964bf77b396e57e1256cc056689175a0ac6a"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.04773758846008,
+      "center_lat": 33.69645464807774,
+      "tile_name": "m_3311224_ne_12_030_20230616",
+      "pair_id": "006",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "909a4aee727b310b099b0fac064879bdc7ed2f559ee21077e48c2b4b438619a5",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.06246510016629,
+      "center_lat": 33.51220860049338,
+      "tile_name": "m_3311232_se_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.10455322265625,
+      "image_sha256": "cf59513c3ba46ff2f045b69b395fb15c65ddb999573bd143553c9614697d8afa",
+      "mask_sha256": "47bc3770370c9172bed9459d1275159049bc7d1abf2a5822b93c2e45f7e82ba4"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24231359329956,
+      "center_lat": 33.76190458945038,
+      "tile_name": "m_3311215_sw_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.004353841145833333,
+      "image_sha256": "c84eeb5088a25df49618621f8f0df75935bbe42f7237d8972ae8b1e7c972b583",
+      "mask_sha256": "4b54edf9f612883fd005c0ab7cf15b199110f705b1f8653ecda3a32d9b772572"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.25103502987403,
+      "center_lat": 33.4998349162684,
+      "tile_name": "m_3311230_se_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.049323187934027776,
+      "image_sha256": "6c011b6a29e2bcfda819d6dedc3c0468447f04f9a437af83327a2ae5fd837dcd",
+      "mask_sha256": "441a6359bf065cb1530bbed1fa5e76348a82c77067ca9eac47eab9add623a900"
+    },
+    {
+      "filename": "phoenix_session07_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.34866001019053,
+      "center_lat": 33.48285281057959,
+      "tile_name": "m_3311238_nw_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Under-structure shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1503024631076389,
+      "image_sha256": "c3a0ba71b0453809fa89edd8857a9b4c1a2f2cd271b8e30d9c72410b0c6558e9",
+      "mask_sha256": "d55f3ff7026be5e2152b6d9f8f6045e4ed03160f24fd83e4865ed7e3caa86836"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.981653826026,
+      "center_lat": 33.71074260124393,
+      "tile_name": "m_3311117_nw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.010586208767361112,
+      "image_sha256": "bdfa2aa8fd28c11ecc9082640624a36ba85f9571576398c3886b6bd55d7db5f4",
+      "mask_sha256": "fb6496ac2bf9347c461c36449c20d2cd1ebcc5eac77e1b35488984d0e7dc12fb"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.90284048434638,
+      "center_lat": 33.5037124058067,
+      "tile_name": "m_3311125_se_12_030_20230915",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.20579698350694445,
+      "image_sha256": "e84db4e5452a4853dd591a4c2152d1226cb0cc5dd25ceb77bab298493957f78e",
+      "mask_sha256": "34320b97b27ae1ac1f0a82bc2731d4db154ec1d1838f4afb3e0d3a195b85a08b"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.99914014029409,
+      "center_lat": 33.50416726350763,
+      "tile_name": "m_3311125_sw_12_030_20230915",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.14487711588541666,
+      "image_sha256": "2bc6666b7c9509f986cdcc2e4471a8cc508bc983be611e97bf71d936b8c48036",
+      "mask_sha256": "5dc12c6bae741eb77f509bb59de8fee9e26358199e6cb7efbeb4640e9790b73c"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.89717225405124,
+      "center_lat": 33.4942290720283,
+      "tile_name": "m_3311133_ne_12_030_20230915",
+      "pair_id": "004",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1891818576388889,
+      "image_sha256": "6eb4d0c13c3a4134f94954009e5ac1e0b9e1477dc9cfc0985a102fd5f76caf25",
+      "mask_sha256": "0ba68cfb4ffdd5571daea05d7c06185247ab359d2a33a26d0837e0aa8744037b"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.04850679169546,
+      "center_lat": 33.61352572262849,
+      "tile_name": "m_3311232_ne_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.07201470269097222,
+      "image_sha256": "b151bcb63d526aef2605aa4bf2e14e523a40879b08433cd2e7b997d7a8cfa825",
+      "mask_sha256": "414aa592fe01a7f59583ee2043e167d6b5d67cc591eb5374b8b6cb25c5a6350a"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.1103053812905,
+      "center_lat": 33.512336285003826,
+      "tile_name": "m_3311232_sw_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Under-structure shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.062201605902777776,
+      "image_sha256": "31b859e3c770eb23cf171f527af8f483867bca174b6930201249bb818cd93d52",
+      "mask_sha256": "178a17f79fd6765ebd12b94f0b72b551e30195ff476d382205a0f98c08a3aae8"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.01994380603091,
+      "center_lat": 33.26057982753403,
+      "tile_name": "m_3311248_se_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "b1aabbb352ff394a98225799a040e08f1975da0b453b40136212668492fa27c5",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.17020419548464,
+      "center_lat": 33.63890056742328,
+      "tile_name": "m_3311223_se_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Under-structure shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03726535373263889,
+      "image_sha256": "5feeac6a915ed3a2ce41e18fd7123c4b190c13b85f54ed4701973cb63eb73d74",
+      "mask_sha256": "b154e5cd4378313d26d5dcc3ec58f3762a5c3ecf08b5b882ef97786f19055575"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.25114078201342,
+      "center_lat": 33.46887136147966,
+      "tile_name": "m_3311238_ne_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06242540147569445,
+      "image_sha256": "a4591fc7408969005065d3ab06f35704462d7d118171425262749a198622d1f7",
+      "mask_sha256": "7a0db4ef8669725812414c78354d6a2d194326e1f3dd0f311cd7a13a0e7a1b59"
+    },
+    {
+      "filename": "phoenix_session08_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.11188567888705,
+      "center_lat": 33.4201223157107,
+      "tile_name": "m_3311240_sw_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.049580891927083336,
+      "image_sha256": "23977e98d2cb42a6e6e273fd0925b6930bd2d0dee382bf48fc7ee098af43fc79",
+      "mask_sha256": "c27d513c9d9ec0bc012860c135566d68d1952dbc8a28220f99f0969038d104bb"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0927185197565,
+      "center_lat": 33.53791004505735,
+      "tile_name": "m_3311232_sw_12_030_20230917",
+      "pair_id": "001",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1702813042534722,
+      "image_sha256": "e4dcbb942703e1a03c79387ce1e55478058182fa8949fafd604c8dcc4eb93583",
+      "mask_sha256": "720ecb809bc9d3d538c0632b9ea0c198c00f717ee13281107d60421c2ddae262"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.03253486446016,
+      "center_lat": 33.44328553093623,
+      "tile_name": "m_3311240_ne_12_030_20230917",
+      "pair_id": "002",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.031609429253472224,
+      "image_sha256": "ecaa7e8a0b217322e9f3a88e7acce9bb303206efba0f443f9c8a46d3122486a0",
+      "mask_sha256": "a5e78a878c08efc7a61deef97010367f9613d8e8057389a19a62371b57c4d11b"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18706231365293,
+      "center_lat": 33.89895512036637,
+      "tile_name": "m_3311207_se_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.053290473090277776,
+      "image_sha256": "1b057cd5cd359edfb26a3108d6caf213932be8fbee4a54ab57b0f6513cf624f3",
+      "mask_sha256": "60e4ecc1f3196107f585d2360d0f7d034353e383997c7245c017533e12849448"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24951341756284,
+      "center_lat": 33.86517003224171,
+      "tile_name": "m_3311214_ne_12_030_20230616",
+      "pair_id": "004",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.044121636284722224,
+      "image_sha256": "d2fa99b8a82169730cc1e5c26a4cf070a9682e072b6ab87fb967e62a7a3eb862",
+      "mask_sha256": "2b81ed7e13b42aef1793984eff0736ef1e53a08f64eb497342448300771b74bc"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.23557320625629,
+      "center_lat": 33.71150198778768,
+      "tile_name": "m_3311223_nw_12_030_20230616",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.01226806640625,
+      "image_sha256": "e99ed0c93011e95ffa697b460518132290b5bd00ba859af9d8dc48cd20f95057",
+      "mask_sha256": "14e0bccb1e5c9dc484154313275ad2f9ee2d128a663ea406dd77bc7c2a6355a2"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.33914962349901,
+      "center_lat": 33.4913035800613,
+      "tile_name": "m_3311238_nw_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Topography-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.014010959201388888,
+      "image_sha256": "6849f49d36c437fdaeb59532fbf4e09ece3ccacbdda903beae51bdc6c4e3cd31",
+      "mask_sha256": "c9d148354e1377ba8dc7db2ec0ef5136baf62fa812d647d7544153c7b2454d18"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.21643113698589,
+      "center_lat": 33.43691985561125,
+      "tile_name": "m_3311239_nw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.09181722005208333,
+      "image_sha256": "33c510524ca7bb2e031d21771ac7662b3567efb53a7b3e156db875373c732d45",
+      "mask_sha256": "5aa1f6c9bb967216b629091337ba12e4a8b3a15ae1f3c1a38ee042256a917ab6"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.16835456718125,
+      "center_lat": 33.373313283815094,
+      "tile_name": "m_3311239_se_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.11671278211805555,
+      "image_sha256": "552411119944af082a8b7a93cd545f10053d339509a67c584a5508cfebbaa7d3",
+      "mask_sha256": "bbe54e98814c363dc066a4deeee183a282fd13cc43fa8c8fd39f9849d2730a34"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.10848845165319,
+      "center_lat": 33.27815786922353,
+      "tile_name": "m_3311248_sw_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "79e60abc578a5bac2ea4a4457020a4920b0d71a35c6d7e374db96b4e1530b0a0",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session09_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.08644102516398,
+      "center_lat": 33.4223985285446,
+      "tile_name": "m_3311240_sw_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.046000162760416664,
+      "image_sha256": "f2d2579059bbae6f6bd6c142bda10b9286c99a5e4f6ab6cbfcbb7a3621f92a37",
+      "mask_sha256": "02bafb3ace78d1137d361ee9390cd8a79336eca54565b1b3ab369640a3f175ca"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.89316022601523,
+      "center_lat": 33.66039805435827,
+      "tile_name": "m_3311117_se_12_030_20230615",
+      "pair_id": "001",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03363037109375,
+      "image_sha256": "2db2cceb5da0f6c1a94f7af24b705afca4b167a653130f839103dffc2ee44c45",
+      "mask_sha256": "c2c4c1cd667e1ee49463ee4ea80741eeb9e6e5575e46a291f3011dcf088a2f13"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9579844681178,
+      "center_lat": 33.41211600947438,
+      "tile_name": "m_3311133_sw_12_030_20230915",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1473727756076389,
+      "image_sha256": "e1468c8884ba90adaefa9b20dff3df8471c6f5fa3bf721909818f4217e04a337",
+      "mask_sha256": "9eaf616b15b741d1953265373c519aad4772903b244d277fe085301f79a2ab85"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0071233272616,
+      "center_lat": 33.732277939195505,
+      "tile_name": "m_3311224_ne_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0009629991319444445,
+      "image_sha256": "14c9e1cf3301e42481b55e8ceecbbaa488ff36f38bf0e7400187ea6855a38396",
+      "mask_sha256": "7a1566d100aa3162961f15b83b3012519b3ae896101cdf84b333cd086329a5e8"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.04726352876655,
+      "center_lat": 33.54231350849435,
+      "tile_name": "m_3311232_se_12_030_20230917",
+      "pair_id": "004",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0795559353298611,
+      "image_sha256": "200362a96f9c2b6c817f3206cc8a3eb6d141a2c553844a8d0d1bcdd68c16d12f",
+      "mask_sha256": "c3372722bcfa03a496ed1d27f270c3ee93462c71af070efb3838c6568e594ace"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.09300335230242,
+      "center_lat": 33.56090507330131,
+      "tile_name": "m_3311232_nw_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Under-structure shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.04918077256944445,
+      "image_sha256": "0cd73c2f207128b9fbdb76af26bfd962e23632434af4039d3afcc576e3efbb8a",
+      "mask_sha256": "d31e9587d9f7a24aa68b3442238fa79a9cadf3d673477ddbc26b6abbf8acd3bc"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0578731334878,
+      "center_lat": 33.34070903277164,
+      "tile_name": "m_3311248_ne_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "3f398391a7fe33566633e8b5390936147f862ed8c0d68bcd60f0d525572e1ac2",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18523037367174,
+      "center_lat": 33.8142852612226,
+      "tile_name": "m_3311215_ne_12_030_20230616",
+      "pair_id": "007",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "33d3f639f1a2f0daf54b89a08a2aea4dbbef984c73a32b9a3dbaea02185c1b6d",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.14004158904147,
+      "center_lat": 33.93434479479729,
+      "tile_name": "m_3311207_se_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.003960503472222222,
+      "image_sha256": "5c82991e507dbdd950e9c19eb8d5c60ffeefe3fa05339ae36d84379a7a16670e",
+      "mask_sha256": "097412f6464897e537417f0e237a3457dc0202dd8052a3312d3bbaeb17643cbc"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.14836398646587,
+      "center_lat": 33.81359818656904,
+      "tile_name": "m_3311215_ne_12_030_20230616",
+      "pair_id": "009",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "6cbbbd0ccef0f697674a557ae3f7e88d39ee224c0d60d9554d81d9373cd3c940",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session10_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.07387349245639,
+      "center_lat": 33.76503208992239,
+      "tile_name": "m_3311216_sw_12_030_20230616",
+      "pair_id": "010",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.004862467447916667,
+      "image_sha256": "c2f849de95f04ad1c84d0d9ae7e19f10c5715ba2d9189c215ff0360b81a1d122",
+      "mask_sha256": "b88627cd8bdfc8798709580348dc0f8afc81bc42d47050ebef023cf80ab96d67"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9130206577021,
+      "center_lat": 33.49285447403887,
+      "tile_name": "m_3311133_ne_12_030_20230915",
+      "pair_id": "001",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.221923828125,
+      "image_sha256": "12b2959f625083b203d5e603a2813b666d38d26a9640685ad5dd77a28e9d4760",
+      "mask_sha256": "5e31ec60724b38de35838b0bbb57be2a68edb38b86572700a1306f6be19d009c"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.21113555779723,
+      "center_lat": 33.83491360521202,
+      "tile_name": "m_3311215_nw_12_030_20230616",
+      "pair_id": "002",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.008612738715277778,
+      "image_sha256": "545417ba87a6e02eff693a215d7d07998032c445f21409463fb9cabd984d0808",
+      "mask_sha256": "0ffd68cdd878596a1464ea0fbfe42635fdfc56080b5c91409de686cc4aec7abd"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.23652072391579,
+      "center_lat": 33.713104155259444,
+      "tile_name": "m_3311223_nw_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "8f959aeaceb61333c53a24b7ee9d11ec7b54ad9c1c5f7d071f0ef73b5d2f1294",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.13800115257274,
+      "center_lat": 33.65667468172674,
+      "tile_name": "m_3311223_se_12_030_20230616",
+      "pair_id": "004",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.023505316840277776,
+      "image_sha256": "c1625397879f63a9dbe7c9cd69a93b7611e854e088fe3237deeea22dc57536ed",
+      "mask_sha256": "253800b3777e6a55069c27b11e7140454a51a0f8cf8d6232c11ffbbd1b98f2e4"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.29770645749306,
+      "center_lat": 33.493887292245,
+      "tile_name": "m_3311238_ne_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.023573133680555556,
+      "image_sha256": "fec6f31eb161b22ab53bfa5875d7052e68d76bc5bf8943dea814ef5ae468c1d6",
+      "mask_sha256": "46ae5dce09367e574bf99787c2f562aa231791084c00ddae960807d05bd8a13d"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.26707897226639,
+      "center_lat": 33.41265842511017,
+      "tile_name": "m_3311238_se_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.017510308159722224,
+      "image_sha256": "68ea0bf2a1e04ce49fdfc3cb3c012fe782f961e654f63ff5e59e5a0735d4582f",
+      "mask_sha256": "eaf41b97c51d416ab75b66cef8cba7e4420cf579facd7eb027802bf6eb86e1b9"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0829212899125,
+      "center_lat": 33.312178102292236,
+      "tile_name": "m_3311248_nw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.026909722222222224,
+      "image_sha256": "fd9074048c03d1b9bd89f75cc7fcd641bb78d027df585c9fad003c099b8c3084",
+      "mask_sha256": "033d4f3a6e5a7f1bb3eefa2548f6e3dc31a28490feb512d76d7dcad1de0705dd"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.12681963564359,
+      "center_lat": 33.27393306835276,
+      "tile_name": "m_3311247_se_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.015604654947916666,
+      "image_sha256": "c13c740bb1e4395030d23e389d3bb9d0095eeaa18cbcac28eb6f834f8e1fcc77",
+      "mask_sha256": "84535aeccd0871dcab919528b56c5b8e1e04ab9ee83356fe1812e3494a2cd6f6"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.13700974211592,
+      "center_lat": 33.73523588212198,
+      "tile_name": "m_3311223_ne_12_030_20230616",
+      "pair_id": "009",
+      "shadow_types": [
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.016764322916666668,
+      "image_sha256": "c3d6b3dc47faf6adcfa14b2a36dceffda25c9eb08c8fd2d1502dc4e8a146f2bd",
+      "mask_sha256": "98c2d854cc17ab189f4da4014fc9c0a87da9cea6fe384e2905c97edcb598ba74"
+    },
+    {
+      "filename": "phoenix_session11_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.12683116155304,
+      "center_lat": 33.5012307704707,
+      "tile_name": "m_3311231_se_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.061360677083333336,
+      "image_sha256": "15f6800f048b639079dd4fd2572afde0d7016f0bd4516d4c08916bd239cc6ca8",
+      "mask_sha256": "a103e999502505143dbafec310a55756bc0d4b826487b4f698218d184237ce3b"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.97241815085708,
+      "center_lat": 33.80379705126472,
+      "tile_name": "m_3311109_sw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow",
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06847466362847222,
+      "image_sha256": "9dcc760b08d314d7e98de36846bbc0f3e3c976d20a73b2e068448dc1634475e6",
+      "mask_sha256": "9f3bcb7dacd81d9e824d1c02c4c67c4c9f71ca9ad8543427caa7a85f6de47851"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.92504919120695,
+      "center_lat": 33.74576353996655,
+      "tile_name": "m_3311117_ne_12_030_20230615",
+      "pair_id": "002",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03738742404513889,
+      "image_sha256": "34064d0c6fe810e9b3000de1de10d465df37c1f0e8cd2d1b90bb2a9e9c6e4f85",
+      "mask_sha256": "615a1927004f19d54a18dab065b4794bb5dd33aee5d754407b2cdc658c7bae1c"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.97672865804172,
+      "center_lat": 33.7452252117,
+      "tile_name": "m_3311117_nw_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.13712565104166666,
+      "image_sha256": "2965e5946a4ec1c69438be1f38c0c97902b55782303b27e2aaf7d43067538ef6",
+      "mask_sha256": "634d1385b4ccfc92d33444b5cfe17086b05e9322353215479f78c8d5f98378b5"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.98879207004296,
+      "center_lat": 33.40022265408344,
+      "tile_name": "m_3311133_sw_12_030_20230915",
+      "pair_id": "004",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.05482313368055555,
+      "image_sha256": "df264d14735d12cccaa4d8b9cb3d9b27cfe57357282e8d4dbed5f74c989dce5d",
+      "mask_sha256": "91d7ed698e6e16f4bd09f4f02e13d03543eb930d9547dec878605c155f5cda39"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.01259251128107,
+      "center_lat": 33.537936447915754,
+      "tile_name": "m_3311232_se_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.07774522569444445,
+      "image_sha256": "62abaea7f0eab3f111c3af888a2b474ba49df273e0b247942a2096c8fd930181",
+      "mask_sha256": "8cb0005ce60f75a49ca0b2e704dce8c58a8c3e3e3f944e6085f00da485d2e1f2"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0387359567346,
+      "center_lat": 33.4744900208466,
+      "tile_name": "m_3311240_ne_12_030_20230917",
+      "pair_id": "006",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0625271267361111,
+      "image_sha256": "0095a23dc676dda445e81887c23bcc5a12248c049ba730e65b64f77243c7ff3a",
+      "mask_sha256": "640149e0fe15ce3e964315722a647e5bfcf86f58d69b822dc2893cc27928b042"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.23725363863979,
+      "center_lat": 33.735710641095466,
+      "tile_name": "m_3311223_nw_12_030_20230616",
+      "pair_id": "007",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "4f513818a8a33a53a29be9e642136e905390d206ea3c396fc82368051b3176c5",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18826446130906,
+      "center_lat": 33.66676395678538,
+      "tile_name": "m_3311223_se_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06199815538194445,
+      "image_sha256": "e6e2615134ccfcc7e4995aa4c54cb25523d2c462ad9acf12a3dbad3f05ed4e55",
+      "mask_sha256": "78083c029b4e9dec97646fbf32f0f8f30ddda239d74f6db8553a9ae01a117ed9"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.28890742789515,
+      "center_lat": 33.39999749299382,
+      "tile_name": "m_3311238_se_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.027119954427083332,
+      "image_sha256": "5cea434a3a5f8883372e7c7986482a2910b2fcb5537d9413f690157473d57779",
+      "mask_sha256": "8f977d8e7152efe25a729896793bcea6e202858c856fb4940b46d51a48a01c4c"
+    },
+    {
+      "filename": "phoenix_session12_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.09905032659316,
+      "center_lat": 33.658199983611574,
+      "tile_name": "m_3311224_sw_12_030_20230616",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1304863823784722,
+      "image_sha256": "9dff736c746f4e7819091fd18d5c6f178a2b1d0c6ed746a8d9477667abdcb15d",
+      "mask_sha256": "d91c5a3f9670f7da631e263442f1a5f394b309a9d47ff32c3ab663a4f3e545a3"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.93559974666103,
+      "center_lat": 33.61710479495423,
+      "tile_name": "m_3311125_ne_12_030_20230915",
+      "pair_id": "001",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1939765082465278,
+      "image_sha256": "3df8a9cbd8437ff8942b6b13629e6e1bf1681d209809f92bb7d3df1ef84c7029",
+      "mask_sha256": "231f9a46d9e7c6b33faaaf892dc80087b3109929838f631b8ae29b27172de58a"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.05648812988304,
+      "center_lat": 33.63198441307494,
+      "tile_name": "m_3311224_se_12_030_20230616",
+      "pair_id": "002",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.14704725477430555,
+      "image_sha256": "5da2597107398bbe010b4acf4301c1fba6fc37bae5c66cb7b2936c402c93544c",
+      "mask_sha256": "d49930d48bacc0b0337ab57a93d6baee08e0c31cbf69d949e5abf9e22cfc2c6a"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.12263247392852,
+      "center_lat": 33.533992843050356,
+      "tile_name": "m_3311231_se_12_030_20230917",
+      "pair_id": "003",
+      "shadow_types": [
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.007283528645833333,
+      "image_sha256": "62ba48d67cc6e1074901507908e6abe042abc40c534f864404004c3ead20b5e2",
+      "mask_sha256": "cc74b0eea89f659155b7e48ad7eca76ef805385d3fdf8e30ea6eeedc6df17085"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.06214088175263,
+      "center_lat": 33.426716458202314,
+      "tile_name": "m_3311240_se_12_030_20230917",
+      "pair_id": "004",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06772867838541667,
+      "image_sha256": "ce0fb129c18e3c2c002c9a99c39bd266c7d72b3060751985f8f77ac3952a8d6b",
+      "mask_sha256": "7b94c21d2870b6a9a63eadad5edefba28a12fb4a45d3535e5ba6d7b56fa16dfd"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.01606409424731,
+      "center_lat": 33.3605870563913,
+      "tile_name": "m_3311248_ne_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Topography-cast shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.042073567708333336,
+      "image_sha256": "7bb2c55de1920c9a305826fc9b70a9de45753ebea75a86445950fdf0c978417d",
+      "mask_sha256": "18a5c97f136f16521059679e4a5ff5d625c897db65427193ea1849ae13c983a2"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.20407636282721,
+      "center_lat": 33.875041200287185,
+      "tile_name": "m_3311207_sw_12_030_20230616",
+      "pair_id": "006",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.020772298177083332,
+      "image_sha256": "4889a3026b2a31004fc8e7c6be4e568f75aaf70a08ff7b02d1afae0f9dce5fa0",
+      "mask_sha256": "e7c023ce32a588ed3f84bed4e59395a5d13d860ceba5b4f8c86fffb816aa5de1"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.20814492721587,
+      "center_lat": 33.853400421561034,
+      "tile_name": "m_3311215_nw_12_030_20230616",
+      "pair_id": "007",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.00286865234375,
+      "image_sha256": "d3ab6f50c802ae8c93a00233ecf075f07ed7256938930561f07a229a166154f4",
+      "mask_sha256": "9a08629b5852bff29f095b4cee94a64baea726c165efe8acff36864c06d906e9"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24923278346368,
+      "center_lat": 33.78431050717314,
+      "tile_name": "m_3311215_sw_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.007290310329861111,
+      "image_sha256": "94cec57c122df43e1081c07bc712bb42c17205a866334a83e3d8f7e5b1cd562e",
+      "mask_sha256": "b05e9dd81edaca39f523f65a3488539b9489040bae22a227e36ef5af9fbd0abd"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.36195092427049,
+      "center_lat": 33.43606723546375,
+      "tile_name": "m_3311238_nw_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.07732476128472222,
+      "image_sha256": "10b2b12ab092f20cef771906e25f6afc0ef94b06d46eaaff500912fe4a0d7f2f",
+      "mask_sha256": "1653f33427e72c92aa8dffe322a6bd617b488e08a98d95866b9b15f3c5f97b8f"
+    },
+    {
+      "filename": "phoenix_session13_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.09735175506903,
+      "center_lat": 33.56225418225829,
+      "tile_name": "m_3311232_nw_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1260308159722222,
+      "image_sha256": "f68c49dc56799f126826d1477be7906efb042700572276f5ecc490aae1ac0bb8",
+      "mask_sha256": "af49fdb8c4e5c0eb6f87638b489211f5d3fa7ab5ec6232a8fd4e50822b0539ce"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.9659357670556,
+      "center_lat": 33.70423489499011,
+      "tile_name": "m_3311117_nw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "5f3d31f55e4bbd23be33a92d8a18762807503529fe9c95ca7a7939ca62cf7016",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.89866333559,
+      "center_lat": 33.5695828473134,
+      "tile_name": "m_3311125_ne_12_030_20230915",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.1044921875,
+      "image_sha256": "807fdeff5ef47132e8cfbd4e198f1a28ee0ba95268f8729f3cf8023019b69f08",
+      "mask_sha256": "ac2045acfe43e08dd51bc95c2fdedbe3a4205aadfe83092d03162b1b66d7c95d"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.95441793513471,
+      "center_lat": 33.602876470163785,
+      "tile_name": "m_3311125_nw_12_030_20230915",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.17142740885416666,
+      "image_sha256": "9b766625a94661183cc6f7a4c261d5af2449dd4d87aad736237c5aafc2e31360",
+      "mask_sha256": "6327f178da57b9784e193c7558308c74c03e775f501016ed01ea26c2cb7c5a61"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.89510955655021,
+      "center_lat": 33.52295116547192,
+      "tile_name": "m_3311125_se_12_030_20230915",
+      "pair_id": "004",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow",
+        "Topography-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.06433783637152778,
+      "image_sha256": "f32eb38cb54d574aa79461093d19347372411a70b421a6d94cb405179c8446e1",
+      "mask_sha256": "c8a8ad222b93346b9733d2231a3a6bef38c50cb14e02d16a12bb165157abf1b9"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.97539260922184,
+      "center_lat": 33.32645121926268,
+      "tile_name": "m_3311141_nw_12_030_20230917",
+      "pair_id": "005",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Vehicle-cast shadow",
+        "Under-structure shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.14836290147569445,
+      "image_sha256": "6b065ffa053dad421a09460f817224e8c463336d293c06956deae00a83604cf6",
+      "mask_sha256": "f185c8709c48f16365a2c53730618a96beda86c037b233a074cb0b53bc27cd83"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24977151713136,
+      "center_lat": 33.84480124826163,
+      "tile_name": "m_3311214_ne_12_030_20230616",
+      "pair_id": "006",
+      "shadow_types": [
+        "Vehicle-cast shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.03183322482638889,
+      "image_sha256": "4b082a98d27337e99f367aa6f950f7dcb7d5afc31e19b6d34a9dadbf69d54ea1",
+      "mask_sha256": "b06c9208436c368f118c087d8331be38045330ecdafde15e13afde0c6194b857"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.23070340450292,
+      "center_lat": 33.335664369641144,
+      "tile_name": "m_3311247_nw_12_030_20230917",
+      "pair_id": "007",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "5c431208d6ee67c954ed3ac3bb4befa2f6534ac4593affdbef83218cae6627ad",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18257630575933,
+      "center_lat": 33.36207485322085,
+      "tile_name": "m_3311247_ne_12_030_20230917",
+      "pair_id": "008",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "6be56d2cf02290201e78926f4f776a91c8968298b79e63f4b205d5e7bba51376",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.15070784785092,
+      "center_lat": 33.4415689592092,
+      "tile_name": "m_3311239_ne_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.05735948350694445,
+      "image_sha256": "a9184e13db44e51de3cb3399c85e7fa23c4906ccd3270dd5f4d7c8ec97cff7b8",
+      "mask_sha256": "3b700acfa35fa824315ee5795ab05efe1c860d5a7e3d79d237c3dd763153a35f"
+    },
+    {
+      "filename": "phoenix_session14_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.09688305194068,
+      "center_lat": 33.46421144122837,
+      "tile_name": "m_3311240_nw_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.055352105034722224,
+      "image_sha256": "fec36a9480fceeb8656aa6eae6604fd4a7a23571be894e139bddf7d2e9b145c7",
+      "mask_sha256": "8c70313f3392a357fc3d0a58d549c9408b5100ab35b87971cb97194ca39f947e"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_001.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.00098087411789,
+      "center_lat": 33.73021852836051,
+      "tile_name": "m_3311117_nw_12_030_20230616",
+      "pair_id": "001",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "67b66cb5561a144d4be9e6c59c3577769d913cddb3e369a9637a02baaeac5bfc",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_002.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -111.98204216068785,
+      "center_lat": 33.41977269527107,
+      "tile_name": "m_3311133_sw_12_030_20230915",
+      "pair_id": "002",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0695529513888889,
+      "image_sha256": "fc586fe7faf6d116357db5e6e0fa4b61d0b59c3b57fb61dc9d48319bee9af15d",
+      "mask_sha256": "2d22a591d11c718c4acdd4fc23638da911e8e24dc79772fc80f1a1dc438f2508"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_003.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.0135603562808,
+      "center_lat": 33.812298299698156,
+      "tile_name": "m_3311216_se_12_030_20230616",
+      "pair_id": "003",
+      "shadow_types": [
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0016411675347222222,
+      "image_sha256": "cf2caf5de9bc618e6b9bf65447ed14864b91b31efea7096dcdb7ab14f70760e6",
+      "mask_sha256": "c64487f6bc6d8f2ed9d10a2b242a254fb919724b4a8c5b8b5f1081f7c26ae629"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_004.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.02978552418357,
+      "center_lat": 33.405015391496256,
+      "tile_name": "m_3311240_se_12_030_20230917",
+      "pair_id": "004",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.038872612847222224,
+      "image_sha256": "61aaf56598870a0c806e9ecdd1a3ccb0cc3a3cb4d18c91a045530d61f868e945",
+      "mask_sha256": "d7f8ba6457d50cd75217a00cb9b8c2c482e2c15a9675567acc0026d71a50a063"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_005.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.24139569520514,
+      "center_lat": 33.88924256993205,
+      "tile_name": "m_3311207_sw_12_030_20230616",
+      "pair_id": "005",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "f7178bf764219d6f839516fb4a48abf9157ab92504668c4f16f2a2a21a7af75c",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_006.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18785110819185,
+      "center_lat": 33.81396082709158,
+      "tile_name": "m_3311215_ne_12_030_20230616",
+      "pair_id": "006",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "48335c79ecb9226784fb774984872164f58af44bba114848cdba1150019ade3f",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_007.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18063833943228,
+      "center_lat": 33.73640765498716,
+      "tile_name": "m_3311223_ne_12_030_20230616",
+      "pair_id": "007",
+      "shadow_types": [],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0,
+      "image_sha256": "db8405005445264a891fa15db63be4706d01cd627c97b1189af026c79ba6e61d",
+      "mask_sha256": "84968dfb8cfc77ea473842d38ba9e91744649b5d41b43691f611dc81dc35f2c5"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_008.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.11584124224838,
+      "center_lat": 33.67435523393405,
+      "tile_name": "m_3311224_sw_12_030_20230616",
+      "pair_id": "008",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.0016343858506944445,
+      "image_sha256": "b1ce0c5e1afc7663a7cb21104757b2c1b376aea2ee535dcea350358a5ea16ed7",
+      "mask_sha256": "cab15312326291381a02de4ff91478dada9e1bfbea63fa7b3ef1b24d4e8c5ec2"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_009.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.18257126273923,
+      "center_lat": 33.42466668256455,
+      "tile_name": "m_3311239_se_12_030_20230917",
+      "pair_id": "009",
+      "shadow_types": [
+        "Tree-canopy dapple",
+        "Building/canyon shadow",
+        "Vehicle-cast shadow"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.013563368055555556,
+      "image_sha256": "5f96f158fe3a2c5e179111f3c2ff7ebee73d73b0d5453d8fcd90e50b08ec510a",
+      "mask_sha256": "4d59301b39e870cba08997883774ccdf9bd1fb6f781e3ecba6e4ddb0f7a68c81"
+    },
+    {
+      "filename": "phoenix_session15_highres_paired_010.png",
+      "city": "phoenix",
+      "resolution": "highres",
+      "split": "test",
+      "center_lon": -112.07206752615235,
+      "center_lat": 33.40976815598929,
+      "tile_name": "m_3311240_sw_12_030_20230917",
+      "pair_id": "010",
+      "shadow_types": [
+        "Building/canyon shadow",
+        "Tree-canopy dapple"
+      ],
+      "width_px": 384,
+      "height_px": 384,
+      "shadow_pixel_fraction": 0.05589463975694445,
+      "image_sha256": "47466e2ab6b2d21f483948d361ab140f5eea42a3dec61ec0f218f9df1bd232b3",
+      "mask_sha256": "3918f7eb97febe8dd88822919d8679ddc3d0e0a0816cb110074f5b45cdfd6a70"
+    }
+  ],
+  "methodological_gate": {
+    "human_verified_shadow_masks": true,
+    "co_registered_3d_surface_or_lidar_for_each_patch": false,
+    "per_image_acquisition_timestamp_and_solar_angles": false,
+    "therefore_suitable_for": [
+      "human-annotated aerial shadow-mask dataset quality audit",
+      "future image-space shadow segmentation benchmark"
+    ],
+    "not_yet_suitable_for": [
+      "quantitative validation of Mahras 3D ray-tracing shadow geometry",
+      "direct geometric comparison of simulated shadow polygons with observed shadows"
+    ]
+  }
+}

@@ -67,6 +67,49 @@ These files test data ingestion and quality-control behaviour. They are not meas
 - [Rooftop financial reconciliation](../validations/results/rooftop_financial_reconciliation_2026-10-25.csv)
 - [Persian methodology and sources](../validations/روش‌شناسی_و_منابع.md)
 
+## 3D solar-shadow geometry and TASER
+
+### TASER adaptive shadow estimator
+
+- [Validation workspace and run instructions](../validation/taser/README.md)
+- [Mathematical/method specification](../validation/taser/TASER_METHOD_SPECIFICATION.md)
+- [Stage 01 real-LiDAR report](../validation/taser/real_geometry/STAGE01_REPORT.md)
+- [Stage 02 repeated-run statistical report](../validation/taser/real_geometry/STAGE02_STATISTICAL_REPORT.md)
+- [Glacier Peak real-LiDAR report](../validation/taser/real_geometry/GLACIER_PEAK_MOUNTAIN_REPORT.md)
+- [Stage 03 comparative/ablation report](../validation/taser/publication/stage03/STAGE03_COMPARATIVE_ABLATION_REPORT.md)
+- [Stage 03 evidence matrix](../validation/taser/publication/stage03/ARTICLE_EVIDENCE_MATRIX.md)
+- [Raw Stage 03 summary](../validation/taser/publication/stage03/raw/stage03_summary.json)
+- [Ablation figure](../validation/taser/publication/stage03/raw/stage03_ablation_error_and_rays.svg)
+- [Monte Carlo budget figure](../validation/taser/publication/stage03/raw/stage03_mc_budget_error.svg)
+- [Synthetic analytic benchmark report](../validation/taser/results/analytic/REPORT_SYNTHETIC_ANALYTIC.md)
+
+The real-LiDAR experiments are numerical cross-validation on LiDAR-derived geometry, not independent physical field validation. The synthetic analytical benchmark is reported separately and must not be mixed with real-scene results.
+
+### Independent geometric reference tests
+
+- [Package overview](../validations/solar_shadow_fhc/README.md)
+- [Validation index](../validations/solar_shadow_fhc/VALIDATION_INDEX.md)
+- [Paper-readiness audit](../validations/solar_shadow_fhc/PAPER_READINESS_AUDIT.md)
+- [Geometry test inventory](../validations/solar_shadow_fhc/GEOMETRY_TEST_INVENTORY.csv)
+- [Independent geometry results](../validations/solar_shadow_fhc/independent_geometry/README.md)
+- [DEM sensitivity report](../validations/solar_shadow_fhc/independent_geometry/DEM_SENSITIVITY.md)
+- [DEM terrain report](../validations/solar_shadow_fhc/independent_geometry/DEM_TERRAIN.md)
+- [Multi-obstacle report](../validations/solar_shadow_fhc/independent_geometry/MULTI_OBSTACLE.md)
+- [OBJ mesh report](../validations/solar_shadow_fhc/independent_geometry/OBJ_MESH.md)
+- [Receiver-surface report](../validations/solar_shadow_fhc/independent_geometry/RECEIVER_SURFACES.md)
+
+These packages include synthetic geometric cases and software/reference comparisons. They do not constitute surveyed field truth.
+
+### External shadow-dataset qualification
+
+- [Field-validation protocol and evidence boundary](../validations/solar_shadow_fhc/field_validation/FIELD_VALIDATION_PROTOCOL.md)
+- [ShadowTransfer intake report](../validations/solar_shadow_fhc/field_validation/results/shadowtransfer_intake/report.md)
+- [ShadowTransfer metrics and sample hashes](../validations/solar_shadow_fhc/field_validation/results/shadowtransfer_intake/metrics.json)
+- [S-EO scene qualification report](../validations/solar_shadow_fhc/field_validation/results/seo_scene_qualification/report.md)
+- [S-EO scene metadata, inventory and hashes](../validations/solar_shadow_fhc/field_validation/results/seo_scene_qualification/metrics.json)
+
+ShadowTransfer is human-annotated image-space data but lacks the per-image time/solar geometry and co-registered DSM needed to validate the 3D forward engine. S-EO is a DSM/sun-geometry-derived algorithmic reference, not independent human-observed truth. Both are currently intake/qualification evidence only.
+
 ## How to cite a result
 
 Cite the specific report directory and its source commit, not only this catalogue. When quoting a metric, include its comparison period, reference, unit and whether it is a software check, numerical comparison or measured field result.

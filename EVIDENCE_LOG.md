@@ -63,6 +63,39 @@ This log records the status of evidence packages included in the repository. Dat
 
 **Status:** software input fixtures only.
 
+## 3D solar-shadow estimator — TASER (2026-12-03 to 2026-12-06)
+
+**Packages:** `validation/taser/`, `docs/TASER_*`
+
+- Preserves the analytical synthetic benchmark, three AHN4 LiDAR scenes, Glacier Peak LiDAR cases, 30-repetition statistical study and Stage 03 comparative/ablation datasets.
+- Stage 01/02/03 numerical results are retained with their CSV/JSON outputs, reports, figures, manifests and source metadata.
+- The real-LiDAR studies compare estimates against dense numerical references generated from the same LiDAR-derived geometry. They quantify numerical convergence/efficiency; they are not observed field-shadow measurements.
+- Stage 03 records that TASER is not faster than the dense uniform reference in the tested setup; accuracy and ray-count results must be read with runtime results.
+- Synthetic analytical cases are a separate evidence class and are not pooled with real-LiDAR cases.
+
+**Status:** numerical and synthetic analytical evidence archived; independent physical field validation not performed.
+
+## Independent solar-shadow geometry and classifier evidence (2026-12-04 to 2026-12-06)
+
+**Package:** `validations/solar_shadow_fhc/`
+
+- Includes independent polygon/reference calculations, multi-obstacle union tests, OBJ mesh ray-triangle comparisons, DEM terrain and resolution/vertical-error sensitivity, receiver-surface comparisons, and FHC classifier outputs.
+- Reports and machine-readable results are preserved with source scripts, tests and figures.
+- Most geometric cases are synthetic; their metrics validate implementation behaviour against constructed references, not surveyed real-world ground truth.
+- FHC classifier metrics describe the evaluated classification dataset and must not be interpreted as direct validation of the 3D shadow-casting engine.
+
+**Status:** independent numerical/geometric software evidence archived; field accuracy remains unestablished.
+
+## External shadow-dataset intake and qualification (2026-12-06)
+
+**Package:** `validations/solar_shadow_fhc/field_validation/`
+
+- ShadowTransfer: 150 held-out Phoenix high-resolution image/mask pairs were audited; mean annotated shadow-pixel fraction 5.92%, median 4.39%, with 21 empty masks. The run is dataset integrity/composition QC only.
+- S-EO: 416 selected archive members across three AOIs were inventoried; raster metadata and candidate acquisition/sun fields were catalogued. This is scene-asset qualification only.
+- Source imagery and LiDAR payloads are not redistributed. The public package retains provenance, metadata, hashes, scripts, reports and derived evidence in accordance with the dataset protocol.
+
+**Status:** dataset intake/QC only; no Mahras-vs-observation field accuracy result.
+
 ## What is not yet evidenced here
 
 At this snapshot, the repository does not contain a complete independent field-validation package for a deployed solar site, a complete measured wake/CFD benchmark for a wind farm, or a certification assessment. Absence of evidence is not a pass.

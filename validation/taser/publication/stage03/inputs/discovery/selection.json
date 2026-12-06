@@ -1,0 +1,84 @@
+{
+  "classification": "REAL_LIDAR_MOUNTAIN_DATA_SELECTION",
+  "dataset": "2014–2015 USGS Glacier Peak, Washington LiDAR",
+  "dataset_id": "WA_GlacierPeak_2014",
+  "source_catalog": "NOAA Office for Coastal Management Coast PDS",
+  "source_dataset_url": "https://www.fisheries.noaa.gov/inport/item/58960",
+  "source_landing_page": "https://www.usgs.gov/data/high-resolution-digital-elevation-dataset-glacier-peak-and-vicinity-washington-based-lidar",
+  "source_tile_index_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/tileindex_wa2014_glacier_peak_m9042.gpkg",
+  "source_tile_index_provenance": {
+    "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/tileindex_wa2014_glacier_peak_m9042.gpkg",
+    "http_status": 200,
+    "file_size_bytes": 630784,
+    "sha256": "584923a70d7f9ebc6bfa6c35710b471700fe8e447af39cb9853c22377292115c",
+    "retrieved_at_utc": "2026-12-03T16:36:23Z"
+  },
+  "source_technical_report_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/supplemental/USGS_Glacier_Peak_LiDAR_Technical_Report.pdf",
+  "target": {
+    "name": "Glacier Peak, Washington",
+    "longitude": -121.113,
+    "latitude": 48.112,
+    "coordinate_order": "longitude_latitude",
+    "max_tile_distance_m": 2000.0
+  },
+  "processing_center_wgs84": [
+    -121.11237338074807,
+    48.11225228596562
+  ],
+  "selected_tile": {
+    "selected_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+    "filename": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+    "tile_attributes": {
+      "fid": 1318,
+      "filename": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+      "srs": "EPSG:6782",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz"
+    },
+    "tile_index_srs_id": 100000,
+    "tile_index_crs_name": "NAD83_CORS96_UTM_Zone_10N",
+    "tile_index_epsg": null,
+    "target_lonlat": [
+      -121.113,
+      48.112
+    ],
+    "target_xy_in_index_crs_m": [
+      640454.0478032166,
+      5330470.805444936
+    ],
+    "tile_contains_target": true,
+    "tile_distance_to_target_m": 0.0,
+    "tile_representative_point_wgs84": [
+      -121.11237338074807,
+      48.11225228596562
+    ],
+    "processing_center_wgs84": [
+      -121.11237338074807,
+      48.11225228596562
+    ],
+    "tile_bbox_wgs84": [
+      -121.11925130722683,
+      48.107866268037505,
+      -121.105494284198,
+      48.11663787331183
+    ],
+    "indexed_tile_count": 1403
+  },
+  "usgs_workunit_metadata": {
+    "workunit": "WA_GlacierPeak_2014",
+    "project": "Glacier_Peak_WA_QL1_LiDAR",
+    "ql": "QL 1 (USGS project designation)",
+    "horiz_crs": null,
+    "horizontal_crs_name": "NAD83(CORS96) / UTM Zone 10N",
+    "vert_crs": "5703",
+    "geoid": "GEOID18",
+    "horizontal_reference": "NAD83(CORS96) / UTM Zone 10N, metres",
+    "vertical_reference": "NAVD88 using GEOID18, metres",
+    "source": "NOAA Coast PDS metadata for USGS Glacier Peak LiDAR",
+    "lpc_link": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/"
+  },
+  "raw_point_cloud_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9042/20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+  "raw_filename": "20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+  "raw_relative_path": "glacier_peak/20140906_WA_GlacierPeak_10UFU4030.copc.laz",
+  "manifest_path": "dataset_manifest.json",
+  "interpretation": "The selected LAZ tile is chosen by its official GeoPackage footprint covering the Glacier Peak summit coordinates. This is real airborne LiDAR point-cloud geometry, not a synthetic scene or DEM-only proxy."
+}

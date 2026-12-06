@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="دست‌نوشته علمی جامع TASER: برآورد تطبیقی سایه مستقیم با هندسه مثلثی، رهگیری پرتو و داده‌های واقعی LiDAR">
+<meta name="keywords" content="TASER, solar shading, adaptive ray tracing, LiDAR, photovoltaic, shadow estimation">
+<title>TASER | مقاله پژوهشی فارسی</title>
+<style>
+:root{--ink:#17212b;--muted:#586777;--line:#d8e0e8;--paper:#fff;--wash:#f3f6f9;--blue:#145b82;--blue2:#e8f2f8;--amber:#9a5b08;--amberbg:#fff4df;--red:#8f3030;--redbg:#fff0f0;--green:#226341;--greenbg:#eaf6ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf1f5;color:var(--ink);font-family:Tahoma,"Vazirmatn","Noto Naskh Arabic",Arial,sans-serif;line-height:2.05;font-size:15px}
+.page{max-width:1180px;margin:28px auto;background:var(--paper);padding:56px 66px;box-shadow:0 12px 40px #162c4014}
+h1,h2,h3,h4{line-height:1.65;color:#132b3b}h1{font-size:2.05rem;margin:.2em 0}h2{font-size:1.45rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-top:2.2em}h3{font-size:1.15rem;margin-top:1.6em}h4{font-size:1rem}
+p{margin:.65em 0;text-align:justify}a{color:#075b91;text-decoration:none}a:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:.92rem}.hero{border-bottom:4px solid var(--blue);padding-bottom:24px;margin-bottom:26px}.eyebrow{font-size:.85rem;letter-spacing:.04em;color:var(--blue);font-weight:bold}.authors{margin-top:15px;padding:13px 16px;background:var(--wash);border-right:4px solid var(--blue)}
+.abstract{background:#f4f8fb;border:1px solid #d5e5ef;padding:22px 24px;margin:24px 0}.abstract h2{margin:0 0 8px;border:0;padding:0}.keywords{font-size:.92rem;color:#354b5b}
+.notice{padding:14px 18px;margin:18px 0;border-right:4px solid var(--amber);background:var(--amberbg)}.caution{padding:14px 18px;margin:18px 0;border-right:4px solid var(--red);background:var(--redbg)}.good{padding:14px 18px;margin:18px 0;border-right:4px solid var(--green);background:var(--greenbg)}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:.88rem;line-height:1.7;direction:rtl}th,td{border:1px solid var(--line);padding:8px 9px;vertical-align:top}th{background:#eaf0f5;color:#183346;font-weight:bold}tbody tr:nth-child(even){background:#fafbfd}.num{direction:ltr;unicode-bidi:embed;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eq{direction:ltr;unicode-bidi:embed;text-align:center;background:#f7f9fb;border:1px solid var(--line);padding:12px;margin:14px 0;font-family:"Times New Roman",serif;font-size:1.12rem;overflow-x:auto}
+figure{margin:24px 0;padding:14px;border:1px solid var(--line);background:#fff}figure img{display:block;max-width:100%;height:auto;margin:auto}figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;text-align:justify}
+svg.chart{display:block;width:100%;height:auto;max-height:430px;background:white}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.kpi div{padding:14px;background:var(--wash);border:1px solid var(--line)}.kpi b{display:block;font-size:1.35rem;color:var(--blue);direction:ltr;text-align:right}.kpi span{font-size:.82rem;color:var(--muted)}
+.toc{background:var(--wash);padding:18px 24px;border:1px solid var(--line)}.toc ol{columns:2;column-gap:35px;margin:0}.toc li{break-inside:avoid;padding:2px 0}
+.small{font-size:.84rem;color:var(--muted)}.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}.tag{display:inline-block;background:var(--blue2);color:var(--blue);padding:1px 8px;border-radius:4px;font-size:.8rem}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#f5f7f9;border:1px solid var(--line);padding:14px;overflow:auto;font-size:.83rem;line-height:1.65}
+footer{border-top:2px solid var(--line);margin-top:50px;padding-top:18px;color:var(--muted);font-size:.85rem}
+@media(max-width:800px){.page{margin:0;padding:26px 18px}.kpi{grid-template-columns:repeat(2,1fr)}.toc ol{columns:1}h1{font-size:1.55rem}table{font-size:.78rem;display:block;overflow-x:auto}}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none;padding:15mm}a{color:inherit;text-decoration:none}h2,h3,figure{break-inside:avoid}.notice,.caution,.good{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+<div class="eyebrow">مقاله پژوهشی محاسباتی | مهندسی انرژی خورشیدی، هندسه محاسباتی و رهگیری پرتو</div>
+<h1>چارچوب تطبیقی TASER برای برآورد هندسی سایه مستقیم بر سطوح دریافت‌کننده با استفاده از رهگیری پرتو و هندسه سه‌بعدی بازسازی‌شده از LiDAR</h1>
+<p class="meta"><span class="ltr">Terrain-Adaptive Shadow Estimation and Refinement (TASER)</span></p>
+<div class="authors">
+<strong>نویسنده:</strong> [نام نویسنده برای نسخه ارسالی تکمیل شود]<br>
+<strong>وابستگی سازمانی:</strong> [وابستگی سازمانی/دانشگاهی تکمیل شود]<br>
+<strong>نویسنده مسئول:</strong> [نشانی تماس تکمیل شود]<br>
+<strong>نسخه دست‌نوشته:</strong> ۱.۰ — ۶ دسامبر ۲۰۲۶<br>
+<strong>مخزن محاسباتی:</strong> <a href="https://github.com/Japharzadeh/Mahras/tree/research/taser-mathematical-formalization">Japharzadeh/Mahras — شاخه پژوهشی TASER</a>
+</div>
+</header>
+
+<section class="abstract">
+<h2>چکیده</h2>
+<p>برآورد سایه در سامانه‌های فتوولتائیک مستقر در محیط‌های پیچیده به نمایش هندسی موانع، موقعیت خورشید، تفکیک سطح، مرزهای ناپیوسته سایه و روش انتگرال‌گیری روی سطح دریافت‌کننده وابسته است. شبکه‌بندی یکنواخت با افزایش تفکیک، تعداد نمونه‌های پرتو را به‌سرعت افزایش می‌دهد؛ در مقابل، نمونه‌برداری کم‌تراکم ممکن است سایه‌های باریک را از دست بدهد و پالایش یکنواخت نواحی بدون تغییر را نیز با هزینه محاسباتی غیرضروری همراه می‌کند. در این پژوهش، چارچوب <span class="ltr">TASER</span> (برآورد و پالایش تطبیقی سایه وابسته به زمین) برای تخصیص مکانی نمونه‌های رهگیری پرتو بر اساس اختلاف تخمین در دو مقیاس، فعالیت مرز سایه، اهمیت کمیت موردنظر و در طراحی کلی، عدم‌قطعیت ورودی‌ها معرفی می‌شود.</p>
+<p>نمونه اجرایی موجود در نرم‌افزار Mahras دامنه محدود و مشخصی دارد: کسر مساحت سایه مستقیم روی یک گیرنده مستطیلی افقی و هم‌راستا با محورها در صفحه <span class="ltr">z=0</span>، با موانع مثلثی کدر و مدل خورشید نقطه‌ای محاسبه می‌شود. در هر سلول، قاعده گاوس–لژاندر ۳×۳ برای سلول والد و چهار فرزند آن به‌کار می‌رود؛ اختلاف برآورد والد و فرزندان به‌عنوان شاخص پسین خطای عددی استفاده می‌شود و یک شاخص footprint تصویرشده برای کاهش احتمال از دست رفتن موانع باریک به آن افزوده شده است. رهگیری پرتو با ساختار <span class="ltr">BVH</span> آماده‌شده و آزمون تقاطع مثلثی انجام می‌شود.</p>
+<p>اعتبارسنجی در سه سطح گزارش شده است. نخست، آزمون‌های هندسی تحلیلی مصنوعی شامل صحنه خالی، انسداد کامل، دیوار تحلیلی و مانع باریک اجرا شده‌اند. دوم، هندسه سه صحنه واقعی <span class="ltr">AHN4</span> در هلند و یک صحنه پرشیب <span class="ltr">Glacier Peak</span> در ایالت واشینگتن از ابرنقاط LiDAR بازسازی و با مرجع عددی شبکه یکنواخت روی همان مش مقایسه شده است. در Stage 02، شش حالت ثابت با ۳۰ تکرار زمان‌گیری جفت‌شده برای هر روش بررسی شدند؛ میانگین کاهش تعداد پرتوها ۹۳٫۴۸٪ و میانگین اختلاف مطلق کسر سایه نسبت به مرجع یکنواخت ۰٫۰۰۰۳۴۶۹۶۵ بود. بااین‌حال، نسبت میانه زمان اجرای تجمیعی TASER به روش یکنواخت ۴٫۳۳۱ بود و TASER در هر شش حالت کندتر اجرا شد. Stage 03 شامل ۲۰ تکرار زمان‌گیری روش‌های قطعی و ۳۰ بذر مونت‌کارلو در هر بودجه و حالت بود؛ خطای متوسط TASER پیش‌فرض نسبت به مرجع متراکم ۰٫۰۰۰۳۴۶۹۶ و RMSE آن ۰٫۰۰۰۵۵۸۱۱ گزارش شد.</p>
+<p>نتایج نشان می‌دهند نمونه اجرایی TASER در هندسه‌های آزموده‌شده قادر به نزدیک شدن به مرجع عددی با تعداد پرتو کمتر است، اما سربار پالایش، ارزیابی شاخص‌ها و ساختار صف اولویت در نسخه فعلی مانع برتری زمان اجرا شده است. مرجع یکنواخت از همان هندسه بازسازی‌شده و مدل رهگیری پرتو استفاده می‌کند و بنابراین حقیقت مستقل فیزیکی محسوب نمی‌شود. پژوهش حاضر اعتبارسنجی مستقل سایه مشاهده‌شده، تابش صفحه آرایه، توان یا انرژی الکتریکی سامانه PV را گزارش نمی‌کند. همچنین مؤلفه عدم‌قطعیت در کد فعال نیست و اهمیت انرژی صرفاً یک ورودی نرمال‌شده است، نه مشتق حساسیت یک مدل فیزیکی. ازاین‌رو، دستاورد حاضر باید به‌عنوان نمونه محاسباتی تطبیقی همراه با اعتبارسنجی هندسی روی داده واقعی LiDAR و مقایسه عددی محدود تفسیر شود، نه یک مدل کامل پیش‌بینی انرژی خورشیدی.</p>
+<p class="keywords"><strong>واژگان کلیدی:</strong> سایه‌اندازی خورشیدی؛ رهگیری پرتو تطبیقی؛ هندسه محاسباتی؛ LiDAR؛ مدل سطحی دیجیتال؛ سامانه فتوولتائیک؛ انتگرال‌گیری عددی؛ ساختار سلسله‌مراتبی حجم محدودکننده؛ مرز سایه؛ اعتبارسنجی محاسباتی.</p>
+</section>
+
+<div class="notice"><strong>مرزبندی علمی مقاله:</strong> داده LiDAR واقعی به معنی مشاهده مستقل سایه نیست. مرجع یکنواخت Stage 01–03 روی همان مش مشتق‌شده از LiDAR محاسبه شده است. بنابراین اختلاف‌های گزارش‌شده، توافق عددی دو روش روی یک هندسه مشترک را نشان می‌دهند؛ نه خطای مطلق نسبت به سایه واقعی طبیعت.</div>
+
+<nav class="toc">
+<strong>فهرست مطالب</strong>
+<ol>
+<li><a href="#intro">مقدمه</a></li><li><a href="#related">پیشینه پژوهش</a></li>
+<li><a href="#contribution">نوآوری و سهم پژوهش</a></li><li><a href="#problem">تعریف مسئله و دامنه</a></li>
+<li><a href="#math">مبانی ریاضی و فیزیکی</a></li><li><a href="#algorithm">ساختار و الگوریتم TASER</a></li>
+<li><a href="#data">داده‌ها و بازسازی هندسه</a></li><li><a href="#experiments">طراحی آزمایش‌ها</a></li>
+<li><a href="#results">نتایج</a></li><li><a href="#discussion">بحث</a></li>
+<li><a href="#validity">تهدیدهای اعتبار و محدودیت‌ها</a></li><li><a href="#repro">بازتولیدپذیری</a></li>
+<li><a href="#conclusion">نتیجه‌گیری</a></li><li><a href="#future">کارهای آینده</a></li><li><a href="#refs">منابع</a></li>
+</ol>
+</nav>
+
+<section id="intro">
+<h2>۱. مقدمه</h2>
+<p>سایه‌اندازی یکی از عوامل تعیین‌کننده در توزیع مکانی تابش دریافتی در سامانه‌های خورشیدی است. ساختمان‌ها، ناهمواری زمین، درختان، تجهیزات بام، سازه‌های نگهدارنده و ردیف‌های مجاور پنل می‌توانند بخشی از سطح دریافت‌کننده را از تابش مستقیم خورشید محروم کنند. در محیط‌های شهری و کوهستانی، هندسه موانع پیچیده است و تغییر زاویه خورشید در طول روز موجب جابه‌جایی، تغییر شکل و ادغام نواحی سایه می‌شود. از سوی دیگر، اثر سایه هندسی بر انرژی الکتریکی الزاماً متناسب با درصد مساحت سایه‌گرفته نیست؛ زیرا تابش پراکنده، بازتاب زمین، توپولوژی اتصال سلول‌ها، دیودهای بای‌پس، عدم‌تطابق جریان و عملکرد مبدل نیز در پاسخ الکتریکی دخیل‌اند [۱–۴].</p>
+<p>روش‌های هندسی سایه از تصویرسازی دوبعدی و محاسبات تحلیلی تا رهگیری پرتو سه‌بعدی و مدل‌های مبتنی بر میدان دید گسترده شده‌اند. مدل‌های سه‌بعدی می‌توانند موانع پیچیده را صریح‌تر نمایش دهند، اما هزینه رهگیری پرتو برای تعداد زیاد نقاط دریافت‌کننده و گام‌های زمانی می‌تواند قابل توجه باشد. نمونه‌برداری یکنواخت، کنترل ساده‌ای بر تعداد پرتوها فراهم می‌کند، ولی در نواحی تقریباً کاملاً روشن یا تاریک ممکن است نمونه‌های زیادی مصرف کند؛ درحالی‌که نواحی نزدیک مرز سایه به تفکیک بیشتری نیاز دارند. این مسئله انگیزه استفاده از پالایش مکانی تطبیقی است.</p>
+<p>چارچوب TASER با هدف هدایت پالایش به سمت سلول‌هایی طراحی شده است که اختلاف تخمین در مقیاس‌های متوالی یا شواهد نمونه‌برداری از مرز سایه در آن‌ها بیشتر است. ایده کلی، تخصیص محاسبات بر اساس «ریسک خطای محلی به ازای هزینه پالایش» است. بااین‌حال، برای ارزیابی علمی باید بین معماری عمومی پیشنهادی و پیاده‌سازی فعلی تمایز قائل شد. در نسخه اجرایی حاضر، عدم‌قطعیت تصادفی و مشتق حساسیت فیزیکی هنوز محاسبه نمی‌شوند؛ بنابراین الگوریتم فعلی یک روش تطبیقی هندسی محدود است، نه سامانه کامل تخصیص محاسبات بر پایه عدم‌قطعیت و انرژی.</p>
+<p>هدف مقاله عبارت است از: (الف) صورت‌بندی دقیق مسئله برآورد کسر مساحت سایه مستقیم؛ (ب) تشریح الگوریتم تطبیقی و قرارداد اجرایی آن؛ (ج) ارزیابی روی صحنه‌های تحلیلی و هندسه‌های واقعی LiDAR؛ (د) تحلیل دقت عددی، تعداد پرتو و زمان اجرا؛ و (هـ) مشخص کردن مرز ادعاهای مجاز و الزامات اعتبارسنجی فیزیکی آینده.</p>
+</section>
+
+<section id="related">
+<h2>۲. پیشینه پژوهش</h2>
+<h3>۲.۱. مدل‌سازی سه‌بعدی تابش و سایه</h3>
+<p>مدل <span class="ltr">SORAM</span> چارچوبی برای محاسبه تابش خورشیدی در محیط شهری سه‌بعدی ارائه کرده و رهگیری پرتو را با مدل تابش پراکنده Perez تلفیق کرده است؛ در آن، جهت‌گیری سطح و سایه موانع شهری در محاسبه تابش لحاظ شده و نتایج با اندازه‌گیری تجربی مقایسه شده‌اند [۱]. این کار نشان می‌دهد که برای تبدیل هندسه سایه به تابش، صرف تشخیص انسداد کافی نیست و مدل تابش مستقیم و پراکنده نیز لازم است.</p>
+<p>مطالعه Arias-Rosales و LeDuc درباره مدل‌سازی سایه در محیط شهری، چهار رویکرد را در سناریوهای مختلف مقایسه می‌کند و نشان می‌دهد انتخاب روش باید هم‌زمان بر اساس دقت، هزینه محاسباتی و انعطاف هندسی انجام شود [۲]. مطالعه Montero و همکاران نیز از مش‌های مثلثی تطبیقی برای مدل‌سازی تابش و سایه استفاده کرده و پالایش را به تغییرات توپوگرافی و آلبدو وابسته می‌کند [۳]. پژوهش‌های جدیدتر رهگیری پرتو سه‌بعدی برای شبیه‌سازی انرژی ساختمان نیز نشان داده‌اند که روش‌های ray tracing می‌توانند هندسه پیچیده را پوشش دهند، اما طراحی شتاب‌دهی و مقیاس‌پذیری همچنان مسئله‌ای محوری است [۴].</p>
+<h3>۲.۲. LiDAR و ساخت مدل سطحی</h3>
+<p>ابرنقاط LiDAR امکان بازسازی سطوح زمین و عوارض بالای زمین را با جزئیات بالا فراهم می‌کند. بااین‌حال، مدل سطحی حاصل به طبقه‌بندی بازگشت‌ها، تراکم نقاط، روش درون‌یابی، تفکیک شبکه، حفظ لبه‌های ساختمان، پوشش گیاهی، سیستم مختصات افقی و datum ارتفاعی وابسته است. مرور Mahir و همکاران بر پردازش ابرنقاط هوابرد برای کاداستر خورشیدی، اهمیت انتخاب روش تولید DSM و اثر تفکیک و روش درون‌یابی بر حفظ هندسه عوارض را برجسته می‌کند [۵]. ازاین‌رو، استفاده از LiDAR به‌تنهایی تضمین‌کننده دقت سایه نیست؛ کیفیت بازسازی هندسه و سازگاری زمانی داده نیز اهمیت دارد.</p>
+<h3>۲.۳. رهگیری پرتو و تقاطع مثلث</h3>
+<p>در پیاده‌سازی TASER، پرس‌وجوی دید با رهگیری پرتو در برابر مثلث‌های سه‌بعدی انجام می‌شود. الگوریتم Möller–Trumbore یک روش کلاسیک برای آزمون تقاطع پرتو و مثلث است که با تبدیل مختصات و محاسبه پارامترهای فاصله و مختصات باری‌سنتر، از ذخیره و محاسبه مکرر معادله صفحه جلوگیری می‌کند [۶]. برای صحنه‌های بزرگ، ساختار BVH تعداد آزمون‌های لازم را کاهش می‌دهد؛ بااین‌حال، هزینه واقعی traversal به توزیع و هم‌پوشانی bounding boxها وابسته است و صرف تعداد ray، هزینه کامل محاسباتی را نشان نمی‌دهد.</p>
+<h3>۲.۴. موقعیت خورشید و مدل تابش</h3>
+<p>موقعیت خورشید باید با قرارداد روشن برای آزیموت، ارتفاع، شمال حقیقی یا شبکه‌ای، زمان UTC، مختصات مکانی و تبدیل بردارها محاسبه شود. الگوریتم Solar Position Algorithm منتشرشده توسط NREL یک مرجع شناخته‌شده برای محاسبه سمت‌الرأس و آزیموت خورشید در کاربردهای تابش است [۷]. در چارچوب TASER، بردار خورشید ورودی کنترل‌شده آزمایش‌هاست؛ مقاله حاضر ادعای ارزیابی خطای الگوریتم موقعیت خورشید یا انطباق زمانی با داده هواشناسی ندارد.</p>
+<h3>۲.۵. سایه هندسی در برابر افت توان فتوولتائیک</h3>
+<p>مطالعات سامانه‌های PV نشان داده‌اند که سایه جزئی می‌تواند موجب عدم‌تطابق جریان، فعال شدن دیودهای بای‌پس، چندقله‌ای شدن منحنی توان–ولتاژ و حتی تنش حرارتی شود [۸،۹]. بنابراین کسر مساحت سایه هندسی، متغیری مفید برای تحلیل دید مستقیم است اما به‌تنهایی درصد افت توان یا انرژی نیست. تبدیل خروجی هندسی به انرژی نیازمند مدل تابش مستقیم/پراکنده/بازتابی، مدل سلول و ماژول، آرایش سری/موازی، دیود بای‌پس و الگوریتم MPPT است.</p>
+<h3>۲.۶. جایگاه TASER نسبت به پیشینه</h3>
+<p>سهم TASER در این مرحله، ارائه یک روش تطبیقی محلی برای انتگرال‌گیری کسر مساحت سایه روی گیرنده افقی با هندسه مثلثی کدر، استفاده از اختلاف والد/فرزند و یک guard هندسی مبتنی بر footprint تصویرشده است. این مقاله ادعا نمی‌کند که اولین روش تطبیقی سایه یا اولین رهگیری پرتو خورشیدی است. تفاوت مورد بررسی، ترکیب مشخص شاخص‌های محلی و آزمون‌های بازتولیدپذیر روی چند هندسه LiDAR است. برتری نسبت به همه روش‌های موجود نیز از مقایسه محدود فعلی قابل استنتاج نیست.</p>
+</section>
+
+<section id="contribution">
+<h2>۳. سهم و نوآوری پژوهش</h2>
+<ol>
+<li>صورت‌بندی مسئله به‌عنوان انتگرال‌گیری عددی از تابع دید دودویی روی سطح دریافت‌کننده، با جداسازی کسر سایه از تابش و انرژی.</li>
+<li>ارزیابی تطبیقی سلول با ۹ نمونه گاوس–لژاندر در سلول والد و ۳۶ نمونه در چهار فرزند، همراه با batch کردن ۴۵ نمونه در یک فراخوانی رهگیری.</li>
+<li>استفاده از اختلاف coarse/fine به‌عنوان تخمینگر پسین و اولویت‌دهی بر اساس خطای تخمینی، شاخص مرزی، اختلاف عددی و اهمیت ورودی.</li>
+<li>افزودن projected-footprint guard برای کاهش خطر همگرایی کاذب هنگامی که تمام نمونه‌های quadrature از کنار یک مانع باریک عبور می‌کنند.</li>
+<li>استفاده از BVH آماده‌شده و بازاستفاده از آن در یک اجرای ثابت برای کاهش سربار ساختار داده.</li>
+<li>ارزیابی با ابرنقاط واقعی سه صحنه AHN4 و یک صحنه پرشیب Glacier Peak و انتشار خروجی‌های ماشین‌خوان و گزارش‌های CI.</li>
+<li>گزارش هم‌زمان تعداد ray، اختلاف با مرجع عددی و زمان wall-clock؛ به‌جای استنتاج سرعت از کاهش تعداد نمونه‌ها.</li>
+</ol>
+<div class="caution"><strong>حد ادعای نوآوری:</strong> این سهم‌ها در سطح پیاده‌سازی و مجموعه آزمایش فعلی بیان می‌شوند. اثبات برتری نظری، تضمین کران خطا، برتری نسبت به روش‌های state-of-the-art یا دقت فیزیکی میدانی در این مطالعه انجام نشده است.</div>
+</section>
+
+<section id="problem">
+<h2>۴. تعریف مسئله و دامنه مدل</h2>
+<h3>۴.۱. دامنه اجرایی</h3>
+<p>در نسخه فعلی، گیرنده یک مستطیل افقی هم‌راستا با محورهای x و y در صفحه z=0 است. موانع به‌صورت مجموعه‌ای از مثلث‌های سه‌بعدی کدر در یک دستگاه مختصات متریک مشترک نمایش داده می‌شوند. بردار واحد s از نقطه گیرنده به سمت خورشید تعریف می‌شود و مؤلفه عمودی آن مثبت است. مدل خورشید نقطه‌ای است و تابع دید دودویی خواهد بود.</p>
+<table>
+<thead><tr><th>پارامتر</th><th>تعریف اجرایی</th><th>واحد/دامنه</th></tr></thead>
+<tbody>
+<tr><td>گیرنده</td><td>مستطیل افقی axis-aligned در z=0</td><td>متر</td></tr>
+<tr><td>مانع</td><td>آرایه مثلث‌های کدر در فضای سه‌بعدی</td><td>مختصات متریک</td></tr>
+<tr><td>بردار خورشید</td><td>بردار واحد از گیرنده به خورشید</td><td>بدون بعد؛ s_z&gt;0</td></tr>
+<tr><td>خروجی اصلی</td><td>کسر مساحت هندسی سایه مستقیم</td><td>[0,1]</td></tr>
+<tr><td>تابش/انرژی</td><td>در تابع اجرایی محاسبه نمی‌شود</td><td>خارج از دامنه</td></tr>
+</tbody></table>
+<h3>۴.۲. دستگاه مختصات</h3>
+<p>در صورت استفاده از ENU محلی، محور x به شرق، y به شمال و z به بالا جهت‌گیری می‌کند. در داده‌های واقعی، مختصات خام هر مجموعه‌داده لزوماً ENU نیست؛ باید CRS افقی، datum ارتفاعی، واحدها و تبدیل به دستگاه محلی مشترک به‌صراحت ثبت شود. آزیموت‌های کنترل‌شده Stage 01–03 با عنوان grid azimuth گزارش شده‌اند و نباید بدون تبدیل همگرایی نصف‌النهاری با آزیموت شمال حقیقی یکی فرض شوند.</p>
+<h3>۴.۳. تعریف خروجی</h3>
+<p>برای سطح گیرنده P و تابع دید V، کسر سایه مستقیم به‌صورت نسبت مساحت نقاط مسدودشده به مساحت کل گیرنده تعریف می‌شود. این کمیت، کسر مساحت هندسی است و نه نسبت انرژی جذب‌شده یا افت توان الکتریکی.</p>
+</section>
+
+<section id="math">
+<h2>۵. مبانی ریاضی و فیزیکی</h2>
+<h3>۵.۱. تابع دید و کسر سایه</h3>
+<div class="eq">V(x,s) = 1  اگر پرتو از x به سمت خورشید بدون برخورد باشد؛ در غیر این صورت V(x,s)=0</div>
+<div class="eq">q<sub>P</sub>(t) = [ ∫<sub>P</sub> (1 − V(x,s(t))) dA ] / [ ∫<sub>P</sub> dA ]</div>
+<p>در نتیجه، q در بازه صفر تا یک قرار می‌گیرد. q=0 به معنی نبود سایه در نقاط نمونه‌برداری‌شده/مدل پیوسته تعریف‌شده و q=1 به معنی انسداد کامل سطح است. در محاسبات عددی، هر دو روش محدود به نمونه‌های گسسته‌اند؛ بنابراین مقدار صفر به‌تنهایی نبود هر مانع بسیار باریک در فضای پیوسته را اثبات نمی‌کند.</p>
+<h3>۵.۲. انتگرال‌گیری گاوس–لژاندر</h3>
+<p>برای هر سلول مستطیلی C، قاعده تانسوری سه‌نقطه‌ای گاوس–لژاندر در هر محور اعمال می‌شود. حاصل، ۹ نقطه و وزن نرمال‌شده در هر سلول است. برآورد والد q<sub>C</sub><sup>(0)</sup> با چهار برآورد فرزند ترکیب می‌شود. میانگین مساحت‌وزن‌شده چهار فرزند، برآورد ریزتر q<sub>C</sub><sup>(1)</sup> را می‌دهد.</p>
+<div class="eq">δ<sub>C</sub> = | q<sub>C</sub><sup>(1)</sup> − q<sub>C</sub><sup>(0)</sup> |</div>
+<div class="eq">D<sub>C</sub> = min(1, δ<sub>C</sub> / max(τ<sub>q</sub>, ε<sub>0</sub>))</div>
+<p>شاخص δ اختلاف دو تقریب عددی است. بدون تحلیل همگرایی و فرض‌های منظم‌بودن مرز، این اختلاف کران تضمینی خطای واقعی نیست. ممکن است تمام نمونه‌های والد و فرزندان یک مانع باریک را از دست بدهند و δ برابر صفر شود، درحالی‌که سایه واقعی غیرصفر باشد.</p>
+<h3>۵.۳. شاخص فعالیت مرز</h3>
+<p>در صورت دسترسی به contour مستقل، می‌توان نسبت طول مرز سایه به مقیاس سلول را به‌عنوان شاخص هندسی تعریف کرد. اما پیاده‌سازی فعلی contour را استخراج نمی‌کند. به‌جای آن، تعداد فرزندان مختلط را می‌شمارد؛ فرزند مختلط، فرزندی است که در ۹ نمونه خود دست‌کم یک نقطه روشن و یک نقطه مسدود داشته باشد.</p>
+<div class="eq">B<sub>C</sub><sup>code</sup> = n<sub>mixed,C</sub> / 4</div>
+<p>این شاخص یک proxy نمونه‌محور است، نه طول واقعی مرز. بنابراین نسبت به محل نمونه‌های quadrature حساس است و نباید به‌عنوان پیچیدگی دقیق contour تفسیر شود.</p>
+<h3>۵.۴. شاخص عدم‌قطعیت</h3>
+<p>در معماری عمومی، U می‌تواند تغییرپذیری خروجی در اثر عدم‌قطعیت ورودی‌ها را نمایش دهد؛ برای مثال عدم‌قطعیت ارتفاع LiDAR، خطای ثبت مکانی، زمان برداشت، موقعیت خورشید یا طبقه‌بندی سطح. اگر خطاهای ارتفاعی مکانی هم‌بسته باشند، اغتشاش باید ساختار کوواریانس فضایی را حفظ کند. اعمال نویز مستقل به هر رأس در همه شرایط مدل مناسبی برای خطای DEM نیست.</p>
+<div class="eq">U<sub>C</sub> = min(1, σ<sub>Q,C</sub> / (u<sub>0</sub> + ε<sub>0</sub>))</div>
+<div class="caution"><strong>وضعیت کد:</strong> U در نسخه اجرایی فعلی همواره صفر است. انتشار عدم‌قطعیت هندسه و مدل تصادفی زمین پیاده‌سازی نشده است. صفر بودن این مؤلفه به معنی صفر بودن عدم‌قطعیت واقعی داده نیست.</div>
+<h3>۵.۵. اهمیت کمیت موردنظر</h3>
+<p>برای یک کمیت فیزیکی Q، اهمیت محلی می‌تواند بر پایه حساسیت Q به سهم سایه سلول تعریف شود. در این صورت مشتق باید از مدل فیزیکی مشخص‌شده محاسبه شود و مقیاس نرمال‌سازی نیز پیشاپیش تعیین گردد.</p>
+<div class="eq">E<sub>C</sub><sup>QOI</sup> = | ∂Q / ∂q<sub>C</sub> | δ<sub>C</sub></div>
+<div class="eq">I<sub>C</sub> = min(1, E<sub>C</sub><sup>QOI</sup> / (E<sub>ref</sub> + ε<sub>0</sub>))</div>
+<p>در کد فعلی، پارامتر <span class="ltr">direct_energy_weight</span> یک عدد نرمال‌شده ورودی کاربر در بازه [0,1] است. این پارامتر DNI، انرژی بر حسب Wh یا مشتق حساسیت فیزیکی نیست. اصلاح کد موجب شده است این وزن در امتیاز اولویت باقی بماند و مانند نسخه پیشین به‌صورت جبری حذف نشود.</p>
+<h3>۵.۶. امتیاز و اولویت پالایش</h3>
+<div class="eq">S<sub>C</sub> = w<sub>U</sub>U<sub>C</sub> + w<sub>B</sub>B<sub>C</sub> + w<sub>D</sub>D<sub>C</sub> + w<sub>I</sub>I<sub>C</sub> ; &nbsp; Σw<sub>k</sub>=1</div>
+<div class="eq">Π<sub>C</sub> = Ê<sub>C</sub> S<sub>C</sub> / Ĉ<sub>C</sub></div>
+<p>در پیاده‌سازی، هزینه افزایشی یک split برابر ۱۸۰ نمونه پرتو فرض شده است: چهار فرزند × ۴۵ نمونه در ارزیابی هر فرزند. این هزینه، تعداد برخوردهای پرتو–مثلث، تعداد گره‌های BVH بازدیدشده یا زمان CPU نیست. وزن پیش‌فرض هر مؤلفه ۰٫۲۵ است؛ بااین‌حال U صفر و I ورودی scalar است. بنابراین عبارت «تطبیق کامل مبتنی بر عدم‌قطعیت و حساسیت انرژی» برای نسخه فعلی دقیق نیست.</p>
+<h3>۵.۷. guard هندسی footprint</h3>
+<p>برای گیرنده افقی z=0، نقطه‌ای از مانع با مختصات p را می‌توان در امتداد بردار خورشید به صفحه گیرنده تصویر کرد:</p>
+<div class="eq">q<sub>xy</sub> = p<sub>xy</sub> − (p<sub>z</sub>/s<sub>z</sub>) s<sub>xy</sub></div>
+<p>مثلث‌های مانع ابتدا به بازه فاصله پرتو محدود و سپس به صفحه گیرنده تصویر می‌شوند. اگر تمام نمونه‌های quadrature روشن باشند، مجموع مساحت footprintهای تصویرشده در سلول به‌عنوان ریسک از دست رفتن سایه به کار می‌رود. در کد، مساحت مثلث‌های تصویرشده با هم union هندسی نمی‌شوند؛ بنابراین هم‌پوشانی مثلث‌ها می‌تواند مجموع مساحت را بیش‌برآورد کند. این guard برای گیرنده افقی و موانع کدر طراحی شده و نه یک اثبات عمومی کران خطا است.</p>
+<h3>۵.۸. چرا کسر سایه معادل افت انرژی نیست؟</h3>
+<p>تابش مستقیم روی یک سطح با نرمال n، در ساده‌ترین مدل، متناسب با DNI، کسینوس زاویه برخورد و تابع دید است. تابش پراکنده به انتگرال روی نیم‌کره آسمان و تابش بازتابی زمین به انتگرال جداگانه روی نیم‌کره زمین نیاز دارد. مدل قرص محدود خورشید نیز تابع دید را از دودویی به مقدار پیوسته تبدیل می‌کند و penumbra را بازنمایی می‌کند. هیچ‌یک از این سه توسعه در تابع فعلی TASER اجرا نشده‌اند.</p>
+<div class="eq">G<sub>b</sub>(x,t) = DNI(t) · max(0,n(x)·s(t)) · V(x,s(t))</div>
+<p>همچنین رابطه کسر مساحت سایه با توان خروجی PV خطی و عمومی نیست؛ توپولوژی سلول و ماژول، دیودهای بای‌پس، اتصال سری/موازی و عملکرد MPPT در آن نقش دارند [۸،۹].</p>
+</section>
+
+<section id="algorithm">
+<h2>۶. معماری و الگوریتم اجرایی TASER</h2>
+<h3>۶.۱. اجزای نرم‌افزاری</h3>
+<p>هسته الگوریتم در فایل <span class="ltr">solar/taser_adaptive.py</span> و رهگیری هندسی در ماژول <span class="ltr">view/solar_shadow_geometry.py</span> قرار دارد. هندسه موانع به BVH آماده تبدیل می‌شود و برای تمام batchهای پرتو در همان فراخوانی دوباره استفاده می‌شود. تقاطع پرتو با مثلث‌ها با الگوریتم Möller–Trumbore در پیاده‌سازی هندسی Mahras انجام می‌شود.</p>
+<h3>۶.۲. مراحل ارزیابی سلول</h3>
+<ol>
+<li>ساخت ۹ نقطه والد و وزن‌های گاوس–لژاندر.</li>
+<li>تقسیم سلول به چهار فرزند و ساخت ۹ نقطه برای هر فرزند.</li>
+<li>ادغام ۴۵ نقطه در یک batch و محاسبه دید با BVH.</li>
+<li>محاسبه سهم سایه والد و میانگین چهار فرزند.</li>
+<li>محاسبه اختلاف والد/فرزند، شاخص D و شاخص B.</li>
+<li>اگر تمام نقاط روشن باشند، محاسبه ریسک footprint تصویرشده.</li>
+<li>قرار دادن U=0 و I برابر وزن اهمیت ورودی.</li>
+<li>محاسبه اولویت و قرار دادن سلول در صف اولویت.</li>
+</ol>
+<h3>۶.۳. بودجه و توقف</h3>
+<p>ارزیابی اولیه والد و چهار فرزند ۴۵ نمونه دارد. هر split بعدی چهار فرزند را ارزیابی می‌کند و ۱۸۰ نمونه جدید اضافه می‌کند. پیش از split، عمق همان سلول انتخاب‌شده، امکان تقسیم عددی، سقف تعداد سلول‌های فعال و سقف ray بررسی می‌شوند. یک split یک leaf را به چهار leaf تبدیل می‌کند و تعداد leafها را سه واحد افزایش می‌دهد. وضعیت‌های توقف شامل <span class="ltr">CONVERGED</span>، <span class="ltr">BUDGET_EXHAUSTED</span>، <span class="ltr">MAX_DEPTH_REACHED</span>، <span class="ltr">MAX_CELLS_REACHED</span>، <span class="ltr">MIN_CELL_SIZE_REACHED</span> و <span class="ltr">NO_ELIGIBLE_REFINEMENT</span> است.</p>
+<figure>
+<svg class="chart" viewBox="0 0 1000 390" role="img" aria-label="نمودار شماتیک جریان الگوریتم TASER">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#46677d"/></marker></defs>
+<g font-family="Tahoma,Arial" font-size="16" text-anchor="middle">
+<rect x="370" y="15" width="260" height="48" rx="8" fill="#e8f2f8" stroke="#145b82"/><text x="500" y="45">ورودی هندسه، گیرنده و بردار خورشید</text>
+<path d="M500 63 V92" stroke="#46677d" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="370" y="96" width="260" height="48" rx="8" fill="#e8f2f8" stroke="#145b82"/><text x="500" y="126">ساخت BVH و footprint index</text>
+<path d="M500 144 V172" stroke="#46677d" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="370" y="176" width="260" height="48" rx="8" fill="#e8f2f8" stroke="#145b82"/><text x="500" y="206">ارزیابی ۴۵ نمونه و امتیازدهی</text>
+<path d="M500 224 V251" stroke="#46677d" stroke-width="2" marker-end="url(#arr)"/>
+<polygon points="500,250 625,292 500,334 375,292" fill="#fff4df" stroke="#9a5b08"/><text x="500" y="297">خطا و بودجه اجازه پالایش می‌دهند؟</text>
+<path d="M375 292 H180 V344" stroke="#46677d" stroke-width="2" marker-end="url(#arr)"/><text x="250" y="280" font-size="13">بله</text>
+<rect x="65" y="344" width="230" height="38" rx="7" fill="#eaf6ef" stroke="#226341"/><text x="180" y="369">تقسیم سلول و تکرار</text>
+<path d="M625 292 H820 V344" stroke="#46677d" stroke-width="2" marker-end="url(#arr)"/><text x="745" y="280" font-size="13">خیر</text>
+<rect x="705" y="344" width="230" height="38" rx="7" fill="#eaf6ef" stroke="#226341"/><text x="820" y="369">گزارش خروجی و وضعیت توقف</text>
+</g></svg>
+<figcaption>شکل ۱. نمایش شماتیک جریان محاسباتی TASER. این شکل معماری پیاده‌سازی فعلی را خلاصه می‌کند؛ شاخه‌های عدم‌قطعیت و مدل انرژی در کد حاضر فعال نیستند.</figcaption>
+</figure>
+</section>
+
+<section id="data">
+<h2>۷. داده‌ها، منشأ و بازسازی هندسه</h2>
+<h3>۷.۱. سه صحنه AHN4</h3>
+<p>سه tile از مجموعه AHN4 هلند برای نمایش بافت شهری، منطقه تجاری/مسکونی و محیط روستایی استفاده شده‌اند. فایل‌های LAZ روی runner موقت GitHub Actions دریافت، اندازه و SHA-256 آن‌ها ثبت و سپس به‌صورت chunkهای حداکثر یک میلیون نقطه پردازش شدند. داده خام به مخزن Git commit نشده است.</p>
+<table>
+<thead><tr><th>صحنه</th><th>Tile</th><th>حجم فایل (بایت)</th><th>نقاط در ROI</th><th>First returns</th><th>نقاط کلاس ۲</th><th>سلول معتبر DSM</th><th>مثلث‌ها</th></tr></thead>
+<tbody>
+<tr><td>Enschede centre</td><td class="num">34FN2_13.LAZ</td><td class="num">244,970,096</td><td class="num">436,368</td><td class="num">385,662</td><td class="num">245,367</td><td class="num">25,541/25,600</td><td class="num">50,174</td></tr>
+<tr><td>Enschede Rigtersbleek</td><td class="num">34FN2_12.LAZ</td><td class="num">248,038,248</td><td class="num">484,172</td><td class="num">390,833</td><td class="num">343,220</td><td class="num">25,590/25,600</td><td class="num">50,522</td></tr>
+<tr><td>Tollebeek rural</td><td class="num">20FN1_14.LAZ</td><td class="num">193,965,487</td><td class="num">915,868</td><td class="num">642,161</td><td class="num">513,452</td><td class="num">25,563/25,600</td><td class="num">50,410</td></tr>
+</tbody></table>
+<p>در هر صحنه ROI برابر ۱۶۰×۱۶۰ متر و تفکیک شبکه ۱ متر است. CRS افقی Amersfoort / RD New و datum ارتفاعی NAP است. DSM از first returnهای کلاس‌های ۱ تا ۶ و سطح زمین از کلاس ۲ ساخته شده است. هر چهارضلعی شبکه که یکی از رأس‌های آن NoData باشد، حذف می‌شود و حفره‌ها با مثلث مصنوعی پر نمی‌شوند. مش حاصل یک سطح ۲٫۵بعدی مبتنی بر بازگشت اول است، نه مدل جامد کامل ساختمان‌ها و درختان.</p>
+<h3>۷.۲. انتخاب گیرنده در صحنه‌های AHN4</h3>
+<p>برای جلوگیری از انتخاب patch کاملاً روشن یا کاملاً تاریک، ابتدا تمام patchهای واجد شرایط با غربال ۹×۹ بررسی شدند. اگر کاندیدای با کسر سایه بین ۰٫۱۰ و ۰٫۹۰ وجود داشت، patch نزدیک‌تر به ۰٫۵ انتخاب شد. این غربال فقط برای انتخاب صحنه است و در محاسبه دقت نهایی وارد نشده است.</p>
+<table>
+<thead><tr><th>صحنه</th><th>Patch واجد شرایط</th><th>کاندیدای سایه جزئی</th><th>کسر سایه غربال ۹×۹</th><th>دامنه ارتفاع زمین p95−p05</th></tr></thead>
+<tbody>
+<tr><td>Enschede centre</td><td class="num">84</td><td class="num">28</td><td class="num">0.493827</td><td class="num">0.116 m</td></tr>
+<tr><td>Rigtersbleek</td><td class="num">277</td><td class="num">26</td><td class="num">0.506173</td><td class="num">0.312 m</td></tr>
+<tr><td>Tollebeek</td><td class="num">92</td><td class="num">29</td><td class="num">0.506173</td><td class="num">0.072 m</td></tr>
+</tbody></table>
+<h3>۷.۳. صحنه پرشیب Glacier Peak</h3>
+<p>برای پوشش زمین ناهموار، tile واقعی LiDAR پروژه USGS Glacier Peak سال‌های ۲۰۱۴–۲۰۱۵ از NOAA Coast PDS انتخاب شد. انتخاب tile با تقاطع مکانی روی GeoPackage شامل ۱٬۴۰۳ footprint انجام شد. فایل انتخاب‌شده <span class="ltr">20140906_WA_GlacierPeak_10UFU4030.copc.laz</span> با حجم ۶۷۴٬۱۹۲٬۶۷۶ بایت و SHA-256 ثبت‌شده است. CRS افقی در WKT منبع به‌صورت NAD83(CORS96) / UTM Zone 10N و datum ارتفاعی NAVD88 با EPSG:5703 و واحد متر گزارش شده است؛ کد عمداً CRS افقی را بدون پشتوانه به EPSG دیگری تبدیل نکرده است.</p>
+<table>
+<thead><tr><th>ویژگی</th><th>مقدار</th></tr></thead>
+<tbody>
+<tr><td>اندازه ROI</td><td class="num">500 × 500 m</td></tr>
+<tr><td>تفکیک DSM</td><td class="num">2 m</td></tr>
+<tr><td>تعداد نقاط کل فایل</td><td class="num">115,545,397</td></tr>
+<tr><td>نقاط داخل ROI</td><td class="num">29,841,899</td></tr>
+<tr><td>First returns استفاده‌شده در DSM</td><td class="num">8,961,256</td></tr>
+<tr><td>نقاط کلاس زمین ۲</td><td class="num">3,461,297</td></tr>
+<tr><td>سلول معتبر DSM</td><td class="num">62,496 / 62,500 (99.994%)</td></tr>
+<tr><td>مثلث‌های سطح</td><td class="num">123,976</td></tr>
+<tr><td>دامنه ارتفاع p95−p05</td><td class="num">227.89 m</td></tr>
+<tr><td>شیب صدک ۹۵</td><td class="num">60.40°</td></tr>
+<tr><td>بیشینه شیب اندازه‌گیری‌شده</td><td class="num">82.51°</td></tr>
+</tbody></table>
+<p>شبکه غربال شامل هشت آزیموت ۰ تا ۳۱۵ درجه با گام ۴۵ درجه و چهار ارتفاع خورشید ۱۰، ۲۰، ۳۰ و ۴۰ درجه، در مجموع ۳۲ جهت بود. برای هر جهت ۷۰ patch واجد شرایط با شبکه ۹×۹ بررسی شد. دو حالت سایه جزئی و یک کنترل بدون سایه برای ارزیابی نهایی انتخاب شدند. جهت‌های نهایی عبارت‌اند از ۲۲۵°/۱۰°، ۹۰°/۱۰° و ۴۵°/۲۰°.</p>
+<h3>۷.۴. کیفیت هندسه و معنای داده</h3>
+<p>در صحنه Glacier Peak، DSM از first returnهای کلاس‌های تنظیم‌شده ۱ تا ۶ و ۱۷ ساخته شده و نقاط noise کلاس ۷ کنار گذاشته شده‌اند. کلاس ۱ به‌عنوان سطح first-return نگه داشته شده، اما به‌عنوان ساختمان خالص تفسیر نشده است. بنابراین DSM یک تقریب سطح بالایی ۲٫۵بعدی است و نمی‌تواند همه جزئیات جامدات، overhang، زیرسطح یا نفوذپذیری پوشش گیاهی را نمایش دهد. این محدودیت مستقیماً بر تعبیر فیزیکی سایه اثر می‌گذارد.</p>
+</section>
+
+<section id="experiments">
+<h2>۸. طراحی آزمایش‌ها و پروتکل اعتبارسنجی</h2>
+<h3>۸.۱. سطح اول: آزمون تحلیلی مصنوعی</h3>
+<p>چهار هندسه شامل صحنه خالی، سقف کدر با انسداد کامل، دیوار عمودی با جواب هندسی تحلیلی و دیوار باریک طراحی شدند. این آزمون‌ها برای بررسی رفتار پایه، خطا در مرز سایه و احتمال از دست رفتن مانع باریک به‌کار رفتند. مرجع این مرحله از هندسه تحلیلی به دست آمده است؛ این داده‌ها نه LiDAR هستند و نه مشاهده میدانی.</p>
+<h3>۸.۲. سطح دوم: هندسه واقعی LiDAR</h3>
+<p>برای هر هندسه بازسازی‌شده، TASER و روش مرجع uniform روی همان receiver، مش مثلثی، بردار خورشید و محدودیت فاصله پرتو اجرا شدند. در AHN4، مرجع ۱۹۲×۱۹۲ معادل ۳۶٬۸۶۴ پرتو و در Glacier Peak مرجع ۲۵۶×۲۵۶ معادل ۶۵٬۵۳۶ پرتو داشت. این مرجع، محاسبه متراکم‌تر روی هندسه مشترک است و استقلال فیزیکی ندارد.</p>
+<h3>۸.۳. Stage 02: تکرارهای آماری زمان اجرا</h3>
+<p>شش حالت ثابت (سه AHN4 و سه جهت Glacier Peak) انتخاب شدند. برای هر روش و هر حالت سه اجرای warm-up خارج از اندازه‌گیری و ۳۰ تکرار اندازه‌گیری‌شده اجرا شد. ترتیب روش‌ها در هر جفت تصادفی شد. در مجموع ۱۸۰ جفت و ۳۶۰ فراخوانی زمان‌گیری‌شده ثبت شد. فاصله‌های اطمینان bootstrap با ۱۰٬۰۰۰ بازنمونه برای آمار زمان اجرا گزارش شدند.</p>
+<p>از آنجا که TASER و uniform برای ورودی ثابت قطعی هستند، ۳۰ بار تکرار یک ورودی ثابت به معنای ۳۰ مشاهده مستقل دقت نیست. فاصله‌های اطمینان این مرحله فقط نوسان runtime را می‌سنجند. دقت خروجی در هر حالت یک مقایسه قطعی با مرجع عددی است.</p>
+<h3>۸.۴. Stage 03: مقایسه روش‌ها و ablation</h3>
+<p>در Stage 03 همان شش حالت ثابت و داده‌های سریال‌شده DSM استفاده شدند. روش‌های قطعی ۲۰ تکرار زمان‌گیری پس از سه warm-up داشتند. روش Monte Carlo برای هر حالت و هر بودجه ۳۰ بذر مستقل اجرا شد. بودجه‌ها ۲۵۶، ۱٬۰۲۴، ۴٬۰۹۶ و ۱۶٬۳۸۴ پرتو بودند. روش‌های مقایسه شامل TASER، یک quadtree هندسه‌آگاه داخلی، uniform dense reference، شبکه‌های uniform با بودجه ثابت و Monte Carlo بودند. مرجع متراکم از همان مش و مدل پرتو استفاده می‌کند.</p>
+<h3>۸.۵. معیارها</h3>
+<div class="eq">MAE = (1/N) Σ |ŷ<sub>i</sub> − y<sub>i</sub>|</div>
+<div class="eq">RMSE = √[(1/N) Σ (ŷ<sub>i</sub> − y<sub>i</sub>)²]</div>
+<div class="eq">Ray reduction (%) = 100 × (1 − N<sub>TASER</sub>/N<sub>reference</sub>)</div>
+<p>MAE و RMSE روی کسر سایه بدون بعد محاسبه شده‌اند. برای تبدیل اختلاف کسر به واحد درصد، مقدار در ۱۰۰ ضرب می‌شود. Ray count تعداد نمونه‌های پرتو است، نه تعداد تقاطع‌های پرتو–مثلث. زمان اجرا بر حسب ثانیه و وابسته به runner ابری GitHub Actions است.</p>
+</section>
+
+<section id="results">
+<h2>۹. نتایج</h2>
+<div class="kpi">
+<div><b>93.48%</b><span>میانگین کاهش ray در Stage 02</span></div>
+<div><b>0.000346965</b><span>میانگین اختلاف مطلق کسر سایه، Stage 02</span></div>
+<div><b>4.331×</b><span>نسبت میانه زمان TASER به uniform</span></div>
+<div><b>6 / 6</b><span>حالات همگرا در تنظیم پیش‌فرض Stage 02</span></div>
+</div>
+<h3>۹.۱. نتایج هندسه تحلیلی مصنوعی</h3>
+<p>در دیوار تحلیلی، کسر سایه مرجع ۰٫۰۳۸۶۷۵۱۳۴۶ بود. TASER با ۵٬۲۶۵ نمونه پرتو خطای مطلق ۰٫۰۰۰۳۸۷۳۶۵۴ ثبت کرد؛ uniform midpoint با ۱۵٬۸۷۶ نمونه خطای ۰٫۰۰۱۶۳۷۲۸۶۷ داشت. زمان اجرای همان benchmark یک‌باره به‌ترتیب حدود ۰٫۶۳۲ و ۰٫۰۷۱ ثانیه بود؛ بنابراین حتی در این نمونه TASER با وجود خطای کمتر و ray کمتر، کندتر اجرا شد.</p>
+<p>در دیوار باریک، کسر سایه مرجع ۰٫۰۰۲۳۲۰۵۰۸۱ بود. TASER با ۷۶۵ ray خطای ۰٫۰۰۰۰۹۶۱۱۵۷ ثبت کرد. Monte Carlo با seed ثابت خطای ۰٫۰۰۰۰۷۳۰۴۱۹ داشت. quadtree ساده در دو صحنه غیرtrivial با ۹ نمونه ریشه‌ای سایه را از دست داد و به‌اشتباه متوقف شد. این quadtree baseline ساده و داخلی است و نماینده همه الگوریتم‌های تطبیقی نیست.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="670" viewBox="0 0 1180 670">
+<title>SYNTHETIC_ANALYTIC — Absolute error by scene and method</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="590" y="34" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold">SYNTHETIC_ANALYTIC — Absolute shadow-fraction error</text>
+<text x="590" y="60" text-anchor="middle" font-family="sans-serif" font-size="13">Analytic scenes only; no LiDAR or field observations</text>
+<line x1="120" y1="540" x2="1090" y2="540" stroke="#333"/>
+<line x1="120" y1="100" x2="120" y2="540" stroke="#333"/>
+<text x="30" y="320" transform="rotate(-90 30 320)" font-family="sans-serif" font-size="15" text-anchor="middle">Absolute error (dimensionless)</text>
+<g font-family="sans-serif" font-size="12" fill="#222">
+<text x="110" y="544" text-anchor="end">0</text>
+<text x="110" y="434" text-anchor="end">0.01</text>
+<text x="110" y="324" text-anchor="end">0.02</text>
+<text x="110" y="214" text-anchor="end">0.03</text>
+<text x="110" y="104" text-anchor="end">0.04</text>
+</g>
+<g stroke="#e5e5e5">
+<line x1="120" y1="430" x2="1090" y2="430"/><line x1="120" y1="320" x2="1090" y2="320"/><line x1="120" y1="210" x2="1090" y2="210"/><line x1="120" y1="100" x2="1090" y2="100"/>
+</g>
+<!-- analytic_wall, scale 11000 px per fraction -->
+<rect x="235" y="535.739" width="36" height="4.261" fill="#176b87"/>
+<rect x="278" y="521.991" width="36" height="18.009" fill="#d18b2c"/>
+<rect x="321" y="530.988" width="36" height="9.012" fill="#568b54"/>
+<rect x="364" y="114.573" width="36" height="425.427" fill="#875c9e"/>
+<!-- narrow_wall -->
+<rect x="690" y="538.943" width="36" height="1.057" fill="#176b87"/>
+<rect x="733" y="537.812" width="36" height="2.188" fill="#d18b2c"/>
+<rect x="776" y="539.197" width="36" height="0.803" fill="#568b54"/>
+<rect x="819" y="514.474" width="36" height="25.526" fill="#875c9e"/>
+<g font-family="sans-serif" font-size="14" fill="#222" text-anchor="middle">
+<text x="318" y="567">analytic_wall</text><text x="773" y="567">narrow_wall</text>
+</g>
+<g font-family="sans-serif" font-size="12">
+<rect x="160" y="605" width="16" height="16" fill="#176b87"/><text x="184" y="618">TASER</text>
+<rect x="300" y="605" width="16" height="16" fill="#d18b2c"/><text x="324" y="618">Uniform midpoint</text>
+<rect x="510" y="605" width="16" height="16" fill="#568b54"/><text x="534" y="618">Seeded Monte Carlo</text>
+<rect x="730" y="605" width="16" height="16" fill="#875c9e"/><text x="754" y="618">Adaptive quadtree baseline</text>
+</g>
+<text x="590" y="650" font-family="sans-serif" font-size="12" text-anchor="middle">Values are from GitHub Actions run 47090463188; this chart is SYNTHETIC_ANALYTIC.</text>
+</svg>
+
+<figcaption>شکل ۲. خطای مطلق کسر سایه در صحنه‌های تحلیلی. فایل SVG اصلی از خروجی CI استفاده شده است. صحنه‌ها کاملاً مصنوعی‌اند و نتایج آن‌ها نباید به‌عنوان اعتبارسنجی LiDAR یا میدانی گزارش شوند.</figcaption>
+</figure>
+<h3>۹.۲. Stage 01: سه صحنه AHN4</h3>
+<table>
+<thead><tr><th>صحنه</th><th>کسر سایه TASER</th><th>مرجع uniform</th><th>اختلاف مطلق</th><th>اختلاف (واحد درصد)</th><th>تعداد ray TASER</th><th>کاهش ray</th><th>زمان TASER (s)</th><th>زمان uniform (s)</th></tr></thead>
+<tbody>
+<tr><td>Enschede centre</td><td class="num">0.49946199</td><td class="num">0.49929470</td><td class="num">0.00016728</td><td class="num">0.01673</td><td class="num">4,905</td><td class="num">86.69%</td><td class="num">1.347</td><td class="num">0.290</td></tr>
+<tr><td>Rigtersbleek</td><td class="num">0.50549618</td><td class="num">0.50523546</td><td class="num">0.00026072</td><td class="num">0.02607</td><td class="num">4,365</td><td class="num">88.16%</td><td class="num">1.052</td><td class="num">0.301</td></tr>
+<tr><td>Tollebeek rural</td><td class="num">0.51088084</td><td class="num">0.51060655</td><td class="num">0.00027428</td><td class="num">0.02743</td><td class="num">2,745</td><td class="num">92.55%</td><td class="num">1.251</td><td class="num">0.320</td></tr>
+</tbody></table>
+<p>میانگین اختلاف مطلق در سه صحنه ۰٫۰۰۰۲۳۴۰۹ کسر سایه (۰٫۰۲۳۴۱ واحد درصد)، بیشینه اختلاف ۰٫۰۰۰۲۷۴۲۸ (۰٫۰۲۷۴۳ واحد درصد) و میانگین کاهش تعداد ray برابر ۸۹٫۱۴٪ بود. زمان اجرای TASER حدود ۳٫۵۰ تا ۴٫۶۴ برابر زمان uniform بود.</p>
+<h3>۹.۳. Stage 01: Glacier Peak</h3>
+<table>
+<thead><tr><th>آزیموت/ارتفاع</th><th>TASER</th><th>Uniform</th><th>اختلاف مطلق</th><th>اختلاف (واحد درصد)</th><th>Ray TASER</th><th>کاهش ray</th><th>زمان TASER / Uniform (s)</th></tr></thead>
+<tbody>
+<tr><td class="num">225° / 10°</td><td class="num">0.51943706</td><td class="num">0.51950073</td><td class="num">0.00006367</td><td class="num">0.00637</td><td class="num">3,465</td><td class="num">94.71%</td><td class="num">3.552 / 0.912</td></tr>
+<tr><td class="num">90° / 10°</td><td class="num">0.48579765</td><td class="num">0.48445129</td><td class="num">0.00134635</td><td class="num">0.13464</td><td class="num">765</td><td class="num">98.83%</td><td class="num">3.574 / 0.997</td></tr>
+<tr><td class="num">45° / 20° (کنترل)</td><td class="num">0.00000000</td><td class="num">0.00000000</td><td class="num">0.00000000</td><td class="num">0.00000</td><td class="num">45</td><td class="num">99.93%</td><td class="num">4.235 / 0.797</td></tr>
+</tbody></table>
+<p>میانگین اختلاف مطلق ۰٫۰۰۰۴۷۰۰۱ کسر سایه (۰٫۰۴۷۰۰ واحد درصد)، بیشینه اختلاف ۰٫۰۰۱۳۴۶۳۵ (۰٫۱۳۴۶۴ واحد درصد) و میانگین کاهش ray برابر ۹۷٫۸۳٪ بود. میانگین نسبت زمان TASER به uniform حدود ۴٫۲۷ برابر گزارش شد. مورد ۴۵°/۲۰° یک کنترل بدون سایه برای گیرنده انتخابی است و به‌تنهایی نبود هر سایه بسیار باریک در کل صحنه پیوسته را اثبات نمی‌کند.</p>
+<h3>۹.۴. Stage 02: دقت عددی و کاهش تعداد ray</h3>
+<table>
+<thead><tr><th>حالت</th><th>Ray TASER</th><th>Ray مرجع</th><th>کاهش ray</th><th>کسر سایه TASER</th><th>کسر سایه مرجع</th><th>اختلاف مطلق</th><th>اختلاف (واحد درصد)</th></tr></thead>
+<tbody>
+<tr><td>Enschede centre</td><td class="num">4,905</td><td class="num">36,864</td><td class="num">86.69%</td><td class="num">0.499461986</td><td class="num">0.499294705</td><td class="num">0.000167282</td><td class="num">0.016728</td></tr>
+<tr><td>Rigtersbleek</td><td class="num">4,365</td><td class="num">36,864</td><td class="num">88.16%</td><td class="num">0.505496178</td><td class="num">0.505235460</td><td class="num">0.000260718</td><td class="num">0.026072</td></tr>
+<tr><td>Tollebeek</td><td class="num">2,745</td><td class="num">36,864</td><td class="num">92.55%</td><td class="num">0.510880835</td><td class="num">0.510606554</td><td class="num">0.000274281</td><td class="num">0.027428</td></tr>
+<tr><td>Glacier Peak 45°/20°</td><td class="num">45</td><td class="num">65,536</td><td class="num">99.93%</td><td class="num">0.000000000</td><td class="num">0.000000000</td><td class="num">0.000000000</td><td class="num">0.000000</td></tr>
+<tr><td>Glacier Peak 90°/10°</td><td class="num">765</td><td class="num">65,536</td><td class="num">98.83%</td><td class="num">0.485797647</td><td class="num">0.484497070</td><td class="num">0.001300576</td><td class="num">0.130058</td></tr>
+<tr><td>Glacier Peak 225°/10°</td><td class="num">3,465</td><td class="num">65,536</td><td class="num">94.71%</td><td class="num">0.519437060</td><td class="num">0.519515991</td><td class="num">0.000078931</td><td class="num">0.007893</td></tr>
+</tbody></table>
+<p>در شش حالت، میانگین اختلاف مطلق ۰٫۰۰۰۳۴۶۹۶۵ کسر سایه (۰٫۰۳۴۶۹۶۵ واحد درصد)، بیشینه اختلاف ۰٫۰۰۱۳۰۰۵۷۶ (۰٫۱۳۰۰۵۸ واحد درصد) و میانگین کاهش تعداد پرتو ۹۳٫۴۸٪ بود. تمام شش اجرا در وضعیت داخلی CONVERGED قرار گرفتند و اختلاف عددی همه حالات کمتر از آستانه پذیرش ۰٫۰۰۵ کسر سایه بود. این آستانه، معیار پذیرش در برابر مرجع عددی تعریف‌شده است و تضمین خطای فیزیکی نیست.</p>
+<h3>۹.۵. Stage 02: زمان اجرا و آزمون آماری</h3>
+<p>میانه زمان اجرای تجمیعی TASER برابر ۲٫۷۴۷۳ ثانیه و uniform برابر ۰٫۶۳۴۳ ثانیه بود؛ نسبت میانه‌ها ۴٫۳۳۱ است. TASER در هر شش حالت کندتر بود. در هر حالت، هر ۳۰ اختلاف جفت‌شده زمان اجرا به نفع uniform بود و آزمون sign دقیق دوطرفه p=1.863×10<sup>−9</sup> گزارش شد. این p-value جهت اختلاف runtime را در طراحی همین تکرارها نشان می‌دهد و به‌خودی‌خود اثر بار متغیر runner یا خودهمبستگی زمانی را حذف نمی‌کند.</p>
+<table>
+<thead><tr><th>حالت</th><th>میانه زمان TASER (s)</th><th>میانه زمان uniform (s)</th><th>نسبت TASER / uniform</th></tr></thead>
+<tbody>
+<tr><td>Enschede centre</td><td class="num">1.8521</td><td class="num">0.3854</td><td class="num">4.806</td></tr>
+<tr><td>Rigtersbleek</td><td class="num">1.3889</td><td class="num">0.4095</td><td class="num">3.392</td></tr>
+<tr><td>Tollebeek</td><td class="num">1.7518</td><td class="num">0.4681</td><td class="num">3.742</td></tr>
+<tr><td>Glacier Peak 45°/20°</td><td class="num">4.3112</td><td class="num">0.8054</td><td class="num">5.353</td></tr>
+<tr><td>Glacier Peak 90°/10°</td><td class="num">3.6035</td><td class="num">1.0074</td><td class="num">3.577</td></tr>
+<tr><td>Glacier Peak 225°/10°</td><td class="num">3.6336</td><td class="num">0.9318</td><td class="num">3.899</td></tr>
+</tbody></table>
+<p>میانگین زمان TASER برابر ۲٫۷۶۲۰ ثانیه و uniform برابر ۰٫۶۷۷۷ ثانیه بود. انحراف معیار نمونه‌ای به‌ترتیب ۱٫۱۲۹۶ و ۰٫۲۸۶۱ ثانیه گزارش شد. فاصله اطمینان bootstrap تجمیعی برای میانگین زمان TASER برابر ۲٫۵۹۹۶ تا ۲٫۹۲۷۱ ثانیه و برای uniform برابر ۰٫۶۳۷۷ تا ۰٫۷۲۰۵ ثانیه بود. این فاصله‌ها فقط نوسان زمان اجرا را توصیف می‌کنند، نه عدم‌قطعیت دقت.</p>
+<figure>
+<svg class="chart" viewBox="0 0 1000 420" role="img" aria-label="مقایسه نسبت زمان اجرای TASER به uniform در شش حالت">
+<text x="500" y="28" font-size="20" font-family="Tahoma" text-anchor="middle" fill="#17212b">نسبت میانه زمان اجرا: TASER / Uniform</text>
+<g font-family="Tahoma" font-size="14" fill="#263746">
+<text x="18" y="94">Enschede centre</text><text x="18" y="151">Rigtersbleek</text><text x="18" y="208">Tollebeek</text><text x="18" y="265">Glacier 45°/20°</text><text x="18" y="322">Glacier 90°/10°</text><text x="18" y="379">Glacier 225°/10°</text>
+</g>
+<g stroke="#d8e0e8"><line x1="260" y1="50" x2="260" y2="395"/><line x1="380" y1="50" x2="380" y2="395"/><line x1="500" y1="50" x2="500" y2="395"/><line x1="620" y1="50" x2="620" y2="395"/><line x1="740" y1="50" x2="740" y2="395"/><line x1="860" y1="50" x2="860" y2="395"/></g>
+<g fill="#145b82"><rect x="260" y="72" width="576.7" height="25" rx="4"/><rect x="260" y="129" width="407.0" height="25" rx="4"/><rect x="260" y="186" width="449.0" height="25" rx="4"/><rect x="260" y="243" width="642.4" height="25" rx="4"/><rect x="260" y="300" width="429.2" height="25" rx="4"/><rect x="260" y="357" width="467.9" height="25" rx="4"/></g>
+<g font-family="Tahoma" font-size="14" fill="#17212b"><text x="845" y="91">4.806×</text><text x="676" y="148">3.392×</text><text x="718" y="205">3.742×</text><text x="912" y="262">5.353×</text><text x="698" y="319">3.577×</text><text x="737" y="376">3.899×</text></g>
+<g font-family="Tahoma" font-size="12" fill="#586777" text-anchor="middle"><text x="260" y="414">0</text><text x="380" y="414">1</text><text x="500" y="414">2</text><text x="620" y="414">3</text><text x="740" y="414">4</text><text x="860" y="414">5</text></g>
+</svg>
+<figcaption>شکل ۳. نسبت میانه زمان اجرای TASER به uniform در هر یک از شش حالت Stage 02. مقدار بزرگ‌تر از یک به معنی کندتر بودن TASER است. داده‌ها مربوط به runner ابری GitHub Actions هستند.</figcaption>
+</figure>
+<h3>۹.۶. Stage 03: ablation مؤلفه‌ها</h3>
+<table>
+<thead><tr><th>پیکربندی</th><th>MAE نسبت به مرجع</th><th>میانگین ray</th><th>میانه زمان متوسط (s)</th><th>همگرایی</th></tr></thead>
+<tbody>
+<tr><td>TASER پیش‌فرض BDI</td><td class="num">0.00034696</td><td class="num">2,715</td><td class="num">2.7736</td><td class="num">6/6</td></tr>
+<tr><td>B فقط</td><td class="num">0.00034145</td><td class="num">44,235</td><td class="num">6.9836</td><td class="num">5/6</td></tr>
+<tr><td>D فقط</td><td class="num">0.00038678</td><td class="num">43,875</td><td class="num">6.9827</td><td class="num">5/6</td></tr>
+<tr><td>I فقط</td><td class="num">0.00036492</td><td class="num">2,685</td><td class="num">2.7668</td><td class="num">6/6</td></tr>
+<tr><td>B+D</td><td class="num">0.00036958</td><td class="num">43,935</td><td class="num">6.9975</td><td class="num">5/6</td></tr>
+<tr><td>B+I</td><td class="num">0.00034759</td><td class="num">2,745</td><td class="num">2.7891</td><td class="num">6/6</td></tr>
+<tr><td>D+I</td><td class="num">0.00036492</td><td class="num">2,685</td><td class="num">2.7708</td><td class="num">6/6</td></tr>
+</tbody></table>
+<p>پیکربندی‌های U-only، U+B، U+D و full U/B/D/I به‌عنوان ablation معتبر اجرا نشدند، زیرا U در کد identically zero است. بنابراین نتیجه‌گیری درباره سهم مستقل U یا اثر یک سامانه کامل چهارمؤلفه‌ای مجاز نیست. در تنظیم‌های B-only، D-only و B+D، پنج حالت از شش حالت همگرا شدند؛ عدم همگرایی Tollebeek با مسئله اولویت صفر و starvation مرتبط بود. اصلاح fallback به error-per-cost در شاخه پژوهشی توسعه یافته است، اما نتایج این جدول مربوط به اجرای Stage 03 پیش از اصلاح است و نباید با نتایج پس از fix مخلوط شود.</p>
+<h3>۹.۷. Stage 03: مقایسه روش‌ها</h3>
+<table>
+<thead><tr><th>روش</th><th>MAE</th><th>RMSE</th><th>میانگین ray</th><th>میانه زمان متوسط (s)</th></tr></thead>
+<tbody>
+<tr><td>Geometry-aware quadtree داخلی</td><td class="num">0.00901286</td><td class="num">0.01334118</td><td class="num">781</td><td class="num">2.7409</td></tr>
+<tr><td>TASER BDI پیش‌فرض</td><td class="num">0.00034696</td><td class="num">0.00055811</td><td class="num">2,715</td><td class="num">2.7736</td></tr>
+<tr><td>TASER B-only</td><td class="num">0.00034145</td><td class="num">0.00056651</td><td class="num">44,235</td><td class="num">6.9836</td></tr>
+<tr><td>TASER B+D</td><td class="num">0.00036958</td><td class="num">0.00057154</td><td class="num">43,935</td><td class="num">6.9975</td></tr>
+<tr><td>TASER B+I</td><td class="num">0.00034759</td><td class="num">0.00055830</td><td class="num">2,745</td><td class="num">2.7891</td></tr>
+<tr><td>TASER D-only</td><td class="num">0.00038678</td><td class="num">0.00057566</td><td class="num">43,875</td><td class="num">6.9827</td></tr>
+<tr><td>TASER D+I</td><td class="num">0.00036492</td><td class="num">0.00056261</td><td class="num">2,685</td><td class="num">2.7708</td></tr>
+<tr><td>TASER I-only</td><td class="num">0.00036492</td><td class="num">0.00056261</td><td class="num">2,685</td><td class="num">2.7668</td></tr>
+<tr><td>Uniform dense reference</td><td class="num">0</td><td class="num">0</td><td class="num">51,200</td><td class="num">0.6770</td></tr>
+<tr><td>Uniform 256</td><td class="num">0.00082765</td><td class="num">0.00129654</td><td class="num">256</td><td class="num">0.4854</td></tr>
+<tr><td>Uniform 1,024</td><td class="num">0.00068297</td><td class="num">0.00080525</td><td class="num">1,024</td><td class="num">0.5068</td></tr>
+<tr><td>Uniform 4,096</td><td class="num">0.00030263</td><td class="num">0.00044506</td><td class="num">4,096</td><td class="num">0.4951</td></tr>
+<tr><td>Uniform 16,384</td><td class="num">0.00004888</td><td class="num">0.00006861</td><td class="num">16,384</td><td class="num">0.5555</td></tr>
+</tbody></table>
+<p>در مقایسه با quadtree داخلی، TASER پیش‌فرض MAE و RMSE پایین‌تری داشت، اما تعداد ray آن بیشتر بود و زمان متوسط آن اندکی بیشتر گزارش شد. در مقایسه با uniform dense، تعداد ray TASER کمتر است ولی زمان اجرا به‌مراتب بیشتر است. روش‌های uniform با بودجه ثابت ۴٬۰۹۶ و ۱۶٬۳۸۴ در این مجموعه خطای کمتری از TASER داشتند؛ بنابراین داده‌های Stage 03 نشان‌دهنده یک trade-off وابسته به بودجه‌اند، نه برتری مطلق TASER.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720">
+<rect width="100%" height="100%" fill="white"/>
+<text x="620" y="38" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="bold">Stage 03 — Active B/D/I Ablation and Competitors</text>
+<line x1="120" y1="580" x2="1160" y2="580" stroke="#333"/>
+<line x1="120" y1="80" x2="120" y2="580" stroke="#333"/>
+<text x="28" y="340" transform="rotate(-90 28 340)" text-anchor="middle" font-family="sans-serif" font-size="15">Mean absolute difference from dense reference</text>
+<text x="640" y="620" text-anchor="middle" font-family="sans-serif" font-size="14">Mean ray count across six fixed real-LiDAR cases (log scale)</text>
+<line x1="120" y1="580.0" x2="1160" y2="580.0" stroke="#e6e6e6"/>
+<text x="110" y="584.0" text-anchor="end" font-family="sans-serif" font-size="12">0</text>
+<line x1="120" y1="480.0" x2="1160" y2="480.0" stroke="#e6e6e6"/>
+<text x="110" y="484.0" text-anchor="end" font-family="sans-serif" font-size="12">0.002073</text>
+<line x1="120" y1="380.0" x2="1160" y2="380.0" stroke="#e6e6e6"/>
+<text x="110" y="384.0" text-anchor="end" font-family="sans-serif" font-size="12">0.0041459</text>
+<line x1="120" y1="280.0" x2="1160" y2="280.0" stroke="#e6e6e6"/>
+<text x="110" y="284.0" text-anchor="end" font-family="sans-serif" font-size="12">0.0062189</text>
+<line x1="120" y1="180.0" x2="1160" y2="180.0" stroke="#e6e6e6"/>
+<text x="110" y="184.0" text-anchor="end" font-family="sans-serif" font-size="12">0.0082918</text>
+<line x1="120" y1="80.0" x2="1160" y2="80.0" stroke="#e6e6e6"/>
+<text x="110" y="84.0" text-anchor="end" font-family="sans-serif" font-size="12">0.010365</text>
+<circle cx="650.7" cy="145.2" r="7" fill="#176b87"/>
+<text x="659.7" y="137.2" font-family="sans-serif" font-size="11">GeometryAwareAdaptiveQuadtree</text>
+<circle cx="802.4" cy="563.3" r="7" fill="#d18b2c"/>
+<text x="811.4" y="555.3" font-family="sans-serif" font-size="11">BDI_current_default</text>
+<circle cx="1142.2" cy="563.5" r="7" fill="#568b54"/>
+<text x="1151.2" y="555.5" font-family="sans-serif" font-size="11">B_only</text>
+<circle cx="1141.4" cy="562.2" r="7" fill="#875c9e"/>
+<text x="1150.4" y="554.2" font-family="sans-serif" font-size="11">B_plus_D</text>
+<circle cx="803.7" cy="563.2" r="7" fill="#8b5a2b"/>
+<text x="812.7" y="555.2" font-family="sans-serif" font-size="11">B_plus_I</text>
+<circle cx="1141.2" cy="561.3" r="7" fill="#327f8e"/>
+<text x="1150.2" y="553.3" font-family="sans-serif" font-size="11">D_only</text>
+<circle cx="801.0" cy="562.4" r="7" fill="#b05252"/>
+<text x="810.0" y="554.4" font-family="sans-serif" font-size="11">D_plus_I</text>
+<circle cx="801.0" cy="562.4" r="7" fill="#595959"/>
+<text x="810.0" y="554.4" font-family="sans-serif" font-size="11">I_only</text>
+<circle cx="1160.0" cy="580.0" r="7" fill="#3b6ea8"/>
+<text x="1169.0" y="572.0" font-family="sans-serif" font-size="11">UniformDenseReference</text>
+<text x="620" y="685" text-anchor="middle" font-family="sans-serif" font-size="11">Lower is better for both axes. Dense reference is a same-mesh numerical comparator, not field truth.</text>
+</svg>
+<figcaption>شکل ۴. نمودار اصلی Stage 03 برای مقایسه اختلاف از مرجع dense و تعداد ray. مرجع dense یک مقایسه‌گر عددی روی همان هندسه است؛ نه حقیقت میدانی. برای نسخه نهایی ژورنال باید نمودار از CSV خام با طراحی خواناتر بازتولید شود.</figcaption>
+</figure>
+<h3>۹.۸. Stage 03: رفتار Monte Carlo با بودجه</h3>
+<table>
+<thead><tr><th>بودجه ray</th><th>تعداد مشاهده بذرها در شش حالت</th><th>میانگین خطای مطلق</th><th>میانگین RMSE درون حالت</th></tr></thead>
+<tbody>
+<tr><td class="num">256</td><td class="num">180</td><td class="num">0.02055566</td><td class="num">0.02577173</td></tr>
+<tr><td class="num">1,024</td><td class="num">180</td><td class="num">0.01086092</td><td class="num">0.01341657</td></tr>
+<tr><td class="num">4,096</td><td class="num">180</td><td class="num">0.00576006</td><td class="num">0.00707170</td></tr>
+<tr><td class="num">16,384</td><td class="num">180</td><td class="num">0.00240252</td><td class="num">0.00303381</td></tr>
+</tbody></table>
+<p>با افزایش بودجه، خطای Monte Carlo نسبت به مرجع عددی کاهش یافت. ۳۰ بذر برای هر حالت و بودجه، تکرارهای تصادفی مشروط به همان هندسه ثابت هستند و نباید به‌عنوان ۱۸۰ سایت جغرافیایی مستقل تفسیر شوند.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="100%" height="100%" fill="white"/>
+<text x="500" y="35" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold">Monte Carlo — Conditional RMSE vs Ray Budget</text>
+<line x1="100" y1="490" x2="920" y2="490" stroke="#333"/>
+<polyline points="568.6,124.8 685.7,299.9 802.9,389.8 920.0,447.0" fill="none" stroke="#176b87" stroke-width="2"/>
+<line x1="100" y1="70" x2="100" y2="490" stroke="#333"/>
+<text x="25" y="300" transform="rotate(-90 25 300)" text-anchor="middle" font-family="sans-serif" font-size="14">Mean RMSE vs dense numerical reference</text>
+<line x1="100" y1="490.0" x2="920" y2="490.0" stroke="#e5e5e5"/>
+<text x="92" y="494.0" text-anchor="end" font-family="sans-serif" font-size="12">0</text>
+<line x1="100" y1="406.0" x2="920" y2="406.0" stroke="#e5e5e5"/>
+<text x="92" y="410.0" text-anchor="end" font-family="sans-serif" font-size="12">0.0059275</text>
+<line x1="100" y1="322.0" x2="920" y2="322.0" stroke="#e5e5e5"/>
+<text x="92" y="326.0" text-anchor="end" font-family="sans-serif" font-size="12">0.011855</text>
+<line x1="100" y1="238.0" x2="920" y2="238.0" stroke="#e5e5e5"/>
+<text x="92" y="242.0" text-anchor="end" font-family="sans-serif" font-size="12">0.017782</text>
+<line x1="100" y1="154.0" x2="920" y2="154.0" stroke="#e5e5e5"/>
+<text x="92" y="158.0" text-anchor="end" font-family="sans-serif" font-size="12">0.02371</text>
+<line x1="100" y1="70.0" x2="920" y2="70.0" stroke="#e5e5e5"/>
+<text x="92" y="74.0" text-anchor="end" font-family="sans-serif" font-size="12">0.029637</text>
+<circle cx="568.6" cy="124.8" r="6" fill="#176b87"/>
+<text x="568.6" y="514" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<circle cx="685.7" cy="299.9" r="6" fill="#176b87"/>
+<text x="685.7" y="514" text-anchor="middle" font-family="sans-serif" font-size="12">1024</text>
+<circle cx="802.9" cy="389.8" r="6" fill="#176b87"/>
+<text x="802.9" y="514" text-anchor="middle" font-family="sans-serif" font-size="12">4096</text>
+<circle cx="920.0" cy="447.0" r="6" fill="#176b87"/>
+<text x="920.0" y="514" text-anchor="middle" font-family="sans-serif" font-size="12">16384</text>
+<text x="500" y="590" text-anchor="middle" font-family="sans-serif" font-size="11">30 independent random seeds per fixed case and budget; not independent terrain sites.</text>
+</svg>
+<figcaption>شکل ۵. خطای Monte Carlo در برابر بودجه ray. تکرارها برای شش هندسه ثابت و ۳۰ بذر در هر حالت و بودجه انجام شده‌اند؛ نمونه‌های بذر، تعداد سایت‌های مستقل را افزایش نمی‌دهند.</figcaption>
+</figure>
+</section>
+
+<section id="discussion">
+<h2>۱۰. بحث</h2>
+<h3>۱۰.۱. تفسیر کاهش ray</h3>
+<p>مهم‌ترین مشاهده محاسباتی آن است که TASER در شش حالت Stage 02 به‌طور متوسط ۹۳٫۴۸٪ ray کمتری از مرجع dense استفاده کرده و اختلاف کسر سایه آن با مرجع عددی کوچک باقی مانده است. این نتیجه نشان می‌دهد الگوریتم می‌تواند در این هندسه‌ها با نمونه‌های کمتری به مقدار نزدیک به مرجع dense برسد. اما تعداد ray تنها یکی از مؤلفه‌های هزینه است. در هر ارزیابی، تولید نقاط، وزن‌دهی، محاسبه شاخص‌ها، نگهداری heap، بررسی footprint، فراخوانی Python و traversal BVH نیز زمان مصرف می‌کنند.</p>
+<h3>۱۰.۲. چرا کاهش ray به سرعت منجر نشد؟</h3>
+<p>نتایج زمان‌گیری در تمام شش حالت نشان دادند TASER کندتر از uniform است. یک تفسیر محتمل، سربار مدیریتی پالایش تطبیقی و عملیات هندسی اضافی است؛ اما برای اثبات سهم هر عامل، باید تعداد بازدید گره‌های BVH، تعداد آزمون‌های مثلث، زمان ساخت BVH، زمان traversal، زمان محاسبه footprint و RSS فرایند جداگانه instrument شوند. داده‌های فعلی تعداد sample ray را ثبت می‌کنند و برای انتساب علّی دقیق هزینه کافی نیستند. بنابراین این مقاله فقط نتیجه تجربی کندتر بودن نسخه فعلی را گزارش می‌کند و علت را به‌عنوان فرضیه مهندسی مطرح می‌سازد.</p>
+<h3>۱۰.۳. تفسیر مرجع عددی</h3>
+<p>مرجع uniform dense با همان DSM، مش مثلثی و مدل رهگیری پرتو محاسبه شده است. این طراحی برای مقایسه عددی کنترل‌شده مناسب است، زیرا ورودی هندسی و فیزیک ساده‌شده بین دو روش مشترک است. بااین‌حال، خطاهای مشترک مدل، خطای طبقه‌بندی سطح، نقص DSM، خطای مختصات و خطای مدل نقطه‌ای خورشید می‌توانند در هر دو روش حضور داشته باشند. توافق دو روش مستقل از این خطاهای مشترک نیست. به همین دلیل، اختلاف TASER با dense reference نباید به‌عنوان خطای مطلق نسبت به طبیعت تعبیر شود.</p>
+<h3>۱۰.۴. نتایج ablation</h3>
+<p>در Stage 03، B-only و D-only به تعداد پرتو بسیار بیشتری از حالت پیش‌فرض نیاز داشتند و در یک حالت از شش حالت همگرا نشدند. مسئله starvation زمانی رخ می‌دهد که تخمین خطا مثبت است اما cue فعال امتیاز صفر می‌دهد و سلول امکان ورود مؤثر به صف پالایش را از دست می‌دهد. fallback به error-per-cost در شاخه پژوهشی برای رفع این مسئله اضافه شده است. این اصلاح باید با اجرای مجدد Stage 03 و گزارش commit و run مستقل ارزیابی شود؛ نتایج پیش و پس از اصلاح نباید در یک جدول واحد بدون برچسب ادغام شوند.</p>
+<h3>۱۰.۵. رابطه با کاربرد PV</h3>
+<p>خروجی هندسی می‌تواند ورودی یک زنجیره مدل‌سازی انرژی باشد: ابتدا visibility مستقیم، سپس قرص خورشید و penumbra، تابش پراکنده و بازتابی، تابش روی صفحه پنل، توزیع مکانی irradiance روی سلول‌ها، مدل الکتریکی ماژول و آرایه، و در نهایت انرژی زمانی. اما در حال حاضر تنها مرحله هندسی نقطه‌ای و کسر مساحت روی گیرنده افقی اجرا شده است. بنابراین هیچ عددی از مقاله حاضر نباید به‌عنوان کاهش درصدی توان یا انرژی PV معرفی شود.</p>
+</section>
+
+<section id="validity">
+<h2>۱۱. تهدیدهای اعتبار، محدودیت‌ها و آنچه آزموده نشده است</h2>
+<h3>۱۱.۱. اعتبار سازه‌ای</h3>
+<ul>
+<li>شاخص B یک proxy مبتنی بر نمونه‌های مختلط است و طول واقعی مرز سایه را محاسبه نمی‌کند.</li>
+<li>شاخص D اختلاف والد/فرزند است و تضمین ریاضی خطای واقعی نیست.</li>
+<li>U در کد صفر است و عدم‌قطعیت ورودی/مدل منتشر نمی‌شود.</li>
+<li>I ورودی نرمال‌شده است و حساسیت مشتق‌محور کمیت انرژی نیست.</li>
+<li>footprint guard مساحت مثلث‌های تصویرشده را بدون union هندسی جمع می‌کند؛ هم‌پوشانی ممکن است آن را بیش‌برآورد کند.</li>
+</ul>
+<h3>۱۱.۲. اعتبار هندسی</h3>
+<ul>
+<li>گیرنده فعلی فقط مستطیل افقی axis-aligned در z=0 است؛ گیرنده مایل، سطوح دلخواه و مش پنل پشتیبانی نشده‌اند.</li>
+<li>DSM مثلثی ۲٫۵بعدی است؛ هندسه کامل جامدات، overhang، زیرسطح و حفره‌ها را بازنمایی نمی‌کند.</li>
+<li>طبقه‌بندی سطح و پوشش گیاهی می‌تواند بر انسداد اثر بگذارد؛ عبور جزئی نور از vegetation مدل نشده است.</li>
+<li>نتایج محدود به سه صحنه AHN4 و یک ROI کوهستانی Glacier Peak است و نماینده آماری همه محیط‌ها نیست.</li>
+</ul>
+<h3>۱۱.۳. اعتبار فیزیکی</h3>
+<ul>
+<li>مدل خورشید نقطه‌ای است؛ قرص محدود و penumbra مدل نشده است.</li>
+<li>تابش diffuse sky و ground-reflected محاسبه نمی‌شوند.</li>
+<li>زمان‌های برداشت واقعی تصاویر سایه و تطبیق زمانی با LiDAR در این آزمایش‌ها وجود ندارد.</li>
+<li>اندازه‌گیری مستقل دوربین، pyranometer، DNI/DHI/GHI، POA و توان DC/AC در این مقاله استفاده نشده است.</li>
+<li>هیچ اعتبارسنجی مستقل سایه مشاهده‌شده یا انرژی تولیدی گزارش نمی‌شود.</li>
+</ul>
+<h3>۱۱.۴. اعتبار آماری و کارایی</h3>
+<ul>
+<li>۳۰ تکرار Stage 02 برای زمان اجرا هستند؛ خروجی قطعی ثابت، ۳۰ نمونه مستقل دقت ایجاد نمی‌کند.</li>
+<li>۳۰ بذر Monte Carlo در Stage 03 مشروط به شش هندسه ثابت‌اند، نه سایت‌های مستقل.</li>
+<li>زمان‌ها روی runner ابری GitHub Actions اندازه‌گیری شده‌اند و به سخت‌افزار اختصاصی تعمیم مستقیم ندارند.</li>
+<li>تعداد triangle tests، BVH node visits و peak process RSS در هسته فعلی ثبت نشده‌اند.</li>
+<li>quadtree baseline یک پیاده‌سازی داخلی است، نه baseline خارجی یا نماینده همه روش‌های پیشرفته.</li>
+</ul>
+<h3>۱۱.۵. تعارض نسخه‌ها و کنترل provenance</h3>
+<p>برخی مستندات اولیه ۳ دسامبر نوشته‌اند که داده LiDAR هنوز دریافت نشده است. این اسناد پیش از اجرای Stage 01، Stage 02 و Glacier Peak تهیه شده‌اند و از نظر وضعیت داده قدیمی هستند. نتایج این مقاله از گزارش‌های بعدی و runهای موفق GitHub Actions گرفته شده‌اند. برای بازتولید نهایی، commitهای دقیق هر مرحله و artifactهای همان run باید حفظ شوند. در Stage 03، مرجع از آرایه‌های DSM سریال‌شده مجدداً ساخته شد تا اختلاف float64/float32 بین مراحل قبلی کنترل شود؛ به همین دلیل مرجع Stage 03 برای Glacier Peak 90°/10° برابر ۰٫۴۸۴۴۹۷۰۷۰ گزارش می‌شود و ممکن است با مقدار اولیه Stage 01/02 اندکی تفاوت داشته باشد.</p>
+</section>
+
+<section id="repro">
+<h2>۱۲. بازتولیدپذیری و دسترسی به داده</h2>
+<p>کد، گزارش‌ها، خروجی‌های CSV/JSON، نمودارهای SVG و manifest داده در مخزن Mahras نگهداری می‌شوند. فایل‌های خام LAZ به دلیل حجم بالا در Git commit نشده‌اند و در workflow روی runner دریافت و با SHA-256 کنترل می‌شوند. اطلاعات اجرای کلیدی عبارت‌اند از:</p>
+<table>
+<thead><tr><th>مرحله</th><th>Commit مبنای گزارش</th><th>GitHub Actions</th><th>Artifact</th></tr></thead>
+<tbody>
+<tr><td>Analytic synthetic</td><td class="num">7e5bb17d5b33850da2053d9e1206d96e5c9909b0</td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47090463188">47090463188</a></td><td>نتایج CSV/JSON/SVG در run</td></tr>
+<tr><td>Stage 01 AHN4</td><td class="num">a5123e7d912454c4d25710efdd5e73bc203c3f45</td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47113473499">47113473499</a></td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47113473499/artifacts/15722577721">15722577721</a></td></tr>
+<tr><td>Glacier Peak</td><td class="num">99038b8bbba8fa4ac240add9cca485a3404f145b</td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47123574617">47123574617</a></td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47123574617/artifacts/15730008797">15730008797</a></td></tr>
+<tr><td>Stage 02</td><td class="num">6cc3795143a8ac33c748451d7224455cb697c373</td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47152227334">47152227334</a></td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47152227334/artifacts/15751272065">15751272065</a></td></tr>
+<tr><td>Stage 03</td><td class="num">cebe359f4815c66971d203208841f4cecff35d4c</td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47162466917">47162466917</a></td><td><a href="https://github.com/Japharzadeh/Mahras/actions/runs/47162466917/artifacts/15761828992">15761828992</a></td></tr>
+</tbody></table>
+<p>مخزن کد شامل فایل‌های زیر است:</p>
+<ul>
+<li><span class="ltr">solar/taser_adaptive.py</span> — هسته تطبیقی.</li>
+<li><span class="ltr">view/solar_shadow_geometry.py</span> — هندسه رهگیری و BVH.</li>
+<li><span class="ltr">validation/taser/benchmark_analytic.py</span> — benchmark تحلیلی.</li>
+<li><span class="ltr">validation/taser/real_geometry/pipeline.py</span> — pipeline هندسه LiDAR.</li>
+<li><span class="ltr">validation/taser/benchmark_real_geometry_statistical.py</span> — Stage 02.</li>
+<li><span class="ltr">validation/taser/benchmark_real_geometry_comparative.py</span> — Stage 03.</li>
+<li><span class="ltr">validation/taser/publication/stage03/raw/</span> — CSV، JSON و SVGهای Stage 03.</li>
+</ul>
+<p>دست‌نوشته در شاخه <span class="ltr">research/taser-mathematical-formalization</span> نگهداری می‌شود. وضعیت branch و PRها ممکن است پس از تاریخ نسخه مقاله تغییر کند؛ در این snapshot، PRهای اصلاح TASER و formalization هنوز merge نشده بودند و کد TASER در main قرار نداشت.</p>
+</section>
+
+<section id="conclusion">
+<h2>۱۳. نتیجه‌گیری</h2>
+<p>در این پژوهش، چارچوب TASER برای تخصیص تطبیقی نمونه‌های رهگیری پرتو در برآورد کسر مساحت سایه مستقیم روی یک گیرنده افقی معرفی و با هندسه‌های تحلیلی و داده‌های واقعی LiDAR ارزیابی شد. پیاده‌سازی از quadrature گاوس–لژاندر ۳×۳، اختلاف والد/فرزند، شاخص مرزی مبتنی بر نمونه‌های مختلط، ورودی اهمیت نرمال‌شده، guard مبتنی بر footprint تصویرشده و BVH آماده‌شده استفاده می‌کند.</p>
+<p>در شش حالت ثابت LiDAR، TASER در Stage 02 میانگین ۹۳٫۴۸٪ تعداد ray کمتری از مرجع dense مصرف کرد و میانگین اختلاف مطلق کسر سایه برابر ۰٫۰۰۰۳۴۶۹۶۵ بود. Stage 03 نیز برای تنظیم پیش‌فرض BDI، MAE برابر ۰٫۰۰۰۳۴۶۹۶ و RMSE برابر ۰٫۰۰۰۵۵۸۱۱ گزارش کرد. بااین‌حال، نسبت میانه زمان اجرای تجمیعی ۴٫۳۳۱ بود و TASER در هر شش حالت از uniform کندتر اجرا شد. بنابراین نتیجه اصلی، کاهش تعداد نمونه همراه با توافق عددی نزدیک در هندسه‌های آزموده‌شده است، نه شتاب‌دهی زمانی.</p>
+<p>اعتبارسنجی LiDAR در این مقاله، اعتبارسنجی هندسه واقعی و مقایسه عددی روی مش مشترک است. به‌دلیل نبود سایه‌نگاشت مستقل و زمان‌مند، اندازه‌گیری تابش و توان، نمی‌توان از این نتایج دقت فیزیکی در میدان یا صحت پیش‌بینی انرژی PV را نتیجه گرفت. همچنین U غیرفعال، I یک scalar ورودی، B یک proxy نمونه‌محور و D یک تخمینگر اختلاف عددی است. این محدودیت‌ها باید در هر بازنشر مقاله حفظ شوند.</p>
+<p>در مجموع، TASER یک نمونه محاسباتی قابل بازتولید با شواهد اولیه روی هندسه واقعی است که مسیر پژوهشی مشخصی برای توسعه به سمت گیرنده‌های دلخواه، انتشار عدم‌قطعیت، مدل تابش کامل، حساسیت کمیت فیزیکی و اعتبارسنجی مستقل میدانی فراهم می‌کند. بهبود زمان اجرا و instrument کردن هزینه واقعی BVH از اولویت‌های مهندسی پیش از ادعای مزیت محاسباتی هستند.</p>
+</section>
+
+<section id="future">
+<h2>۱۴. مسیر توسعه و آزمایش‌های ضروری بعدی</h2>
+<ol>
+<li><strong>رفع سربار محاسباتی:</strong> اندازه‌گیری مستقل زمان ساخت BVH، traversal، triangle tests، بازدید nodeها، تولید نمونه، footprint clipping و هزینه heap؛ سپس مقایسه نسخه batch و non-batch روی سخت‌افزار ثابت.</li>
+<li><strong>اجرای مجدد ablation پس از اصلاح starvation:</strong> اجرای Stage 03 از commit اصلاح‌شده با همان شش حالت، بذرها و پروتکل؛ ثبت نتایج پیش/پس از اصلاح به‌صورت جداگانه.</li>
+<li><strong>توسعه گیرنده عمومی:</strong> پارامتری‌سازی سطح با r(u,v) یا مش مثلثی گیرنده و انتگرال‌گیری با عنصر مساحت و نرمال موضعی.</li>
+<li><strong>انتشار عدم‌قطعیت:</strong> استفاده از توزیع‌های مستند برای خطای LiDAR، registration و solar position و حفظ هم‌بستگی مکانی خطاهای ارتفاعی.</li>
+<li><strong>قرص محدود خورشید:</strong> انتگرال‌گیری زاویه‌ای روی قرص خورشید برای بازنمایی penumbra و مقایسه با تصویر سایه.</li>
+<li><strong>تابش پراکنده و بازتابی:</strong> افزودن مدل آسمان و زمین، view factor و آزمون‌های مستقل POA.</li>
+<li><strong>مدل گیاه و موانع نیمه‌شفاف:</strong> افزودن عبور جزئی نور با پارامترهای مستند و اندازه‌گیری‌شده.</li>
+<li><strong>کوپل الکتریکی PV:</strong> اتصال نقشه irradiance به مدل سلول/ماژول، دیود بای‌پس، آرایه و MPPT؛ اعتبارسنجی با I–V، P–V و توان ثبت‌شده.</li>
+<li><strong>اعتبارسنجی مستقل میدان:</strong> ثبت هم‌زمان زمان، مختصات، pose پنل، DSM/point cloud، تصویر کالیبره و برچسب انسانی سایه؛ به‌همراه pyranometer یا POA sensor و در صورت امکان داده توان.</li>
+<li><strong>گسترش مجموعه آزمون:</strong> چندین tile مستقل شهری، روستایی، جنگلی، کوهستانی و ساحلی؛ جداسازی مکانی train/development/test و bootstrap در سطح سایت یا روز.</li>
+</ol>
+</section>
+
+<section id="refs">
+<h2>۱۵. منابع</h2>
+<ol>
+<li>Erdélyi, R., Wang, Y., Guo, W., Hanna, E., &amp; Colantuono, G. (2014). Three-dimensional SOlar RAdiation Model (SORAM) and its application to 3-D urban planning. <em>Solar Energy, 101</em>, 63–73. <a href="https://doi.org/10.1016/j.solener.2013.12.023">https://doi.org/10.1016/j.solener.2013.12.023</a>.</li>
+<li>Arias-Rosales, A., &amp; LeDuc, P. R. (2022). Shadow modeling in urban environments for solar harvesting devices with freely defined positions and orientations. <em>Renewable and Sustainable Energy Reviews, 164</em>, 112522. <a href="https://doi.org/10.1016/j.rser.2022.112522">https://doi.org/10.1016/j.rser.2022.112522</a>.</li>
+<li>Montero, G., Escobar, J. M., Rodríguez, E., &amp; Montenegro, R. (2009). Solar radiation and shadow modelling with adaptive triangular meshes. <em>Solar Energy, 83</em>(7), 998–1012. <a href="https://doi.org/10.1016/j.solener.2009.01.004">https://doi.org/10.1016/j.solener.2009.01.004</a>.</li>
+<li>Rayegan, S. et al. (2026). Development of a 3D ray tracing-based direct solar shading model for urban building energy simulation. <em>Renewable Energy, 256</em>, 123883. <a href="https://doi.org/10.1016/j.renene.2025.123883">https://doi.org/10.1016/j.renene.2025.123883</a>.</li>
+<li>Mahir, I. H., Bachour, D. A., Abedrabboh, K., Perez-Astudillo, D., &amp; Al Fagih, L. (2025). Processing airborne LiDAR point cloud for solar cadasters: A review. <em>Applied Energy, 382</em>, 125325. <a href="https://doi.org/10.1016/j.apenergy.2025.125325">https://doi.org/10.1016/j.apenergy.2025.125325</a>.</li>
+<li>Möller, T., &amp; Trumbore, B. (1997). Fast, minimum storage ray-triangle intersection. <em>Journal of Graphics Tools, 2</em>(1), 21–28. <a href="https://doi.org/10.1080/10867651.1997.10487468">https://doi.org/10.1080/10867651.1997.10487468</a>.</li>
+<li>Reda, I., &amp; Andreas, A. (2008). Solar Position Algorithm for Solar Radiation Applications (Revised). National Renewable Energy Laboratory, NREL/TP-560-34302. <a href="https://doi.org/10.2172/15003974">https://doi.org/10.2172/15003974</a>.</li>
+<li>Bai, J., Cao, Y., Hao, Y., Zhang, Z., Liu, S., &amp; Cao, F. (2015). Characteristic output of PV systems under partial shading or mismatch conditions. <em>Solar Energy, 112</em>, 41–54. <a href="https://doi.org/10.1016/j.solener.2014.09.048">https://doi.org/10.1016/j.solener.2014.09.048</a>.</li>
+<li>Ko, S. W., Ju, Y. C., Hwang, H. M., So, J. H., Jung, Y.-S., Song, H.-J., Song, H.-E., Kim, S.-H., &amp; Kang, G. H. (2017). Electric and thermal characteristics of photovoltaic modules under partial shading and with a damaged bypass diode. <em>Energy, 128</em>, 232–243. <a href="https://doi.org/10.1016/j.energy.2017.04.030">https://doi.org/10.1016/j.energy.2017.04.030</a>.</li>
+<li>Ernst, M., Asselineau, C.-A., Tillmann, P., Jäger, K., &amp; Becker, C. (2024). Modelling bifacial irradiance – Step-by-step comparison and validation of view factor and ray tracing models. <em>Applied Energy, 369</em>, 123574. <a href="https://doi.org/10.1016/j.apenergy.2024.123574">https://doi.org/10.1016/j.apenergy.2024.123574</a>.</li>
+</ol>
+<p class="small"><strong>یادداشت کتاب‌شناختی:</strong> اطلاعات منابع بر اساس فراداده ناشر، DOI و رکوردهای NREL بررسی اولیه شده‌اند. پیش از ارسال ژورنالی، نام کامل نویسندگان و شماره جلد/صفحه/مقاله برای منابعی که در فهرست ناشر به‌صورت ناقص نمایش داده می‌شوند باید از Crossref یا فایل RIS ناشر نهایی‌سازی شود. این فهرست، مرور نظام‌مند با پروتکل PRISMA نیست و نباید چنین معرفی شود.</p>
+</section>
+
+<footer>
+<p><strong>یادداشت نسخه:</strong> این فایل یک دست‌نوشته پژوهشی جامع بر مبنای شواهد موجود در GitHub تا ۶ دسامبر ۲۰۲۶ است. برای ارسال به مجله، لازم است مشخصات نویسندگان تکمیل، ارجاعات نهایی‌سازی، نمودارهای خام از CSV بازتولید، اصلاحات بعدی کد و CI مجدداً اجرا و یک دور بازبینی مستقل علمی/زبانی انجام شود.</p>
+<p>منبع کد و داده: <a href="https://github.com/Japharzadeh/Mahras/tree/research/taser-mathematical-formalization">Mahras — research/taser-mathematical-formalization</a></p>
+</footer>
+</main>
+</body>
+</html>

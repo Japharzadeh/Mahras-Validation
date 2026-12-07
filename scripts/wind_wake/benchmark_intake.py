@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import sys
 import zipfile
 from datetime import datetime, timezone

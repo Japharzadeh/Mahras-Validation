@@ -13,6 +13,16 @@ This page is a practical route into the evidence. Read the linked report before 
 
 The PIV dataset download and checksum verification passed, and the HDF5 schema was inspected. The production-engine checks did not run because the private source checkout was blocked by the missing MAHRAS_READ_TOKEN secret. No model-accuracy claim is made from this intake run.
 
+## Wind and Wake
+
+- [Executed validation results — 7 December 2026](../validations/wind_wake/EXECUTION_RESULTS_2026-12-07.md)
+- [Detailed technical audit](../validations/wind_wake/TECHNICAL_AUDIT.md)
+- [PIV dataset intake and verified schema](../validations/wind_wake/PIV_DATASET_INTAKE.md)
+- [Private GitHub Actions run with full results](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976)
+- [Sanitized result artifact](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976/artifacts/16053139335)
+
+The run executed nine analytical invariants, a PIV comparison at zero and non-zero yaw, a 5D TWEET-IE two-turbine screening, and a preliminary SMARTEOLE SCADA comparison. The report states the model limitations and separates code-level tests from physical validation.
+
 ## Solar energy
 
 ### Component-yield and POA comparison — 25 October 2026

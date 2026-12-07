@@ -177,7 +177,35 @@ def inspect_tweet(path: Path) -> dict:
         for name in relevant:
             if name.lower().endswith(".dat"):
                 raw = archive.read(name).decode("utf-8", errors="replace")
-                previews[name] = [line[:220] for line in raw.splitlines()[:10]]
+                lines = raw.splitlines()
+                numeric_rows = []
+                column_lines = []
+                row_widths = []
+                for line in lines:
+                    stripped = line.strip()
+                    if not stripped:
+                        continue
+                    tokens = stripped.replace(",", " ").split()
+                    numeric = 0
+                    for token in tokens:
+                        try:
+                            float(token.replace("D", "E").replace("d", "e"))
+                            numeric += 1
+                        except ValueError:
+                            pass
+                    if len(tokens) >= 3 and numeric / len(tokens) >= 0.9:
+                        row_widths.append(len(tokens))
+                        if len(numeric_rows) < 8:
+                            numeric_rows.append(tokens)
+                    elif any(term in stripped.lower() for term in ("power", "tsr", "ct", "cp", "torque")):
+                        column_lines.append(stripped[:500])
+                previews[name] = {
+                    "column_header_candidates": column_lines[:8],
+                    "numeric_row_count": len(row_widths),
+                    "numeric_row_widths": sorted(set(row_widths)),
+                    "first_numeric_rows": numeric_rows,
+                    "total_lines": len(lines),
+                }
     return {
         "status": "DOWNLOADED_AND_INVENTORIED",
         "doi": "10.5281/zenodo.13972361",
@@ -209,7 +237,8 @@ def inspect_smarteole(path: Path) -> dict:
                 sample_rows = [next(reader, []) for _ in range(2)]
             inventory.append({
                 "file": name,
-                "columns": header[:250],
+                "column_count": len(header),
+                "columns": header,
                 "sample_rows": sample_rows,
             })
     return {

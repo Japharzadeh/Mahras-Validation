@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wind-wake-validation
+  group: wind-wake-validation-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:

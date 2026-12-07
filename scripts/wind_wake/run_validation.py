@@ -259,14 +259,15 @@ def inspect_hdf5(path: Path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source-root", required=True, type=Path)
+    parser.add_argument("--source-root", required=False, type=Path)
     parser.add_argument("--piv-data", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--source-sha", default="unknown")
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    test_results = analytic_checks(args.source_root)
+    source_available = args.source_root is not None and args.source_root.is_dir()
+    test_results = analytic_checks(args.source_root) if source_available else []
     try:
         piv_metadata = inspect_hdf5(args.piv_data)
         data_status = "SCHEMA_INSPECTED"
@@ -281,6 +282,8 @@ def main():
         "source_repository": "Japharzadeh/Mahras",
         "source_ref": "feature/solar-structures",
         "source_commit": args.source_sha,
+        "source_checkout_status": "CHECKED_OUT" if source_available else "BLOCKED_PRIVATE_SOURCE_TOKEN_MISSING_OR_CHECKOUT_FAILED",
+        "analytic_status": "EXECUTED" if source_available else "NOT_RUN",
         "analytic_checks": test_results,
         "analytic_check_count": len(test_results),
         "analytic_failures": len(failed),
@@ -308,9 +311,14 @@ def main():
         "analytic_failures": len(failed),
         "piv_status": data_status,
         "source_sha": args.source_sha,
+        "source_checkout_status": "CHECKED_OUT" if source_available else "BLOCKED_PRIVATE_SOURCE_TOKEN_MISSING_OR_CHECKOUT_FAILED",
     }, indent=2))
     if failed:
         raise SystemExit(1)
+    if data_status != "SCHEMA_INSPECTED":
+        raise SystemExit(3)
+    if not source_available:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

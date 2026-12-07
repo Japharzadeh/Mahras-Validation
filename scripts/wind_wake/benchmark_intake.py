@@ -76,23 +76,17 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
             if u_ref.shape != (y_raw.size, x_raw.size):
                 raise ValueError(f"Yaw {yaw}: PIV velocity and axes do not match")
 
-            # The public HDF5 stores x/y as coordinate vectors without unit labels.
-            # The axis magnitude is used for a documented, conservative unit inference.
-            if np.nanmax(np.abs(x_raw)) > 3.0:
-                x_m = x_raw * rotor_diameter
-                y_m = y_raw * rotor_diameter
-                axis_units = "D-normalized (inferred from range)"
-            else:
-                x_m = x_raw
-                y_m = y_raw
-                axis_units = "metres (inferred from range)"
+            # The published experimental figure defines the PIV axes as x/D and y/D
+            # and the measured velocity field as u_bar/u_h. Convert both to physical
+            # coordinates and m/s using the documented hub-height reference speed.
+            x_m = x_raw * rotor_diameter
+            y_m = y_raw * rotor_diameter
+            axis_units = "x/D and y/D (paper figure definition)"
 
             X, Y = np.meshgrid(x_m, y_m)
             Z = np.full_like(X, hub_height)
             baseline = hub_speed
-            upstream_mask = X < -rotor_diameter
-            if np.any(upstream_mask):
-                baseline = float(np.nanmedian(u_ref[upstream_mask]))
+            u_ref_mps = u_ref * hub_speed
 
             yaw_signs = (1, -1) if yaw else (1,)
             for sign in yaw_signs:
@@ -112,7 +106,7 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
                 deficit, _, _ = engine.calculate_single_wake(turbine, X, Y, Z)
                 u_pred = baseline * (1.0 - deficit)
                 mask = (X >= 0.5 * rotor_diameter) & np.isfinite(u_ref)
-                item = metric_summary(u_ref[mask], u_pred[mask], baseline)
+                item = metric_summary(u_ref_mps[mask], u_pred[mask], baseline)
                 item.update({
                     "piv_yaw_deg": yaw,
                     "model_yaw_deg": yaw * sign,
@@ -125,12 +119,16 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
                     "velocity_component": "u (streamwise)",
                 })
                 item.update({
-                    "piv_u_min": float(np.nanmin(u_ref)),
-                    "piv_u_median": float(np.nanmedian(u_ref)),
-                    "piv_u_mean": float(np.nanmean(u_ref)),
-                    "piv_u_max": float(np.nanmax(u_ref)),
-                    "piv_u_p01": float(np.nanpercentile(u_ref, 1)),
-                    "piv_u_p99": float(np.nanpercentile(u_ref, 99)),
+                    "piv_u_normalized_min": float(np.nanmin(u_ref)),
+                    "piv_u_normalized_median": float(np.nanmedian(u_ref)),
+                    "piv_u_normalized_mean": float(np.nanmean(u_ref)),
+                    "piv_u_normalized_max": float(np.nanmax(u_ref)),
+                    "piv_u_mps_min": float(np.nanmin(u_ref_mps)),
+                    "piv_u_mps_median": float(np.nanmedian(u_ref_mps)),
+                    "piv_u_mps_mean": float(np.nanmean(u_ref_mps)),
+                    "piv_u_mps_max": float(np.nanmax(u_ref_mps)),
+                    "piv_u_mps_p01": float(np.nanpercentile(u_ref_mps, 1)),
+                    "piv_u_mps_p99": float(np.nanpercentile(u_ref_mps, 99)),
                     "model_u_min": float(np.nanmin(u_pred)),
                     "model_u_mean": float(np.nanmean(u_pred)),
                     "model_u_max": float(np.nanmax(u_pred)),
@@ -142,10 +140,7 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
                     "y_raw_max": float(np.nanmax(y_raw)),
                     "y_raw_first": float(y_raw[0]),
                     "y_raw_last": float(y_raw[-1]),
-                    "piv_upstream_u_median": (
-                        float(np.nanmedian(u_ref[:, x_raw < -1.0]))
-                        if np.any(x_raw < -1.0) else None
-                    ),
+                    "piv_velocity_normalization": "u_bar/u_h; multiplied by documented U_h=4.88 m/s",
                 })
                 metrics_rows.append(item)
 
@@ -153,7 +148,7 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
                 for ix, x_value in enumerate(x_m):
                     if x_value < 2.0 * rotor_diameter:
                         continue
-                    measured_deficit = np.maximum(0.0, baseline - u_ref[:, ix])
+                    measured_deficit = np.maximum(0.0, baseline - u_ref_mps[:, ix])
                     model_deficit = np.maximum(0.0, baseline - u_pred[:, ix])
                     if measured_deficit.sum() <= 1e-10 or model_deficit.sum() <= 1e-10:
                         continue

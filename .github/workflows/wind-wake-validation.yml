@@ -55,7 +55,7 @@ jobs:
       - name: Install validation dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy scipy h5py pyvista
+          python -m pip install numpy scipy h5py pyvista pandas
 
       - name: Download and verify public PIV wake dataset
         run: |

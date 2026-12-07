@@ -20,6 +20,8 @@ The PIV dataset download and checksum verification passed, and the HDF5 schema w
 - [PIV dataset intake and verified schema](../validations/wind_wake/PIV_DATASET_INTAKE.md)
 - [Private GitHub Actions run with full results](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976)
 - [Sanitized result artifact](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976/artifacts/16053139335)
+- [Focused final PIV and TWEET-IE run](https://github.com/Japharzadeh/Mahras/actions/runs/47808837080)
+- [Focused PIV/TWEET-IE result artifact](https://github.com/Japharzadeh/Mahras/actions/runs/47808837080/artifacts/16054482334)
 
 The run executed nine analytical invariants, a PIV comparison at zero and non-zero yaw, a 5D TWEET-IE two-turbine screening, and a preliminary SMARTEOLE SCADA comparison. The report states the model limitations and separates code-level tests from physical validation.
 

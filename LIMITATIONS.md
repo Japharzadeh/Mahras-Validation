@@ -35,6 +35,24 @@ This document is intended to make the boundary of the current evidence easy to s
 - The field-validation protocol is a plan and qualification record. No synchronized camera, independent survey/LiDAR and calibrated irradiance field campaign has yet been completed.
 - FHC classifier metrics are not a proxy for 3D shadow geometry accuracy.
 
+## Wind and Wake models
+
+- The current evidence includes a source-code audit of the 2D farm wake engine, 3D wake-field engine and the auxiliary legacy wake module. It identifies implementation assumptions and code-level inconsistencies, but is not a physical validation.
+- The 2D farm engine uses a Jensen/Park-type centreline decay with a Gaussian lateral envelope. This hybrid should not be described as the standard momentum-conserving Bastankhah Gaussian model.
+- The 2D downstream-turbine inflow calculation skips source wakes outside a top-hat wake radius, even though its Gaussian envelope remains non-zero there. The visualization field does not apply the same cut-off. This can create a discontinuity and an inconsistency between point-field visualization and turbine inflow estimation.
+- The 3D engine has a Gaussian momentum-based deficit formulation, but its yaw treatment is a coordinate rotation rather than a fully validated yawed-wake model with the corresponding momentum/loading and cross-flow physics.
+- The 3D terrain influence currently modifies wake widths using a slope heuristic. It is not a CFD solution for speed-up, separation, recirculation, veer or turbulence over complex terrain.
+- The rotor-average routine samples nearest grid nodes. Grid and rotor-sampling convergence have not yet been established.
+- The 3D farm field computes individual wakes and combines them, but the upstream-wake-induced operating point and thrust-coefficient feedback through a full multi-row turbine sequence is not established.
+- The 2D field named energy_loss_percent is calculated from mean velocity deficit, not from electrical energy or turbine power-curve integration. It must not be reported as farm energy loss.
+- Wind direction conventions differ across the weather, wake and CFD modules. A documented conversion at the input boundary and end-to-end tests are required before using meteorological wind-direction data in the wake engines.
+- The PIV dataset from Bastankhah & Porté-Agel (2016) has been downloaded and its MD5 verified. Its schema has four yaw cases (0°, 10°, 20°, 30°) and u/v/w mean and standard-deviation fields. This is data-readiness evidence only; no Mahras-vs-PIV error metrics have yet been generated.
+- The current wind-wake Actions run could not check out the private source because MAHRAS_READ_TOKEN is not configured in the public validation repository. The analytic source checks were therefore not run; zero executed tests must not be interpreted as zero failures or as a pass.
+- No matched full-scale SCADA/LiDAR field campaign, independent site AEP comparison, or validated complex-terrain wake campaign is included here.
+- The legacy wind/core/wake.py module contains a number of approximate or incomplete routines, including a placeholder NiayifarGaussian class, non-zero upstream deficit paths in legacy deficit functions, a heuristic labelled energy_conserving that actually sums deficits linearly, and stochastic rotor sampling without a fixed seed. The exact runtime use of these routines must be verified before attributing these findings to the active 2D/3D UI paths.
+
+Before stronger claims, the private-source tests must run on a pinned Mahras commit, the PIV comparison must report held-out yaw cases with uncertainty, the two-turbine TWEET-IE benchmark must be run, and the final farm-energy model must be compared with manufacturer curves and independent SCADA or field measurements. None of these should be presented as certification.
+
 ## Reproducibility
 
 - Some runners import modules from the Mahras application repository. This evidence repository does not include the complete application source or a frozen runtime image.

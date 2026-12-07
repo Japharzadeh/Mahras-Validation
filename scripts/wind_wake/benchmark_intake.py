@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import sys
 import zipfile
@@ -17,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 
 def file_hash(path: Path) -> dict:
@@ -224,6 +226,219 @@ def inspect_tweet(path: Path) -> dict:
     }
 
 
+
+def _mae_metrics(actual: np.ndarray, predicted: np.ndarray) -> dict:
+    actual = np.asarray(actual, dtype=float)
+    predicted = np.asarray(predicted, dtype=float)
+    mask = np.isfinite(actual) & np.isfinite(predicted)
+    y, p = actual[mask], predicted[mask]
+    if y.size == 0:
+        raise ValueError("No valid measured/predicted power pairs")
+    residual = p - y
+    denominator = np.sum((y - np.mean(y)) ** 2)
+    return {
+        "n": int(y.size),
+        "bias_mw": float(np.mean(residual)),
+        "mae_mw": float(np.mean(np.abs(residual))),
+        "rmse_mw": float(np.sqrt(np.mean(residual ** 2))),
+        "nrmse_rated": float(np.sqrt(np.mean(residual ** 2)) / 2.05),
+        "r2": float(1 - np.sum(residual ** 2) / denominator) if denominator > 0 else None,
+        "measured_mean_mw": float(np.mean(y)),
+        "predicted_mean_mw": float(np.mean(p)),
+    }
+
+
+def run_smarteole_field_screening(source_root: Path, zip_path: Path, out_dir: Path) -> dict:
+    """Preliminary zero-yaw SCADA screening against the active 2D farm engine."""
+    sys.path.insert(0, str(source_root))
+    from wind.core.wake_simulator_core import TurbineData, WindFarmWakeSimulator
+
+    def read_member(archive, suffix):
+        matches = [name for name in archive.namelist() if name.endswith(suffix)]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one member ending {suffix!r}; got {len(matches)}")
+        return pd.read_csv(io.BytesIO(archive.read(matches[0])))
+
+    with zipfile.ZipFile(zip_path) as archive:
+        scada = read_member(archive, "SMARTEOLE_WakeSteering_SCADA_1minData.csv")
+        control = read_member(archive, "SMARTEOLE_WakeSteering_ControlLog_1minData.csv")
+        windcube = read_member(archive, "SMARTEOLE_WakeSteering_WindCube_1minData.csv")
+        coords = read_member(archive, "SMARTEOLE_WakeSteering_Coordinates_staticData.csv")
+        curve = read_member(archive, "SMARTEOLE_WakeSteering_GuaranteedPowerCurve_staticData.csv")
+
+    for frame in (scada, control, windcube):
+        frame["time"] = pd.to_datetime(frame["time"], errors="coerce")
+    coords["Turbine"] = coords["Turbine"].astype(str)
+    coords = coords[coords["Turbine"].str.fullmatch(r"SMV[1-7]")].sort_values("Turbine")
+    names = coords["Turbine"].tolist()
+    if len(names) != 7:
+        raise ValueError(f"Expected 7 turbine coordinates, got {len(names)}")
+    positions = {
+        row.Turbine: (float(row.X_RGF93), float(row.Y_RGF93))
+        for row in coords.itertuples(index=False)
+    }
+
+    merged = scada.merge(
+        control[["time", "control_log_offset_active_avg"]], on="time", how="inner"
+    ).merge(
+        windcube[["time", "ws_avg_80", "wa_80", "avail_80", "ti_10min_80"]],
+        on="time", how="inner",
+    )
+    power_cols = [f"active_power_{i}_avg" for i in range(1, 8)]
+    count_cols = [f"active_power_{i}_count" for i in range(1, 8)]
+    required = power_cols + count_cols + [
+        "control_log_offset_active_avg", "ws_avg_80", "wa_80", "avail_80", "ti_10min_80"
+    ]
+    missing = [key for key in required if key not in merged.columns]
+    if missing:
+        raise ValueError(f"Missing field columns: {missing}")
+    for key in required:
+        merged[key] = pd.to_numeric(merged[key], errors="coerce")
+
+    mask = (
+        (merged["avail_80"] >= 1)
+        & merged["ws_avg_80"].between(4.0, 14.0)
+        & merged["wa_80"].between(0.0, 360.0)
+        & (merged["control_log_offset_active_avg"].abs() <= 0.25)
+    )
+    for key in power_cols:
+        mask &= np.isfinite(merged[key])
+    for key in count_cols:
+        mask &= merged[key] >= 50
+    subset = merged.loc[mask].copy()
+    if subset.empty:
+        raise ValueError("No eligible zero-yaw SCADA/WindCube samples after filters")
+
+    # Aggregate 1-min data to 10-min bins and calculate circular mean direction.
+    subset["time_bin"] = subset["time"].dt.floor("10min")
+    radians = np.deg2rad(subset["wa_80"])
+    subset["_sin_dir"] = np.sin(radians)
+    subset["_cos_dir"] = np.cos(radians)
+    fields = ["ws_avg_80", "ti_10min_80", "control_log_offset_active_avg",
+              "_sin_dir", "_cos_dir"] + power_cols
+    binned = subset.groupby("time_bin", as_index=False)[fields].mean()
+    binned["wind_from_deg"] = (
+        np.rad2deg(np.arctan2(binned["_sin_dir"], binned["_cos_dir"])) + 360.0
+    ) % 360.0
+    binned["ti_fraction"] = np.where(
+        binned["ti_10min_80"] > 1.0,
+        binned["ti_10min_80"] / 100.0,
+        binned["ti_10min_80"],
+    )
+    binned = binned[binned["ti_fraction"].between(0.0, 0.5)].copy()
+
+    # Build turbine curves in MW: the source engine treats curve powers <1e4 as MW.
+    curve = curve.apply(pd.to_numeric, errors="coerce").dropna(subset=["V", "P", "Ct"])
+    curve = curve.sort_values("V").drop_duplicates("V", keep="last")
+    if len(curve) < 3:
+        raise ValueError("Guaranteed power/thrust curve has insufficient points")
+    power_curve = [{"U": float(row.V), "P": float(row.P) / 1000.0}
+                   for row in curve.itertuples(index=False)]
+    ct_curve = [{"U": float(row.V), "Ct": float(row.Ct)}
+                for row in curve.itertuples(index=False)]
+    static_ct = float(curve["Ct"].median())
+
+    def has_aligned_pair(wind_from_deg, ti):
+        flow_angle = math.radians((270.0 - float(wind_from_deg)) % 360.0)
+        ux, uy = math.cos(flow_angle), math.sin(flow_angle)
+        k = 0.3837 * float(ti) + 0.003678
+        D = 82.0
+        points = [positions[name] for name in names]
+        for i, (sx, sy) in enumerate(points):
+            for j, (tx, ty) in enumerate(points):
+                if i == j:
+                    continue
+                dx, dy = tx - sx, ty - sy
+                x_down = dx * ux + dy * uy
+                y_cross = abs(-dx * uy + dy * ux)
+                if 0.0 < x_down <= 15.0 * D:
+                    if y_cross <= (D / 2.0 + k * x_down + D / 2.0):
+                        return True
+        return False
+
+    binned["aligned_wake_pair"] = [
+        has_aligned_pair(row.wind_from_deg, row.ti_fraction)
+        for row in binned.itertuples(index=False)
+    ]
+    binned = binned[binned["aligned_wake_pair"]].copy()
+    if binned.empty:
+        raise ValueError("No 10-min bins contain a geometrically aligned turbine pair")
+
+    # Convert meteorological FROM (clockwise from north) to the source engine's
+    # mathematical downwind angle (zero +X, counter-clockwise positive).
+    prediction_rows = []
+    for row in binned.itertuples(index=False):
+        U0 = float(row.ws_avg_80)
+        ti = float(row.ti_fraction)
+        angle = (270.0 - float(row.wind_from_deg)) % 360.0
+        engine = WindFarmWakeSimulator(
+            U0=U0, wind_angle=angle, TI=ti,
+            air_density=1.225, roughness_length=0.05,
+        )
+        k = engine.calculate_wake_expansion_rate(ti)
+        for name in names:
+            x, y = positions[name]
+            engine.add_turbine(TurbineData(
+                name=name, x=x, y=y, D=82.0, r0=41.0,
+                Ct=static_ct, k=k, hub_height=80.0, rated_power=2.05,
+                properties={"power_curve": power_curve, "Ct_curve": ct_curve, "TI": ti},
+            ))
+        _, _, powers = engine.calculate_polar_data(np.asarray([angle], dtype=float))
+        result = {
+            "time_bin": str(row.time_bin),
+            "wind_from_deg": float(row.wind_from_deg),
+            "wind_speed_80m_ms": U0,
+            "TI": ti,
+        }
+        for idx, name in enumerate(names):
+            result[f"{name}_measured_mw"] = float(getattr(row, f"active_power_{idx+1}_avg")) / 1000.0
+            result[f"{name}_predicted_mw"] = float(powers[idx, 0])
+        prediction_rows.append(result)
+
+    frame = pd.DataFrame(prediction_rows)
+    csv_path = out_dir / "smarteole_field_power_comparison.csv"
+    frame.to_csv(csv_path, index=False)
+    per_turbine = {}
+    actual_all, predicted_all = [], []
+    for idx, name in enumerate(names, start=1):
+        actual = frame[f"{name}_measured_mw"].to_numpy()
+        predicted = frame[f"{name}_predicted_mw"].to_numpy()
+        per_turbine[name] = _mae_metrics(actual, predicted)
+        actual_all.extend(actual.tolist())
+        predicted_all.extend(predicted.tolist())
+
+    return {
+        "status": "COMPLETED_PRELIMINARY_FIELD_SCREENING",
+        "dataset_doi": "10.5281/zenodo.7342466",
+        "method": "Mahras 2D WindFarmWakeSimulator vs raw SCADA active power",
+        "reference_wind": "80 m ground WindCube (ws_avg_80, wa_80, ti_10min_80)",
+        "filters": {
+            "wind_speed_80m_ms": [4.0, 14.0],
+            "WindCube availability": "avail_80 >= 1",
+            "active yaw offset": "absolute value <= 0.25 degrees",
+            "per-turbine power count": ">= 50",
+            "time aggregation": "10-minute means; circular mean direction",
+            "wake sector": "at least one geometrically aligned pair within 15D",
+        },
+        "sample_counts": {
+            "eligible_1min_rows": int(len(subset)),
+            "eligible_10min_bins_with_wake_pair": int(len(frame)),
+        },
+        "aggregate_metrics_all_turbines": _mae_metrics(
+            np.asarray(actual_all), np.asarray(predicted_all)
+        ),
+        "per_turbine_metrics": per_turbine,
+        "csv": csv_path.name,
+        "limitations": [
+            "Preliminary field screening, not a fully corrected replication of the field campaign paper.",
+            "Only zero-yaw-control periods are retained because the active 2D model lacks a yawed-wake and yaw-power-loss model.",
+            "No SMARTEOLE transfer/correction factors or nacelle transfer function are applied in this run.",
+            "The 2D engine uses hub-centre inflow, a fixed geometric wake envelope, and no rotor-disk averaging.",
+            "The OEM guaranteed power/thrust curve is used for model prediction; SCADA values are raw measured active power.",
+            "Operational-state and derating filters beyond the preprocessed release and power-count threshold are not independently reconstructed.",
+        ],
+    }
+
 def inspect_smarteole(path: Path) -> dict:
     with zipfile.ZipFile(path) as archive:
         members = [name for name in archive.namelist() if not name.endswith("/")]
@@ -290,6 +505,18 @@ def main():
                 "error_type": type(exc).__name__,
                 "error": str(exc),
             }
+        try:
+            result["smarteole_field_screening"] = run_smarteole_field_screening(
+                args.source_root, args.smarteole_zip, args.output_dir
+            )
+        except Exception as exc:
+            result["smarteole_field_screening"] = {
+                "status": "FAILED",
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            }
+    else:
+        result["smarteole_field_screening"] = {"status": "NOT_RUN_PRIVATE_SOURCE_UNAVAILABLE"}
 
     (args.output_dir / "wind_wake_benchmark_intake.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

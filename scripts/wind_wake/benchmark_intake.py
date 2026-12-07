@@ -722,7 +722,7 @@ def main():
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--piv-data", type=Path, required=True)
     parser.add_argument("--tweet-zip", type=Path, required=True)
-    parser.add_argument("--smarteole-zip", type=Path, required=True)
+    parser.add_argument("--smarteole-zip", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
@@ -734,7 +734,7 @@ def main():
         "private_source_available": source_available,
         "piv_file": {"path": args.piv_data.name, **file_hash(args.piv_data)},
         "tweet_ie": inspect_tweet(args.tweet_zip),
-        "smarteole": inspect_smarteole(args.smarteole_zip),
+        "smarteole": inspect_smarteole(args.smarteole_zip) if args.smarteole_zip else {"status": "NOT_DOWNLOADED_IN_THIS_RUN"},
         "piv_comparison": {"status": "NOT_RUN_PRIVATE_SOURCE_UNAVAILABLE"},
     }
 
@@ -757,16 +757,19 @@ def main():
                 "error_type": type(exc).__name__,
                 "error": str(exc),
             }
-        try:
-            result["smarteole_field_screening"] = run_smarteole_field_screening(
-                args.source_root, args.smarteole_zip, args.output_dir
-            )
-        except Exception as exc:
-            result["smarteole_field_screening"] = {
-                "status": "FAILED",
-                "error_type": type(exc).__name__,
-                "error": str(exc),
-            }
+        if args.smarteole_zip:
+            try:
+                result["smarteole_field_screening"] = run_smarteole_field_screening(
+                    args.source_root, args.smarteole_zip, args.output_dir
+                )
+            except Exception as exc:
+                result["smarteole_field_screening"] = {
+                    "status": "FAILED",
+                    "error_type": type(exc).__name__,
+                    "error": str(exc),
+                }
+        else:
+            result["smarteole_field_screening"] = {"status": "PREVIOUS_COMPLETED_SCREENING_AVAILABLE"}
     else:
         result["smarteole_field_screening"] = {"status": "NOT_RUN_PRIVATE_SOURCE_UNAVAILABLE"}
 

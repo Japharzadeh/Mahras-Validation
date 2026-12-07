@@ -65,6 +65,20 @@ jobs:
             --output benchmark-data/Bastankhah_jfm_2016.h5
           echo "00d23d90751e476569b5ad186513d3a4  benchmark-data/Bastankhah_jfm_2016.h5" | md5sum --check
 
+      - name: Download and verify TWEET-IE two-turbine benchmark
+        run: |
+          curl --fail --location --retry 3 \
+            "https://zenodo.org/records/13972361/files/Data%20files.zip?download=1" \
+            --output benchmark-data/TWEET-IE-Phase-I.zip
+          echo "9891070332e139ec8a6f669b2047597a  benchmark-data/TWEET-IE-Phase-I.zip" | md5sum --check
+
+      - name: Download and verify SMARTEOLE SCADA field dataset
+        run: |
+          curl --fail --location --retry 3 \
+            "https://zenodo.org/records/7342466/files/SMARTEOLE-WFC-open-dataset.zip?download=1" \
+            --output benchmark-data/SMARTEOLE-WFC-open-dataset.zip
+          echo "ffecd4b8cfe3ef3c744a5e0ff4a981c2  benchmark-data/SMARTEOLE-WFC-open-dataset.zip" | md5sum --check
+
       - name: Run analytic checks and inspect PIV schema
         run: |
           if [ -d private-source ]; then
@@ -79,6 +93,24 @@ jobs:
               --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
               --output-dir wind-wake-results \
               --source-sha "private-source-unavailable"
+          fi
+
+      - name: Run PIV, TWEET-IE and SCADA benchmark intake
+        if: always()
+        run: |
+          if [ -d private-source ]; then
+            python scripts/wind_wake/benchmark_intake.py \
+              --source-root private-source \
+              --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
+              --tweet-zip benchmark-data/TWEET-IE-Phase-I.zip \
+              --smarteole-zip benchmark-data/SMARTEOLE-WFC-open-dataset.zip \
+              --output-dir wind-wake-results
+          else
+            python scripts/wind_wake/benchmark_intake.py \
+              --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
+              --tweet-zip benchmark-data/TWEET-IE-Phase-I.zip \
+              --smarteole-zip benchmark-data/SMARTEOLE-WFC-open-dataset.zip \
+              --output-dir wind-wake-results
           fi
       - name: Add result summary
         if: always()

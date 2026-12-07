@@ -1,0 +1,99 @@
+name: Wind and wake validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "validations/wind_wake/**"
+      - "scripts/wind_wake/**"
+      - ".github/workflows/wind-wake-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wind-wake-validation
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out public validation repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check out private Mahras source
+        uses: actions/checkout@v4
+        with:
+          repository: Japharzadeh/Mahras
+          ref: feature/solar-structures
+          token: ${{ secrets.MAHRAS_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy h5py pyvista
+
+      - name: Download and verify public PIV wake dataset
+        run: |
+          mkdir -p benchmark-data wind-wake-results
+          curl --fail --location --retry 3 \
+            "https://zenodo.org/records/3607598/files/Bastankhah_jfm_2016.h5?download=1" \
+            --output benchmark-data/Bastankhah_jfm_2016.h5
+          echo "00d23d90751e476569b5ad186513d3a4  benchmark-data/Bastankhah_jfm_2016.h5" | md5sum --check
+
+      - name: Run analytic checks and inspect PIV schema
+        run: |
+          SOURCE_SHA=$(git -C private-source rev-parse HEAD)
+          python scripts/wind_wake/run_validation.py \
+            --source-root private-source \
+            --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
+            --output-dir wind-wake-results \
+            --source-sha "$SOURCE_SHA"
+
+      - name: Add result summary
+        if: always()
+        run: |
+          python - <<PY >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          p = Path("wind-wake-results/wind_wake_validation_summary.json")
+          if not p.exists():
+              print("# Wind and Wake validation")
+              print()
+              print("Validation summary was not produced. Inspect the failed workflow step.")
+          else:
+              d = json.loads(p.read_text())
+              print("# Wind and Wake validation")
+              print()
+              print("- Source commit: " + str(d["source_commit"]))
+              print("- Analytic checks: " + str(d["analytic_check_count"]))
+              print("- Failed checks: " + str(d["analytic_failures"]))
+              print("- PIV dataset: " + str(d["piv_dataset"]["status"]))
+              print("- Physical validation: " + str(d["physical_validation_status"]))
+              print()
+              print("| Check | Status |")
+              print("|---|---|")
+              for item in d["analytic_checks"]:
+                  print("| " + item["name"] + " | " + item["status"] + " |")
+          PY
+
+      - name: Publish sanitized result artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wind-wake-validation
+          path: wind-wake-results/
+          if-no-files-found: warn
+          retention-days: 90

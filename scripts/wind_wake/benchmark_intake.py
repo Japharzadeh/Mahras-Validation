@@ -52,9 +52,8 @@ def metric_summary(reference: np.ndarray, prediction: np.ndarray, u_inf: float) 
 
 def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
     import h5py
-    from wind.core.wake_3d_field import Wake3DField, WakeTurbine
-
     sys.path.insert(0, str(source_root))
+    from wind.core.wake_3d_field import Wake3DField, WakeTurbine
     rotor_diameter = 0.15
     hub_height = 0.125
     hub_speed = 4.88

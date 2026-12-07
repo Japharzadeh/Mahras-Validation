@@ -26,7 +26,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check whether private source token is configured
+        id: private-token
+        env:
+          PRIVATE_SOURCE_TOKEN: ${{ secrets.MAHRAS_READ_TOKEN }}
+        run: |
+          if [ -n "$PRIVATE_SOURCE_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Check out private Mahras source
+        if: steps.private-token.outputs.available == 'true'
         uses: actions/checkout@v4
         with:
           repository: Japharzadeh/Mahras
@@ -55,13 +67,19 @@ jobs:
 
       - name: Run analytic checks and inspect PIV schema
         run: |
-          SOURCE_SHA=$(git -C private-source rev-parse HEAD)
-          python scripts/wind_wake/run_validation.py \
-            --source-root private-source \
-            --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
-            --output-dir wind-wake-results \
-            --source-sha "$SOURCE_SHA"
-
+          if [ -d private-source ]; then
+            SOURCE_SHA=$(git -C private-source rev-parse HEAD)
+            python scripts/wind_wake/run_validation.py \
+              --source-root private-source \
+              --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
+              --output-dir wind-wake-results \
+              --source-sha "$SOURCE_SHA"
+          else
+            python scripts/wind_wake/run_validation.py \
+              --piv-data benchmark-data/Bastankhah_jfm_2016.h5 \
+              --output-dir wind-wake-results \
+              --source-sha "private-source-unavailable"
+          fi
       - name: Add result summary
         if: always()
         run: |
@@ -80,6 +98,8 @@ jobs:
               print("- Source commit: " + str(d["source_commit"]))
               print("- Analytic checks: " + str(d["analytic_check_count"]))
               print("- Failed checks: " + str(d["analytic_failures"]))
+              print("- Private source: " + str(d["source_checkout_status"]))
+              print("- Analytic checks: " + str(d["analytic_status"]))
               print("- PIV dataset: " + str(d["piv_dataset"]["status"]))
               print("- Physical validation: " + str(d["physical_validation_status"]))
               print()

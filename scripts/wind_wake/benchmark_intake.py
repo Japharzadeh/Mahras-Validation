@@ -221,7 +221,7 @@ def run_tweet_two_turbine(source_root: Path, zip_path: Path, out_dir: Path) -> d
 
     with zipfile.ZipFile(zip_path) as archive:
         single_down = _read_numeric_dat(
-            archive, "single downstream turbine downstream position.dat"
+            archive, "single_downstream turbine_downstream position.dat"
         )
         upstream_case1 = _read_numeric_dat(
             archive, "both wts_upstream variable.dat"

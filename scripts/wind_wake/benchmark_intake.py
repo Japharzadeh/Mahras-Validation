@@ -124,6 +124,29 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
                     "ct_used": ct_by_yaw[yaw],
                     "velocity_component": "u (streamwise)",
                 })
+                item.update({
+                    "piv_u_min": float(np.nanmin(u_ref)),
+                    "piv_u_median": float(np.nanmedian(u_ref)),
+                    "piv_u_mean": float(np.nanmean(u_ref)),
+                    "piv_u_max": float(np.nanmax(u_ref)),
+                    "piv_u_p01": float(np.nanpercentile(u_ref, 1)),
+                    "piv_u_p99": float(np.nanpercentile(u_ref, 99)),
+                    "model_u_min": float(np.nanmin(u_pred)),
+                    "model_u_mean": float(np.nanmean(u_pred)),
+                    "model_u_max": float(np.nanmax(u_pred)),
+                    "x_raw_min": float(np.nanmin(x_raw)),
+                    "x_raw_max": float(np.nanmax(x_raw)),
+                    "x_raw_first": float(x_raw[0]),
+                    "x_raw_last": float(x_raw[-1]),
+                    "y_raw_min": float(np.nanmin(y_raw)),
+                    "y_raw_max": float(np.nanmax(y_raw)),
+                    "y_raw_first": float(y_raw[0]),
+                    "y_raw_last": float(y_raw[-1]),
+                    "piv_upstream_u_median": (
+                        float(np.nanmedian(u_ref[:, x_raw < -1.0]))
+                        if np.any(x_raw < -1.0) else None
+                    ),
+                })
                 metrics_rows.append(item)
 
                 centre_abs_errors = []

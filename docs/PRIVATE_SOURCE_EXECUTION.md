@@ -65,3 +65,17 @@ sending source code or test artifacts.
   live external-data availability, OpenFOAM execution, and hardware acceleration
   are not claimed as validated by these suites.
 - Review the test groups when the private suite layout changes.
+
+## Dedicated wind and Wake validation
+
+The workflow at .github/workflows/wind-wake-validation.yml also checks out
+Japharzadeh/Mahras at feature/solar-structures using the same read-only
+MAHRAS_READ_TOKEN repository secret. It downloads the public PIV dataset,
+verifies its published MD5, and then runs analytic checks against the private
+production source. When the secret is absent, the workflow still records the
+PIV schema but marks source checks as NOT_RUN and exits with a blocked status.
+A schema-only run is not a successful model validation.
+
+After the one-time secret setup above, run Actions → Wind and wake validation →
+Run workflow. Review the exact private source SHA and every analytic result in
+the sanitized artifact before using any validation claim.

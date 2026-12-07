@@ -4,8 +4,10 @@
 **مخزن منبع:** Japharzadeh/Mahras (خصوصی)  
 **نسخه کد تولیدی آزمایش‌شده:** \`6bf9246c8c2801ed7718adc3f028316524d0ed56\`  
 **شاخه اجرای اعتبارسنجی:** \`validation/wind-wake-2026-12\`  
-**اجرای خصوصی با نتایج کامل:** [GitHub Actions #47807984976](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976)  
-**Artifact نتایج:** [دانلود artifact اجرای خصوصی](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976/artifacts/16053139335)
+**اجرای کامل شامل SCADA:** [GitHub Actions #47807984976](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976)  
+**Artifact اجرای کامل:** [نتایج PIV، TWEET-IE و SCADA](https://github.com/Japharzadeh/Mahras/actions/runs/47807984976/artifacts/16053139335)  
+**اجرای متمرکز نهایی PIV و TWEET-IE:** [GitHub Actions #47808837080](https://github.com/Japharzadeh/Mahras/actions/runs/47808837080)  
+**Artifact اجرای متمرکز:** [CSV نهایی PIV و TWEET-IE](https://github.com/Japharzadeh/Mahras/actions/runs/47808837080/artifacts/16054482334)
 
 > این گزارش نتایج واقعی اجرای کد روی سورس خصوصی Mahras و داده‌های مستقل عمومی را ثبت می‌کند. عبور آزمون‌های تحلیلی نرم‌افزاری به معنای تأیید فیزیکی مدل نیست. سه سطح «آزمون تحلیلی»، «مقایسه مدل با تونل باد» و «غربالگری میدانی SCADA» جداگانه گزارش شده‌اند.
 

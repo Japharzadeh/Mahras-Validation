@@ -190,13 +190,236 @@ def compare_piv(source_root: Path, piv_path: Path, out_dir: Path) -> dict:
     }
 
 
+
+def _read_numeric_dat(archive, suffix: str) -> np.ndarray:
+    matches = [name for name in archive.namelist() if name.lower().endswith(suffix.lower())]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one TWEET file ending {suffix!r}; found {matches}")
+    rows = []
+    raw = archive.read(matches[0]).decode("utf-8", errors="replace")
+    for line in raw.splitlines():
+        tokens = line.strip().replace(",", " ").split()
+        if len(tokens) < 5:
+            continue
+        try:
+            values = [float(token.replace("D", "E").replace("d", "e")) for token in tokens]
+        except ValueError:
+            continue
+        rows.append(values)
+    if not rows:
+        raise ValueError(f"No numeric rows in {matches[0]}")
+    return np.asarray(rows, dtype=float)
+
+
+def run_tweet_two_turbine(source_root: Path, zip_path: Path, out_dir: Path) -> dict:
+    """Case 1 comparison: measured upstream CT -> Mahras wake -> downstream power."""
+    import csv
+    sys.path.insert(0, str(source_root))
+    from wind.core.wake_simulator_core import TurbineData, WindFarmWakeSimulator
+
+    D = 1.1
+    R = D / 2.0
+    rho = 1.20
+    U_pitot = 5.74
+    rpm_downstream = 574.0
+    omega_down = 2.0 * math.pi * rpm_downstream / 60.0
+
+    with zipfile.ZipFile(zip_path) as archive:
+        single_down = _read_numeric_dat(
+            archive, "single downstream turbine downstream position.dat"
+        )
+        upstream_case1 = _read_numeric_dat(
+            archive, "both wts_upstream variable.dat"
+        )
+        downstream_case1 = _read_numeric_dat(
+            archive, "both wts_downstream turbine_upstream variable.dat"
+        )
+        profile_up = _read_numeric_dat(
+            archive, "inlet profile (upstream position).dat"
+        )
+        profile_down = _read_numeric_dat(
+            archive, "inlet profile (downstream position).dat"
+        )
+
+    if single_down.shape[1] != 11 or upstream_case1.shape[1] != 15 or downstream_case1.shape[1] != 11:
+        raise ValueError(
+            f"Unexpected TWEET column count: single={single_down.shape[1]}, "
+            f"upstream={upstream_case1.shape[1]}, downstream={downstream_case1.shape[1]}"
+        )
+
+    def hub_profile(profile):
+        z = profile[:, 0]
+        u = profile[:, 2]
+        ti_percent = profile[:, 4]
+        return (
+            float(np.interp(0.82, z, u)),
+            float(np.interp(0.82, z, ti_percent)) / 100.0,
+        )
+
+    U_up_hub, TI_up = hub_profile(profile_up)
+    U_down_hub, TI_down = hub_profile(profile_down)
+
+    # Convert Case-0 power at the downstream station to a local-hub Cp(TSR) curve.
+    rpm_single = single_down[:, 10]
+    P_single_W = single_down[:, 1]
+    omega_single = 2.0 * math.pi * rpm_single / 60.0
+    tsr_single_local = omega_single * R / U_down_hub
+    area = math.pi * R**2
+    cp_single_local = P_single_W / (0.5 * rho * U_down_hub**3 * area)
+
+    valid_curve = (
+        np.isfinite(tsr_single_local)
+        & np.isfinite(cp_single_local)
+        & (cp_single_local > 0.0)
+        & (cp_single_local < 0.593)
+    )
+    tsr_curve = tsr_single_local[valid_curve]
+    cp_curve = cp_single_local[valid_curve]
+    order = np.argsort(tsr_curve)
+    tsr_curve, cp_curve = tsr_curve[order], cp_curve[order]
+    unique = np.concatenate(([True], np.diff(tsr_curve) > 1e-8))
+    tsr_curve, cp_curve = tsr_curve[unique], cp_curve[unique]
+    if tsr_curve.size < 5:
+        raise ValueError("Insufficient valid Case-0 downstream Cp curve points")
+
+    rows = []
+    for up in upstream_case1:
+        tsr_up = float(up[13])
+        matches = downstream_case1[np.isclose(downstream_case1[:, 9], tsr_up, atol=1e-5)]
+        if matches.shape[0] != 1:
+            continue
+        down = matches[0]
+        ct_pitot = float(up[9])
+        if not (0.0 < ct_pitot < 1.0):
+            continue
+
+        # Measured CT is normalized with the upstream Pitot velocity. Correct it
+        # to the measured local upstream hub-height velocity before model input.
+        ct_local = ct_pitot * (U_pitot / U_up_hub) ** 2
+
+        engine = WindFarmWakeSimulator(
+            U0=U_up_hub, wind_angle=0.0, TI=TI_up,
+            air_density=rho, roughness_length=0.05,
+        )
+        k = engine.calculate_wake_expansion_rate(TI_up)
+        engine.add_turbine(TurbineData(
+            name="G1_upstream", x=0.0, y=0.0,
+            D=D, r0=R, Ct=ct_local, k=k,
+            hub_height=0.82, rated_power=0.01,
+            properties={"TI": TI_up},
+        ))
+        engine.add_turbine(TurbineData(
+            name="G1_downstream", x=5.0 * D, y=0.0,
+            D=D, r0=R, Ct=0.80, k=k,
+            hub_height=0.82, rated_power=0.01,
+            properties={"TI": TI_down},
+        ))
+        ux, uy = engine._wind_unit_vector()
+        turbine_order = engine._sorted_turbine_indices(ux, uy)
+        U_model_uniform = engine._estimate_turbine_inflow_speed(
+            1, turbine_order, ux, uy
+        )
+
+        # The empty-tunnel profiles at the two stations differ. Transfer the
+        # absolute wake-induced velocity decrement to the downstream station.
+        wake_drop = U_up_hub - U_model_uniform
+        U_down_pred = U_down_hub - wake_drop
+        if not (0.0 < U_down_pred <= U_down_hub):
+            continue
+
+        lambda_pred = omega_down * R / U_down_pred
+        if lambda_pred < tsr_curve.min() or lambda_pred > tsr_curve.max():
+            continue
+        cp_pred = float(np.interp(lambda_pred, tsr_curve, cp_curve))
+        p_pred = 0.5 * rho * area * U_down_pred**3 * cp_pred
+        p_measured = float(down[1])
+        lambda_single = omega_down * R / U_down_hub
+        cp_single = float(np.interp(lambda_single, tsr_curve, cp_curve))
+        p_single_baseline = 0.5 * rho * area * U_down_hub**3 * cp_single
+        rows.append({
+            "tsr_upstream": tsr_up,
+            "upstream_rpm": float(up[14]),
+            "upstream_ct_pitot": ct_pitot,
+            "upstream_ct_local_corrected": ct_local,
+            "upstream_hub_speed_ms": U_up_hub,
+            "downstream_free_stream_hub_speed_ms": U_down_hub,
+            "upstream_ti_fraction": TI_up,
+            "downstream_ti_fraction": TI_down,
+            "wake_drop_predicted_ms": wake_drop,
+            "downstream_inflow_predicted_ms": U_down_pred,
+            "downstream_tsr_predicted": lambda_pred,
+            "downstream_cp_predicted": cp_pred,
+            "downstream_rpm": rpm_downstream,
+            "downstream_power_predicted_w": p_pred,
+            "downstream_power_measured_w": p_measured,
+            "downstream_power_single_turbine_baseline_w": p_single_baseline,
+            "downstream_power_measured_cp_pitot": float(down[5]),
+            "downstream_power_uncertainty_combined_w": float(down[4]),
+        })
+
+    if len(rows) < 10:
+        raise ValueError(f"Only {len(rows)} matched Case-1 points within Case-0 Cp range")
+    measured = np.asarray([r["downstream_power_measured_w"] for r in rows])
+    predicted = np.asarray([r["downstream_power_predicted_w"] for r in rows])
+    residual = predicted - measured
+    denominator = np.sum((measured - measured.mean()) ** 2)
+    metrics = {
+        "n": int(len(rows)),
+        "bias_w": float(np.mean(residual)),
+        "mae_w": float(np.mean(np.abs(residual))),
+        "rmse_w": float(np.sqrt(np.mean(residual**2))),
+        "nrmse_measured_mean": float(np.sqrt(np.mean(residual**2)) / max(1.0, measured.mean())),
+        "r2": float(1 - np.sum(residual**2) / denominator) if denominator > 0 else None,
+        "measured_mean_power_w": float(measured.mean()),
+        "predicted_mean_power_w": float(predicted.mean()),
+        "mean_wake_power_loss_measured_vs_case0_w": float(np.mean(
+            np.asarray([r["downstream_power_single_turbine_baseline_w"] for r in rows]) - measured
+        )),
+    }
+
+    output_path = out_dir / "tweet_ie_case1_two_turbine_power_comparison.csv"
+    with output_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+    return {
+        "status": "COMPLETED_PRELIMINARY_TWO_TURBINE_BENCHMARK",
+        "dataset_doi": "10.5281/zenodo.13972361",
+        "case": "Case 1: upstream variable TSR, downstream fixed 574 rpm",
+        "method": "Measured upstream CT -> Mahras 2D wake deficit -> Case-0 downstream single-turbine Cp(TSR) curve -> predicted downstream power",
+        "metrics": metrics,
+        "reference_conditions": {
+            "U_pitot_ms": U_pitot,
+            "upstream_hub_speed_ms": U_up_hub,
+            "downstream_hub_speed_ms": U_down_hub,
+            "TI_upstream_fraction": TI_up,
+            "TI_downstream_fraction": TI_down,
+            "rotor_diameter_m": D,
+            "hub_height_m": 0.82,
+            "spacing_D": 5.0,
+            "rho_kg_m3_assumed": rho,
+            "downstream_rpm": rpm_downstream,
+        },
+        "rows": len(rows),
+        "csv": output_path.name,
+        "limitations": [
+            "The 2D Mahras engine has no wind-tunnel wall/blockage correction; TWEET-IE reports 20% blockage and explicitly notes that no blockage correction is applied.",
+            "The measured upstream CT is converted from Pitot normalization to the local upstream-hub inflow.",
+            "Case-0 downstream power is transformed to a local-hub Cp(TSR) curve using the downstream empty-tunnel velocity profile.",
+            "The 2D source model uses point-hub inflow and no rotor-disk averaging.",
+            "The combined measurement uncertainty is recorded but not used to weight the comparison.",
+            "Density is assumed to be 1.20 kg/m3 for this first screening.",
+        ],
+    }
+
 def inspect_tweet(path: Path) -> dict:
     with zipfile.ZipFile(path) as archive:
         members = [name for name in archive.namelist() if not name.endswith("/")]
         relevant = [
             name for name in members
             if any(term in name.lower() for term in (
-                "both wts", "single downstream", "inlet profile", "pitot"
+                "both wts", "single ", "inlet profile", "pitot"
             ))
         ]
         previews = {}
@@ -221,7 +444,7 @@ def inspect_tweet(path: Path) -> dict:
                             pass
                     if len(tokens) >= 3 and numeric / len(tokens) >= 0.9:
                         row_widths.append(len(tokens))
-                        if len(numeric_rows) < 8:
+                        if len(numeric_rows) < 100:
                             numeric_rows.append(tokens)
                     elif any(term in stripped.lower() for term in ("power", "tsr", "ct", "cp", "torque")):
                         column_lines.append(stripped[:500])
@@ -246,7 +469,7 @@ def inspect_tweet(path: Path) -> dict:
             "turbine_spacing_D": 5.0,
             "pitot_speed_case_1_ms": 5.74,
         },
-        "numeric_comparison_status": "PENDING_DATA_COLUMN_MAPPING",
+        "numeric_comparison_status": "PENDING_EXECUTION_IN_PRIVATE_WORKFLOW",
     }
 
 
@@ -525,6 +748,16 @@ def main():
             result["piv_comparison"] = compare_piv(args.source_root, args.piv_data, args.output_dir)
         except Exception as exc:
             result["piv_comparison"] = {
+                "status": "FAILED",
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            }
+        try:
+            result["tweet_ie_two_turbine"] = run_tweet_two_turbine(
+                args.source_root, args.tweet_zip, args.output_dir
+            )
+        except Exception as exc:
+            result["tweet_ie_two_turbine"] = {
                 "status": "FAILED",
                 "error_type": type(exc).__name__,
                 "error": str(exc),

@@ -4,12 +4,17 @@ on:
   push:
     branches:
       - validation/complete-real-ci-2026-12-13
+      - validation/external-reference-intake-2026-12-13
   pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: external-reference-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   numerical-validation:

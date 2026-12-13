@@ -1,39 +1,66 @@
-name: External reference validation intake
+name: External scientific validation
 
 on:
   push:
     branches:
-      - validation/external-reference-intake-2026-12-13
+      - validation/complete-real-ci-2026-12-13
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  intake-and-prerequisite-tests:
+  numerical-validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch public references where source and terms are explicit
-        continue-on-error: true
+          cache: pip
+      - name: Install numerical validation dependencies
         run: |
-          python scripts/fetch/fetch_quadpack.py
-          python scripts/fetch/fetch_soltrace.py
-          python scripts/fetch/fetch_pyuray.py
-      - name: Run prerequisite integration checks
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy rasterio
+      - name: Fetch and verify QUADPACK reference files
+        run: python scripts/fetch/fetch_quadpack.py
+      - name: Run QUADPACK analytic and parent-child benchmark
+        run: python scripts/run/run_quadpack.py
+      - name: Fetch SolTrace source and record provenance
+        run: python scripts/fetch/fetch_soltrace.py
+      - name: Build and test SolTrace CPU core
+        run: python scripts/run/run_soltrace.py
+      - name: Fetch Cabauw BSRN December 2025 dataset
+        continue-on-error: true
+        run: python scripts/fetch/fetch_bsrn.py
+      - name: Run BSRN radiation-closure analysis when data is available
         if: always()
-        run: python scripts/run/run_external_validation.py --all
-      - name: Upload validation bundle; raw datasets remain artifacts, not Git commits
+        continue-on-error: true
+        run: python scripts/run/run_bsrn.py
+      - name: Fetch matched Cabauw AHN3/AHN4 DSM tile
+        continue-on-error: true
+        run: python scripts/fetch/fetch_ahn.py
+      - name: Compare AHN3/AHN4 rasters when data is available
+        if: always()
+        continue-on-error: true
+        run: python scripts/run/run_ahn.py
+      - name: Record PyUray identity and license gate
+        if: always()
+        continue-on-error: true
+        run: python scripts/fetch/fetch_pyuray.py
+      - name: Record remaining TASER integration gate
+        if: always()
+        run: python scripts/run/run_external_validation.py --source pyuray
+      - name: Upload reproducible validation bundle
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: external-reference-validation-${{ github.run_id }}
+          name: external-scientific-validation-\${{ github.run_id }}
           path: |
-            validation_runs/
             datasets/
+            validation_runs/
           if-no-files-found: warn
           retention-days: 90

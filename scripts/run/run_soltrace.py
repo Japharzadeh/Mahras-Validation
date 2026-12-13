@@ -15,7 +15,7 @@ def main():
   raise SystemExit("BLOCKED: unexpected SolTrace license text.")
  run(["cmake","-S",str(src),"-B",str(build),"-DSOLTRACE_BUILD_GUI=OFF","-DSOLTRACE_BUILD_EMBREE_SUPPORT=OFF","-DSOLTRACE_BUILD_OPTIX_SUPPORT=OFF","-DCMAKE_BUILD_TYPE=Release"])
  run(["cmake","--build",str(build),"--parallel","2"])
- subprocess.run(["ctest","--test-dir",str(build),"--output-on-failure"],check=True)
+ subprocess.run(["ctest","--test-dir",str(build),"--output-on-failure","--no-tests=error"],check=True)
  summary={"test":"soltrace_core_build_and_ctest","status":"PASS","tag":"v4.0.0-beta",
  "build_configuration":"CPU core; GUI/Embree/OptiX disabled","license_notice":"Custom NREL/Alliance license; preserve notices and review research-entity source disclosure clause before redistribution.",
  "started_utc":datetime.now(timezone.utc).isoformat(),"scope":"Upstream core build/tests only; no matched-scene TASER comparison."}

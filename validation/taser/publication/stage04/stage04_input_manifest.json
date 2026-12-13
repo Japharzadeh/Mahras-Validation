@@ -1,0 +1,15 @@
+[
+  {"path":"ahn-results/enschede_centre_real_geometry.json","sha256":"e0c189770162c9b5472429cf78b80e5c14b1e37b92188e5a32029cad20fe1801","size_bytes":7892},
+  {"path":"ahn-results/enschede_centre_dsm_local.npz","sha256":"ffa46748eb75e24bf8fd1759346c6d5ccdf83cbcc0530a98f0c403e403b140a9","size_bytes":118919},
+  {"path":"ahn-results/enschede_rigtersbleek_real_geometry.json","sha256":"2ba503fbca5078a23421550802f31acc2a277327a7c61b0b34e99aaae458fea0","size_bytes":7905},
+  {"path":"ahn-results/enschede_rigtersbleek_dsm_local.npz","sha256":"00090186abdb780251b9da98010b5c5d2fef56934764e77e40c6b9bdeb65cc6a","size_bytes":121732},
+  {"path":"ahn-results/tollebeek_rural_real_geometry.json","sha256":"194c8006dacac6099f42ab4e7fe38fcb8d5225f19ad3ab762174bde40632e23b","size_bytes":7934},
+  {"path":"ahn-results/tollebeek_rural_dsm_local.npz","sha256":"651cc1c96af134b299395a3e127da978ff05f46e710da488d5eb3c3965444a3d","size_bytes":141452},
+  {"path":"mountain-results/az045_el20/glacier_peak_az045_el20_real_geometry.json","sha256":"cb2b4981da0c8d40b82e8135dd601cdc4861e2f0f976d5488c31d3350f1877af","size_bytes":8193},
+  {"path":"mountain-results/az045_el20/glacier_peak_az045_el20_dsm_local.npz","sha256":"ba5f0bc847df5d780ca95e585f1cdf64c5978328f2f7ff9def2e19a064236973","size_bytes":342759},
+  {"path":"mountain-results/az090_el10/glacier_peak_az090_el10_real_geometry.json","sha256":"7becfe660af2878facdc6cbc283c03bc0e5c130a6afd54c73ef11f2e4fe4495b","size_bytes":8280},
+  {"path":"mountain-results/az090_el10/glacier_peak_az090_el10_dsm_local.npz","sha256":"ba5f0bc847df5d780ca95e585f1cdf64c5978328f2f7ff9def2e19a064236973","size_bytes":342759},
+  {"path":"mountain-results/az225_el10/glacier_peak_az225_el10_real_geometry.json","sha256":"c9ae83eefaa4b12bd1adf2e06ec2ed54032dd0c2b4f15293257c7f7fc87e4674","size_bytes":8282},
+  {"path":"mountain-results/az225_el10/glacier_peak_az225_el10_dsm_local.npz","sha256":"ba5f0bc847df5d780ca95e585f1cdf64c5978328f2f7ff9def2e19a064236973","size_bytes":342759},
+  {"path":"statistical-results/stage02_accuracy_by_case.csv","sha256":"fce1e96e103f123489cf9571c818900c93119d4af6f92c6b188ce55a44dabc1d","size_bytes":1082}
+]

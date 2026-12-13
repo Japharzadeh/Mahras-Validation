@@ -1,13 +1,18 @@
 # مانیفست منابع داده
 
-تاریخ ثبت: 2026-12-13. داده خام حجیم در Git نگهداری نمی‌شود. خانه‌های دریافت واقعی تا اجرای موفق fetch خالی می‌مانند.
+تاریخ: 2026-12-13. داده‌های خام حجیم فقط در Artifactهای CI نگهداری می‌شوند و به Git commit نمی‌شوند.
 
-| منبع | نشانی مرجع | انتخاب داده/نسخه | وضعیت دسترسی | زمان دریافت | اندازه | SHA-256 | مجوز/شرط |
-|---|---|---|---|---|---:|---|---|
-| QUADPACK | https://people.sc.fsu.edu/~jburkardt/f_src/quadpack_test/ | سه فایل درخواستی | دریافت در CI لازم است | ثبت نشده | ثبت نشده | ثبت نشده | بررسی مجوز upstream لازم است |
-| BSRN | https://dataportals.pangaea.de/bsrn/ | ایستگاه/سال تثبیت نشده | PANGAEA عمومی با شرایط BSRN؛ FTP نیازمند حساب | ثبت نشده | ثبت نشده | ثبت نشده | استناد DOI؛ منع فروش مستقیم |
-| SolTrace | https://github.com/NLR-SolTrace/SolTrace/releases/tag/v4.0.0-beta | سورس tag v4.0.0-beta | عمومی | ثبت نشده | ثبت نشده | ثبت نشده | LICENSE همان tag باید بررسی شود |
-| AHN3/AHN4 | https://downloads.pdok.nl/ ؛ https://www.ahn.nl/dataroom | tile مشترک تعیین نشده | AHN4 از PDOK؛ سرویس قدیمی AHN3 خارج از تولید | ثبت نشده | ثبت نشده | ثبت نشده | شرایط هر محصول و datum لازم است |
-| PyUray/URAY | https://github.com/sj-mei/PyUray ؛ https://doi.org/10.5281/zenodo.22153465 | هویت نرم‌افزار مورد اختلاف | GitHub 404؛ DOI به URAY v1.0 اشاره دارد | ثبت نشده | ثبت نشده | ثبت نشده | Copyright؛ مجوز باز احراز نشده |
+| منبع | مرجع/انتخاب | روش دریافت | وضعیت و محدودیت |
+|---|---|---|---|
+| QUADPACK | John Burkardt QUADPACK test package | سه فایل upstream با URL نهایی، اندازه و SHA-256 | در CI دریافت و هش‌ها پیش از آزمون عددی بررسی می‌شوند. آزمون مرجع مستقل است و هنوز adapter خصوصی TASER نیست. |
+| BSRN | Cabauw، دسامبر 2025، DOI: 10.1594/PANGAEA.989868 | PANGAEA tab-delimited export با Accept: text/tab-separated-values | دریافت در CI امتحان می‌شود. مجموعه شامل SWD/DIR/DIF است؛ flags کیفیت/ابر در آزمون closure فعلی ادعا نمی‌شود. مجوز BSRN-1.0 و استناد DOI الزامی است. |
+| SolTrace | NLR-SolTrace، tag v4.0.0-beta | GitHub source archive، SHA-256، سپس CMake CPU build و CTest | build upstream مستقل؛ مقایسه matched-scene با TASER هنوز انجام نشده. مجوز سفارشی NREL/Alliance؛ بندهای redistribution و پژوهشگر باید رعایت شوند. |
+| AHN3/AHN4 | tile 38EZ1 شامل Cabauw، DSM نیم‌متری | آرشیوهای AHN3 و AHN4 از basisdata.nl؛ استخراج GeoTIFF و بررسی CRS/transform/shape | دریافت در CI امتحان می‌شود. اگر رسترها دقیقاً هم‌مرجع نباشند، محاسبه متوقف می‌شود. مقایسه فعلی DSM sensitivity است، نه shadow fraction. AHN3/4 با CC0 معرفی شده‌اند. |
+| PyUray | مخزن اعلامی sj-mei/PyUray در برابر DOI 10.5281/zenodo.22153465 | بررسی هویت/مجوز | هویت تطبیق ندارد: GitHub قبلاً 404 و DOI مربوط به URAY v1.0 با copyright اختصاصی است. جایگزینی خودکار یا ادعای مجوز باز مجاز نیست. |
 
-هر فایل دریافت‌شده باید ردیف مستقل با URL نهایی، زمان UTC، بایت و SHA-256 داشته باشد. SHA-256 روی بایت فایل نهایی محاسبه می‌شود.
+## مرجع جغرافیایی
+- Cabauw BSRN: 51.968°N, 4.928°E.
+- GeoTiles tile 38EZ1 فهرست شهرها و نواحی شامل Cabauw را نشان می‌دهد.
+- AHN3/AHN4 در نسخه‌های اصلی از محصولات 2014–2019 و 2020–2022 هستند؛ نسخه‌های تاریخی AHN3 از سرویس قدیمی PDOK خارج شده‌اند، بنابراین مسیر archive استفاده می‌شود.
+
+هر اجرای موفق باید URL نهایی، timestamp UTC، حجم بایت، SHA-256 و شناسه منبع را در manifest ذخیره کند. نبود داده/مجوز/adapter با BLOCKED ثبت می‌شود و هیچ عدد ساختگی تولید نمی‌شود.

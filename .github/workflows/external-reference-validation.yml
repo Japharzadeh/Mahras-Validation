@@ -1,0 +1,40 @@
+name: External reference validation intake
+
+on:
+  push:
+    branches:
+      - validation/external-reference-intake-2026-12-13
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  intake-and-prerequisite-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public references where source and terms are explicit
+        continue-on-error: true
+        run: |
+          python scripts/fetch/fetch_quadpack.py
+          python scripts/fetch/fetch_soltrace.py
+          python scripts/fetch/fetch_pyuray.py
+      - name: Run prerequisite integration checks
+        if: always()
+        run: python scripts/run/run_external_validation.py --all
+      - name: Upload reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-reference-validation-${{ github.run_id }}
+          path: |
+            validation_runs/
+            datasets/*/download_manifest.json
+            datasets/pyuray/source_identity_check.json
+          if-no-files-found: warn
+          retention-days: 90

@@ -105,6 +105,10 @@ These files test data ingestion and quality-control behaviour. They are not meas
 - [Ablation figure](../validation/taser/publication/stage03/raw/stage03_ablation_error_and_rays.svg)
 - [Monte Carlo budget figure](../validation/taser/publication/stage03/raw/stage03_mc_budget_error.svg)
 - [Synthetic analytic benchmark report](../validation/taser/results/analytic/REPORT_SYNTHETIC_ANALYTIC.md)
+- [Pinned private-source evidence mirror (English)](../evidence/README.md) and [Persian index](../evidence/README.fa.md)
+- [File-level source manifest](../evidence/source_manifest.json)
+- [Original Stage 01/02/03 and analytic Actions artifact provenance](../evidence/ARTIFACTS.md)
+- [Stage 03 comparative/ablation report snapshot](../evidence/private-mahras/validation/taser/results/stage03/STAGE03_COMPARATIVE_ABLATION_REPORT.md)
 
 The real-LiDAR experiments are numerical cross-validation on LiDAR-derived geometry, not independent physical field validation. The synthetic analytical benchmark is reported separately and must not be mixed with real-scene results.
 

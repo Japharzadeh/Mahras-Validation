@@ -99,3 +99,17 @@ This log records the status of evidence packages included in the repository. Dat
 ## What is not yet evidenced here
 
 At this snapshot, the repository does not contain a complete independent field-validation package for a deployed solar site, a complete measured wake/CFD benchmark for a wind farm, or a certification assessment. Absence of evidence is not a pass.
+
+
+## Public evidence mirror refresh — 2026-12-13
+
+**Package:** `evidence/`
+
+- Mirrored 118 tracked files from pinned private Mahras source snapshots: TASER source/workflows/tests/reports, solar/PV validation, Airfoil-CAD validation and weather fixtures.
+- TASER source snapshot: `fix/taser-stage03-ablation-priority-fallback`, commit `516198f69402dfac303bf3ca7ee9703c05bb5119`.
+- Other validation snapshot: private `main`, commit `fef1d1868cc807414bca5a1826d1261e0305c449`.
+- Original Git blob SHA values are recorded in `evidence/source_manifest.json`; copied tracked files retain their exact content.
+- Four upstream Actions runs are recorded as successful: TASER analytic synthetic, Stage 01 real LiDAR, Stage 02 statistical and Stage 03 comparative/ablation.
+- Stage 03 report was generated from its downloaded Actions artifact and preserved as a report snapshot. Original artifact IDs, SHA-256 digests and expiry dates are recorded in `evidence/ARTIFACTS.md`.
+
+**Status:** public evidence mirror committed. Full raw Actions ZIPs are not embedded; the linked upstream artifacts are temporary. The reports preserve the scientific boundary: numerical comparisons on reconstructed geometry are not independent physical field validation.

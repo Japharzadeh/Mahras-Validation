@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[2]; OUT=ROOT/"datasets"/"bsrn"
 DEFAULT_DOI="10.1594/PANGAEA.989868"
-DEFAULT_URL="https://doi.pangaea.de/10.1594/PANGAEA.989868?format=textfile"
+DEFAULT_URL="https://doi.org/10.1594/PANGAEA.989868"
 def main():
  p=argparse.ArgumentParser(description="Fetch DOI-identified BSRN monthly data from PANGAEA.")
  p.add_argument("--doi",default=DEFAULT_DOI); p.add_argument("--url",default=DEFAULT_URL)

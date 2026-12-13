@@ -1,0 +1,23 @@
+{
+  "classification": "SYNTHETIC_ANALYTIC",
+  "created_at_utc": "2026-12-03T10:53:13Z",
+  "commit_sha": "7e5bb17d5b33850da2053d9e1206d96e5c9909b0",
+  "branch": "feature/solar-structures",
+  "workflow_run_id": 47090463188,
+  "workflow_run_url": "https://github.com/Japharzadeh/Mahras/actions/runs/47090463188",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "receiver_bounds_m": [0.0, 1.0, 0.0, 1.0],
+  "sample_budget_per_method": 15876,
+  "seed_base": 20261203,
+  "scenes": [
+    {"name": "empty", "exact_shadow_fraction": 0.0, "triangles": 0, "sun_direction": [0.0, 0.5, 0.8660254037844386]},
+    {"name": "full_roof", "exact_shadow_fraction": 1.0, "triangles": 2, "sun_direction": [0.0, 0.0, 1.0]},
+    {"name": "analytic_wall", "exact_shadow_fraction": 0.03867513459481292, "triangles": 2, "sun_direction": [0.0, 0.5, 0.8660254037844386]},
+    {"name": "narrow_wall", "exact_shadow_fraction": 0.0023205080756887753, "triangles": 2, "sun_direction": [0.0, 0.5, 0.8660254037844386]}
+  ],
+  "methods": ["TASER", "UniformMidpointGrid", "MonteCarlo", "AdaptiveQuadtree"],
+  "memory_note": "python_traced_peak_bytes uses tracemalloc and excludes some native NumPy allocations and total process RSS.",
+  "validation_note": "Analytic synthetic geometry only. Not LiDAR validation, not field validation, and not a claim of general algorithmic superiority."
+}

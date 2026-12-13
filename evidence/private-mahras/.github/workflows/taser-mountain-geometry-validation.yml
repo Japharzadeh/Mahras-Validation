@@ -1,0 +1,99 @@
+name: TASER high-relief Glacier Peak LiDAR validation
+
+on:
+  push:
+    branches:
+      - feature/solar-structures
+    paths:
+      - "validation/taser/real_geometry/mountain/**"
+      - "validation/taser/real_geometry/pipeline.py"
+      - "validation/taser/dataset_fetch.py"
+      - "tests/test_taser_mountain_*.py"
+      - "tests/test_taser_terrain_metrics.py"
+      - "tests/test_taser_glacier_peak_discovery.py"
+      - ".github/workflows/taser-mountain-geometry-validation.yml"
+  pull_request:
+    paths:
+      - "validation/taser/real_geometry/mountain/**"
+      - "validation/taser/real_geometry/pipeline.py"
+      - "validation/taser/dataset_fetch.py"
+      - "tests/test_taser_mountain_*.py"
+      - "tests/test_taser_terrain_metrics.py"
+      - "tests/test_taser_glacier_peak_discovery.py"
+      - ".github/workflows/taser-mountain-geometry-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taser-mountain-geometry-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mountain-lidar-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: validation/taser/real_geometry/requirements-real-geometry.txt
+      - name: Install real-geometry dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r validation/taser/real_geometry/requirements-real-geometry.txt
+      - name: Compile mountain validation code
+        run: |
+          python -m py_compile validation/taser/real_geometry/pipeline.py
+          python -m py_compile validation/taser/real_geometry/mountain/discover_glacier_peak_tile.py
+          python -m py_compile validation/taser/real_geometry/mountain/run_mountain_scene.py
+          python -m py_compile tests/test_taser_mountain_discovery.py
+          python -m py_compile tests/test_taser_terrain_metrics.py
+          python -m py_compile tests/test_taser_mountain_stage.py
+          python -m py_compile tests/test_taser_glacier_peak_discovery.py
+      - name: Run real-geometry and mountain unit tests
+        run: |
+          python -m unittest discover -s tests -p "test_taser_real_geometry_pipeline.py" -v
+          python -m unittest discover -s tests -p "test_taser_terrain_metrics.py" -v
+          python -m unittest discover -s tests -p "test_taser_mountain_discovery.py" -v
+          python -m unittest discover -s tests -p "test_taser_mountain_stage.py" -v
+          python -m unittest discover -s tests -p "test_taser_glacier_peak_discovery.py" -v
+          python -m unittest discover -s tests -p "test_taser_analytic.py" -v
+      - name: Discover a Glacier Peak LAZ tile from NOAA's official tile-footprint index
+        run: |
+          python validation/taser/real_geometry/mountain/discover_glacier_peak_tile.py \
+            --output-dir "${RUNNER_TEMP}/taser-mountain/discovery" \
+            --max-distance-m 2000
+      - name: Download selected public-domain LAZ with checksum provenance
+        run: |
+          python validation/taser/dataset_fetch.py \
+            --manifest "${RUNNER_TEMP}/taser-mountain/discovery/dataset_manifest.json" \
+            --output-dir "${RUNNER_TEMP}/taser-mountain/raw"
+      - name: Run TASER on actual Glacier Peak airborne LiDAR geometry
+        run: |
+          python validation/taser/real_geometry/mountain/run_mountain_scene.py \
+            --selection "${RUNNER_TEMP}/taser-mountain/discovery/selection.json" \
+            --raw-dir "${RUNNER_TEMP}/taser-mountain/raw" \
+            --output-dir "${RUNNER_TEMP}/taser-mountain/results" \
+            --roi-width-m 500 \
+            --cell-size-m 2 \
+            --receiver-half-width-m 2.5 \
+            --receiver-height-m 1.8 \
+            --max-rays 400000 \
+            --reference-samples-axis 256
+      - name: Upload mountain selection, raw-data provenance and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taser-stage01-glacier-peak-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/taser-mountain/discovery/
+            ${{ runner.temp }}/taser-mountain/raw/glacier_peak/*.metadata.json
+            ${{ runner.temp }}/taser-mountain/results/
+          if-no-files-found: warn
+          retention-days: 30

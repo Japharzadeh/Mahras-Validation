@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="670" viewBox="0 0 1180 670">
+<title>SYNTHETIC_ANALYTIC — Absolute error by scene and method</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="590" y="34" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold">SYNTHETIC_ANALYTIC — Absolute shadow-fraction error</text>
+<text x="590" y="60" text-anchor="middle" font-family="sans-serif" font-size="13">Analytic scenes only; no LiDAR or field observations</text>
+<line x1="120" y1="540" x2="1090" y2="540" stroke="#333"/>
+<line x1="120" y1="100" x2="120" y2="540" stroke="#333"/>
+<text x="30" y="320" transform="rotate(-90 30 320)" font-family="sans-serif" font-size="15" text-anchor="middle">Absolute error (dimensionless)</text>
+<g font-family="sans-serif" font-size="12" fill="#222">
+<text x="110" y="544" text-anchor="end">0</text>
+<text x="110" y="434" text-anchor="end">0.01</text>
+<text x="110" y="324" text-anchor="end">0.02</text>
+<text x="110" y="214" text-anchor="end">0.03</text>
+<text x="110" y="104" text-anchor="end">0.04</text>
+</g>
+<g stroke="#e5e5e5">
+<line x1="120" y1="430" x2="1090" y2="430"/><line x1="120" y1="320" x2="1090" y2="320"/><line x1="120" y1="210" x2="1090" y2="210"/><line x1="120" y1="100" x2="1090" y2="100"/>
+</g>
+<!-- analytic_wall, scale 11000 px per fraction -->
+<rect x="235" y="535.739" width="36" height="4.261" fill="#176b87"/>
+<rect x="278" y="521.991" width="36" height="18.009" fill="#d18b2c"/>
+<rect x="321" y="530.988" width="36" height="9.012" fill="#568b54"/>
+<rect x="364" y="114.573" width="36" height="425.427" fill="#875c9e"/>
+<!-- narrow_wall -->
+<rect x="690" y="538.943" width="36" height="1.057" fill="#176b87"/>
+<rect x="733" y="537.812" width="36" height="2.188" fill="#d18b2c"/>
+<rect x="776" y="539.197" width="36" height="0.803" fill="#568b54"/>
+<rect x="819" y="514.474" width="36" height="25.526" fill="#875c9e"/>
+<g font-family="sans-serif" font-size="14" fill="#222" text-anchor="middle">
+<text x="318" y="567">analytic_wall</text><text x="773" y="567">narrow_wall</text>
+</g>
+<g font-family="sans-serif" font-size="12">
+<rect x="160" y="605" width="16" height="16" fill="#176b87"/><text x="184" y="618">TASER</text>
+<rect x="300" y="605" width="16" height="16" fill="#d18b2c"/><text x="324" y="618">Uniform midpoint</text>
+<rect x="510" y="605" width="16" height="16" fill="#568b54"/><text x="534" y="618">Seeded Monte Carlo</text>
+<rect x="730" y="605" width="16" height="16" fill="#875c9e"/><text x="754" y="618">Adaptive quadtree baseline</text>
+</g>
+<text x="590" y="650" font-family="sans-serif" font-size="12" text-anchor="middle">Values are from GitHub Actions run 47090463188; this chart is SYNTHETIC_ANALYTIC.</text>
+</svg>

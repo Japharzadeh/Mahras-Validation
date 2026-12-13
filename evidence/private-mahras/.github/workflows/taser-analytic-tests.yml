@@ -1,0 +1,63 @@
+name: TASER analytic geometry tests
+
+on:
+  push:
+    branches:
+      - feature/solar-structures
+    paths:
+      - "solar/taser_adaptive.py"
+      - "view/solar_shadow_geometry.py"
+      - "tests/test_taser_analytic.py"
+      - "tests/test_taser_dataset_fetch.py"
+      - "validation/taser/**"
+      - ".github/workflows/taser-analytic-tests.yml"
+  pull_request:
+    paths:
+      - "solar/taser_adaptive.py"
+      - "view/solar_shadow_geometry.py"
+      - "tests/test_taser_analytic.py"
+      - "tests/test_taser_dataset_fetch.py"
+      - "validation/taser/**"
+      - ".github/workflows/taser-analytic-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  taser-analytic-scenes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependency
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+      - name: Compile TASER and ray geometry modules
+        run: |
+          python -m py_compile solar/taser_adaptive.py
+          python -m py_compile view/solar_shadow_geometry.py
+          python -m py_compile tests/test_taser_analytic.py
+          python -m py_compile validation/taser/dataset_fetch.py
+          python -m py_compile validation/taser/benchmark_analytic.py
+      - name: Run analytical shadow scenes
+        run: python -m unittest discover -s tests -p "test_taser_analytic.py" -v
+      - name: Run dataset downloader integrity tests
+        run: python -m unittest discover -s tests -p "test_taser_dataset_fetch.py" -v
+
+      - name: Run analytic synthetic benchmark
+        run: |
+          python validation/taser/benchmark_analytic.py \
+            --output-dir "${{ runner.temp }}/taser-analytic-results"
+      - name: Upload analytic benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: taser-analytic-synthetic-${{ github.run_id }}
+          path: ${{ runner.temp }}/taser-analytic-results/
+          if-no-files-found: error
+          retention-days: 30

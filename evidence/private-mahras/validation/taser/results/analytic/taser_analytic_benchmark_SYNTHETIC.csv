@@ -1,0 +1,17 @@
+classification,scene,description,method,exact_shadow_fraction,estimated_shadow_fraction,absolute_error,rays_or_samples,cells_or_samples,refinements,status,runtime_seconds,python_traced_peak_bytes,internal_estimated_error,sample_budget,seed
+SYNTHETIC_ANALYTIC,empty,No obstacles; exact shadow fraction is zero.,TASER,0.0,0.0,0.0,45,1,0,CONVERGED,0.01753088499999933,783427,0.0,15876,20261203
+SYNTHETIC_ANALYTIC,empty,No obstacles; exact shadow fraction is zero.,UniformMidpointGrid,0.0,0.0,0.0,15876,15876,0,FIXED_BUDGET,0.08178180200000895,2427896,,15876,20261203
+SYNTHETIC_ANALYTIC,empty,No obstacles; exact shadow fraction is zero.,MonteCarlo,0.0,0.0,0.0,15876,15876,0,FIXED_BUDGET_SEEDED,0.023967815999995423,1602936,,15876,20261203
+SYNTHETIC_ANALYTIC,empty,No obstacles; exact shadow fraction is zero.,AdaptiveQuadtree,0.0,0.0,0.0,9,,0,CONVERGED,0.00021209599999849615,2321,,15876,20261203
+SYNTHETIC_ANALYTIC,full_roof,Opaque horizontal roof covers the entire receiver projection.,TASER,1.0,1.0,0.0,45,1,0,CONVERGED,0.0060087069999923415,29474,0.0,15876,20261204
+SYNTHETIC_ANALYTIC,full_roof,Opaque horizontal roof covers the entire receiver projection.,UniformMidpointGrid,1.0,1.0,0.0,15876,15876,0,FIXED_BUDGET,0.08348000800000932,2834444,,15876,20261204
+SYNTHETIC_ANALYTIC,full_roof,Opaque horizontal roof covers the entire receiver projection.,MonteCarlo,1.0,1.0,0.0,15876,15876,0,FIXED_BUDGET_SEEDED,0.019100221000002193,2807814,,15876,20261204
+SYNTHETIC_ANALYTIC,full_roof,Opaque horizontal roof covers the entire receiver projection.,AdaptiveQuadtree,1.0,1.0,0.0,9,,0,CONVERGED,0.002710879999995086,14642,,15876,20261204
+SYNTHETIC_ANALYTIC,analytic_wall,Vertical wall with polygonal shadow area known analytically.,TASER,0.03867513459481292,0.03906250000000001,0.0003873654051870859,5265,88,29,CONVERGED,0.6315817250000038,157106,0.0008680555555555555,15876,20261205
+SYNTHETIC_ANALYTIC,analytic_wall,Vertical wall with polygonal shadow area known analytically.,UniformMidpointGrid,0.03867513459481292,0.040312421264802216,0.001637286669989295,15876,15876,0,FIXED_BUDGET,0.07082157899999686,2641896,,15876,20261205
+SYNTHETIC_ANALYTIC,analytic_wall,Vertical wall with polygonal shadow area known analytically.,MonteCarlo,0.03867513459481292,0.03785588309397833,0.0008192515008345891,15876,15876,0,FIXED_BUDGET_SEEDED,0.006762272999992547,2892286,,15876,20261205
+SYNTHETIC_ANALYTIC,analytic_wall,Vertical wall with polygonal shadow area known analytically.,AdaptiveQuadtree,0.03867513459481292,0.0,0.03867513459481292,9,,0,CONVERGED,0.0008075120000086145,7512,,15876,20261205
+SYNTHETIC_ANALYTIC,narrow_wall,Narrow wall intentionally placed between coarse quadrature nodes.,TASER,0.0023205080756887753,0.002224392361111112,9.611571457766345e-05,765,13,4,CONVERGED,0.06615017700001147,28994,0.00042799961419753136,15876,20261206
+SYNTHETIC_ANALYTIC,narrow_wall,Narrow wall intentionally placed between coarse quadrature nodes.,UniformMidpointGrid,0.0023205080756887753,0.0025195263290501385,0.00019901825336136316,15876,15876,0,FIXED_BUDGET,0.07473878499999387,2706552,,15876,20261206
+SYNTHETIC_ANALYTIC,narrow_wall,Narrow wall intentionally placed between coarse quadrature nodes.,MonteCarlo,0.0023205080756887753,0.0023935500125976316,7.30419369088563e-05,15876,15876,0,FIXED_BUDGET_SEEDED,0.004896474999995348,2249332,,15876,20261206
+SYNTHETIC_ANALYTIC,narrow_wall,Narrow wall intentionally placed between coarse quadrature nodes.,AdaptiveQuadtree,0.0023205080756887753,0.0,0.0023205080756887753,9,,0,CONVERGED,0.0007987050000082263,7944,,15876,20261206

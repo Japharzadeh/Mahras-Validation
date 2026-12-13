@@ -1,0 +1,100 @@
+name: TASER Stage 03 — real LiDAR competitors and active BDI ablation
+
+on:
+  push:
+    branches:
+      - feature/solar-structures
+    paths:
+      - "validation/taser/comparative_methods.py"
+      - "validation/taser/benchmark_real_geometry_comparative.py"
+      - "tests/test_taser_comparative_methods.py"
+      - ".github/workflows/taser-stage03-comparative-ablation.yml"
+      - "solar/taser_adaptive.py"
+      - "view/solar_shadow_geometry.py"
+      - "validation/taser/real_geometry/pipeline.py"
+      - "validation/taser/benchmark_real_geometry_statistical.py"
+  pull_request:
+    paths:
+      - "validation/taser/comparative_methods.py"
+      - "validation/taser/benchmark_real_geometry_comparative.py"
+      - "tests/test_taser_comparative_methods.py"
+      - ".github/workflows/taser-stage03-comparative-ablation.yml"
+      - "solar/taser_adaptive.py"
+      - "view/solar_shadow_geometry.py"
+      - "validation/taser/real_geometry/pipeline.py"
+      - "validation/taser/benchmark_real_geometry_statistical.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: taser-stage03-comparative-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  real-lidar-comparative-ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: validation/taser/real_geometry/requirements-real-geometry.txt
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r validation/taser/real_geometry/requirements-real-geometry.txt
+
+      - name: Compile Stage 03 modules and run regression tests
+        run: |
+          python -m py_compile solar/taser_adaptive.py
+          python -m py_compile validation/taser/comparative_methods.py
+          python -m py_compile validation/taser/benchmark_real_geometry_comparative.py
+          python -m py_compile tests/test_taser_comparative_methods.py
+          python -m unittest discover -s tests -p "test_taser_comparative_methods.py" -v
+          python -m unittest discover -s tests -p "test_taser_analytic.py" -v
+          python -m unittest discover -s tests -p "test_taser_real_geometry_pipeline.py" -v
+          python -m unittest discover -s tests -p "test_taser_real_geometry_statistical.py" -v
+
+      - name: Download the exact successful Stage 02 input artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47152227334 \
+            --repo Japharzadeh/Mahras \
+            --name taser-stage02-statistical-47152227334 \
+            --dir "${{ runner.temp }}/taser-stage03-input"
+          test -f "${{ runner.temp }}/taser-stage03-input/ahn-results/enschede_centre_real_geometry.json"
+          test -f "${{ runner.temp }}/taser-stage03-input/mountain-results/az045_el20/glacier_peak_az045_el20_real_geometry.json"
+
+      - name: Run comparative benchmark, fixed-budget curves and 30-seed Monte Carlo
+        run: |
+          python validation/taser/benchmark_real_geometry_comparative.py \
+            --ahn-dir "${{ runner.temp }}/taser-stage03-input/ahn-results" \
+            --mountain-dir "${{ runner.temp }}/taser-stage03-input/mountain-results" \
+            --output-dir "${{ runner.temp }}/taser-stage03-results" \
+            --stage02-accuracy-csv "${{ runner.temp }}/taser-stage03-input/statistical-results/stage02_accuracy_by_case.csv" \
+            --repeats 20 \
+            --warmups 3 \
+            --mc-seeds 30
+
+      - name: Upload Stage 03 comparative and ablation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taser-stage03-comparative-ablation-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/taser-stage03-results/
+            ${{ runner.temp }}/taser-stage03-input/ahn-results/stage01_summary.json
+            ${{ runner.temp }}/taser-stage03-input/mountain-results/mountain_stage01_summary.json
+            ${{ runner.temp }}/taser-stage03-input/discovery/selection.json
+          if-no-files-found: warn
+          retention-days: 30

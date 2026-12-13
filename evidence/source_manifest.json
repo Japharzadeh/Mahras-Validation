@@ -1,0 +1,883 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-13",
+  "destination_repository": "Japharzadeh/Mahras-Validation",
+  "destination_branch": "validation/import-mahras-evidence-2026-12-13",
+  "sources": [
+    {
+      "repository": "Japharzadeh/Mahras",
+      "branch": "fix/taser-stage03-ablation-priority-fallback",
+      "commit": "516198f69402dfac303bf3ca7ee9703c05bb5119",
+      "scope": "TASER source, workflows, tests, methods, reports and analytic outputs"
+    },
+    {
+      "repository": "Japharzadeh/Mahras",
+      "branch": "main",
+      "commit": "fef1d1868cc807414bca5a1826d1261e0305c449",
+      "scope": "PV/solar, Airfoil CAD, weather validation documentation, tests, fixtures and results"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/private-mahras/.github/workflows/taser-analytic-tests.yml",
+      "source_path": ".github/workflows/taser-analytic-tests.yml",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "69137b44df5d3a461dee776453d2b044df8cb709",
+      "size_bytes": 2179
+    },
+    {
+      "path": "evidence/private-mahras/.github/workflows/taser-mountain-geometry-validation.yml",
+      "source_path": ".github/workflows/taser-mountain-geometry-validation.yml",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "6058305dd784287922a74a8691b1149f51699165",
+      "size_bytes": 4463
+    },
+    {
+      "path": "evidence/private-mahras/.github/workflows/taser-real-geometry-validation.yml",
+      "source_path": ".github/workflows/taser-real-geometry-validation.yml",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "8eeb18905fc40f1b792f74af778b221841866b6b",
+      "size_bytes": 2715
+    },
+    {
+      "path": "evidence/private-mahras/.github/workflows/taser-stage02-statistical-benchmark.yml",
+      "source_path": ".github/workflows/taser-stage02-statistical-benchmark.yml",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "21a9eaaf7f771ddccf4c30c55ecb4f7f39a0828f",
+      "size_bytes": 5535
+    },
+    {
+      "path": "evidence/private-mahras/.github/workflows/taser-stage03-comparative-ablation.yml",
+      "source_path": ".github/workflows/taser-stage03-comparative-ablation.yml",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "17ee3e7bb33d4791824e43c5b4f45ab37f3976d9",
+      "size_bytes": 4295
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/BEM_VALIDATION.md",
+      "source_path": "Airfoil CAD/BEM_VALIDATION.md",
+      "source_branch": "main",
+      "source_blob_sha": "95cf559e4e1fdae8530f85ec986905188a658506",
+      "size_bytes": 5938
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/COMPOSITE_FAILURE_VALIDATION.md",
+      "source_path": "Airfoil CAD/COMPOSITE_FAILURE_VALIDATION.md",
+      "source_branch": "main",
+      "source_blob_sha": "14ae2658a15f7d2df80e93b19f7507dc8a0a9b0e",
+      "size_bytes": 9323
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/compare_reference_data.py",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/compare_reference_data.py",
+      "source_branch": "main",
+      "source_blob_sha": "c8c3d75c4361274a6d98bc0bd9b4c62d71f259b1",
+      "size_bytes": 3981
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/composite_experimental_reference.csv",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/composite_experimental_reference.csv",
+      "source_branch": "main",
+      "source_blob_sha": "99327026c8583e753167b76ba6313995c7caa6c7",
+      "size_bytes": 657
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/README.md",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/README.md",
+      "source_branch": "main",
+      "source_blob_sha": "13dad9ee626dea337bdec3fa3081d8097d48c7ec",
+      "size_bytes": 1352
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/REFERENCE_DATASETS.md",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/REFERENCE_DATASETS.md",
+      "source_branch": "main",
+      "source_blob_sha": "3d3e06c141a8b0f28ad341f4d627835d3335f039",
+      "size_bytes": 3459
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/run_validation.py",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/run_validation.py",
+      "source_branch": "main",
+      "source_blob_sha": "ccc673dfb8b72251f3df5cb495ee9c97ba2cb8f0",
+      "size_bytes": 5553
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/test_backend_acceptance.py",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/test_backend_acceptance.py",
+      "source_branch": "main",
+      "source_blob_sha": "c21deaacdc84115c7102fd2121e6b579b583f95c",
+      "size_bytes": 17143
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/VALIDATION_STATUS.md",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/VALIDATION_STATUS.md",
+      "source_branch": "main",
+      "source_blob_sha": "9fc3ea862933d6ef5e9fd71946617be0b2371034",
+      "size_bytes": 4916
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/airfoilcad_acceptance/validation_summary.svg",
+      "source_path": "Airfoil CAD/validation/airfoilcad_acceptance/validation_summary.svg",
+      "source_branch": "main",
+      "source_blob_sha": "6d9ea4c9b56c341bba4688716a1b1706a9e3bc76",
+      "size_bytes": 1269
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/compare_qblade_reference.py",
+      "source_path": "Airfoil CAD/validation/compare_qblade_reference.py",
+      "source_branch": "main",
+      "source_blob_sha": "90961020791ccfc246b3b9b4ddb34ae71acb7c4b",
+      "size_bytes": 4446
+    },
+    {
+      "path": "evidence/private-mahras/Airfoil CAD/validation/composite_damage_demo.json",
+      "source_path": "Airfoil CAD/validation/composite_damage_demo.json",
+      "source_branch": "main",
+      "source_blob_sha": "a492e0ea3e0238ae18aa3622e06861972cb2a03e",
+      "size_bytes": 41007
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_dataset_register_2026-12-03.md",
+      "source_path": "docs/TASER_dataset_register_2026-12-03.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "43147fc7901ef4805297fe8602c10bb7efc13286",
+      "size_bytes": 15757
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_final_review_2026-12-03.md",
+      "source_path": "docs/TASER_final_review_2026-12-03.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "5eb1b17cabb1c54160cbef3dd3566f3868b04ed9",
+      "size_bytes": 17886
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_mathematical_model.md",
+      "source_path": "docs/TASER_mathematical_model.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "8971db937ac7b443447ff6cb336a88314b401128",
+      "size_bytes": 12070
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_methodology.md",
+      "source_path": "docs/TASER_methodology.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "037dcf0295aba325dd0a98656f505ec664e21449",
+      "size_bytes": 10854
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_research_manuscript_en_v1.2.md",
+      "source_path": "docs/TASER_research_manuscript_en_v1.2.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "44d3112dfb23a3fc45effaad615fe163981cbbed",
+      "size_bytes": 37450
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_research_manuscript_fa_v1.1.html",
+      "source_path": "docs/TASER_research_manuscript_fa_v1.1.html",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "f7985c4a00ab535a5ae56b080022a6e4de12d50a",
+      "size_bytes": 129426
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_research_manuscript_fa_v1.1.md",
+      "source_path": "docs/TASER_research_manuscript_fa_v1.1.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "408e401dddbfe5c68986374e0f1ad7b60e30d679",
+      "size_bytes": 113509
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_research_manuscript_fa_v1.2.html",
+      "source_path": "docs/TASER_research_manuscript_fa_v1.2.html",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "f7985c4a00ab535a5ae56b080022a6e4de12d50a",
+      "size_bytes": 129426
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_research_manuscript_fa_v1.2.md",
+      "source_path": "docs/TASER_research_manuscript_fa_v1.2.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "408e401dddbfe5c68986374e0f1ad7b60e30d679",
+      "size_bytes": 113509
+    },
+    {
+      "path": "evidence/private-mahras/docs/TASER_technical_audit_2026-12-03.md",
+      "source_path": "docs/TASER_technical_audit_2026-12-03.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "dd48bd5480f44c8aa5b3b6a0b0d45ea043b80616",
+      "size_bytes": 20370
+    },
+    {
+      "path": "evidence/private-mahras/mahras_solar_shadow_20261117_0003.pdf",
+      "source_path": "mahras_solar_shadow_20261117_0003.pdf",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "9b994d026bb15b6d29c4a0146cc703e0d8a8db68",
+      "size_bytes": 134073
+    },
+    {
+      "path": "evidence/private-mahras/solar/obstacle_shadow_geometry.py",
+      "source_path": "solar/obstacle_shadow_geometry.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "e22d8eb9f30b276371c552b87c49bae5406dac2f",
+      "size_bytes": 39329
+    },
+    {
+      "path": "evidence/private-mahras/solar/solar_shadow_analysis.py",
+      "source_path": "solar/solar_shadow_analysis.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "166458bd60fa5c798751ef3452b88c13d7e5d388",
+      "size_bytes": 48048
+    },
+    {
+      "path": "evidence/private-mahras/solar/taser_adaptive.py",
+      "source_path": "solar/taser_adaptive.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "4e3acac0a19b8a4f78caeb799a68f4572b204ad9",
+      "size_bytes": 24478
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_3d_solar_shadow_geometry.py",
+      "source_path": "tests/test_3d_solar_shadow_geometry.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "0623e2963508d5389f1009e60c19f06f91dd7280",
+      "size_bytes": 8738
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_component_validation.py",
+      "source_path": "tests/test_pv_component_validation.py",
+      "source_branch": "main",
+      "source_blob_sha": "426f12ba2bb4202ecf2fdb3b7e4e64d4eb351e76",
+      "size_bytes": 3147
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_hourly_validation.py",
+      "source_path": "tests/test_pv_hourly_validation.py",
+      "source_branch": "main",
+      "source_blob_sha": "bf1c73c0c3926a39d9317caf354f24e3e0a3fb19",
+      "size_bytes": 1489
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_layout_optimizer.py",
+      "source_path": "tests/test_pv_layout_optimizer.py",
+      "source_branch": "main",
+      "source_blob_sha": "2a402a59162aef087fab1d394474eda092c9cee6",
+      "size_bytes": 2966
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_module_catalog.py",
+      "source_path": "tests/test_pv_module_catalog.py",
+      "source_branch": "main",
+      "source_blob_sha": "e80052b515fbb2f479bdf42fadc4439cd2c6f45f",
+      "size_bytes": 2466
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_system_design.py",
+      "source_path": "tests/test_pv_system_design.py",
+      "source_branch": "main",
+      "source_blob_sha": "5faf83bbaa2ec889262c18bcbdede5a7474b71fb",
+      "size_bytes": 4602
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_validation_dashboard.py",
+      "source_path": "tests/test_pv_validation_dashboard.py",
+      "source_branch": "main",
+      "source_blob_sha": "bcd35abc50ad48b508aaaee6156fd77a76e3936b",
+      "size_bytes": 2734
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_validation_financial_model.py",
+      "source_path": "tests/test_pv_validation_financial_model.py",
+      "source_branch": "main",
+      "source_blob_sha": "719c0c96971b36f5d127fdfc0af2eb865bf5b3bd",
+      "size_bytes": 8144
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_pv_validation_runner.py",
+      "source_path": "tests/test_pv_validation_runner.py",
+      "source_branch": "main",
+      "source_blob_sha": "78ea149da6262630a50cbb3fae8990e83d12f28d",
+      "size_bytes": 735
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_site_reference.py",
+      "source_path": "tests/test_site_reference.py",
+      "source_branch": "main",
+      "source_blob_sha": "ad28273fc0b609813f6934be86157baefde92cfe",
+      "size_bytes": 3107
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_comprehensive_analysis.py",
+      "source_path": "tests/test_solar_comprehensive_analysis.py",
+      "source_branch": "main",
+      "source_blob_sha": "55b5b7c263b8cfbb958ae3ebfce72c5be3c28fe4",
+      "size_bytes": 2450
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_obstacle_shadow_geometry.py",
+      "source_path": "tests/test_solar_obstacle_shadow_geometry.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "36af34dc6e5e14eef8308af9ae2f9f0ad9389532",
+      "size_bytes": 19738
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_position.py",
+      "source_path": "tests/test_solar_position.py",
+      "source_branch": "main",
+      "source_blob_sha": "05c8c4b2ee790044837b42f2932a393537d5c130",
+      "size_bytes": 2100
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_pv_yield.py",
+      "source_path": "tests/test_solar_pv_yield.py",
+      "source_branch": "main",
+      "source_blob_sha": "2b74f499feb3ce0ec584214dedf678c8248e9f00",
+      "size_bytes": 3303
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_shading_simulation_3d.py",
+      "source_path": "tests/test_solar_shading_simulation_3d.py",
+      "source_branch": "main",
+      "source_blob_sha": "0dc912852411e1687a5d9e971fbebf8b081c3a84",
+      "size_bytes": 14777
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_shadow_analysis.py",
+      "source_path": "tests/test_solar_shadow_analysis.py",
+      "source_branch": "main",
+      "source_blob_sha": "90b328522151e4ad99e2621b4aed835960136b85",
+      "size_bytes": 803
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_solar_terrain_integration.py",
+      "source_path": "tests/test_solar_terrain_integration.py",
+      "source_branch": "main",
+      "source_blob_sha": "1fb1ab62976305cdf3be25717777959714c7ba70",
+      "size_bytes": 2950
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_station_data.py",
+      "source_path": "tests/test_station_data.py",
+      "source_branch": "main",
+      "source_blob_sha": "3de629b403a0e60ad4815788f0bc51fe48f78eff",
+      "size_bytes": 7064
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_analytic.py",
+      "source_path": "tests/test_taser_analytic.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "aff3384a7a3b35778d4ec135aae7b883e0e88abd",
+      "size_bytes": 10282
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_comparative_methods.py",
+      "source_path": "tests/test_taser_comparative_methods.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "7c9ded210deb5d10302133a0ec6ba913a71abd4f",
+      "size_bytes": 4584
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_dataset_fetch.py",
+      "source_path": "tests/test_taser_dataset_fetch.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "f9f12c69712756c6fe8f13f7d8f04073ded7ceb2",
+      "size_bytes": 5621
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_glacier_peak_discovery.py",
+      "source_path": "tests/test_taser_glacier_peak_discovery.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "ca746e5bc7aad5ee971daaf9573a5704cfadd7b1",
+      "size_bytes": 4702
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_mountain_discovery.py",
+      "source_path": "tests/test_taser_mountain_discovery.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "e9e505dab35f53937fd02c39c6bea90601977bcf",
+      "size_bytes": 5470
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_mountain_stage.py",
+      "source_path": "tests/test_taser_mountain_stage.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "1839b5f89fb763e0fe503858ab2bbb71f878f3d7",
+      "size_bytes": 5783
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_real_geometry_pipeline.py",
+      "source_path": "tests/test_taser_real_geometry_pipeline.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "610e91128d48e1af45876c93b925a3be22c6bf4f",
+      "size_bytes": 5081
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_real_geometry_statistical.py",
+      "source_path": "tests/test_taser_real_geometry_statistical.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "3c54cb6de79629b322aae923024f8ad91753e751",
+      "size_bytes": 1458
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_taser_terrain_metrics.py",
+      "source_path": "tests/test_taser_terrain_metrics.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "f65d5345651dfac81f89716e4160319e14da0e58",
+      "size_bytes": 1301
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_topography_generator.py",
+      "source_path": "tests/test_topography_generator.py",
+      "source_branch": "main",
+      "source_blob_sha": "7c0b7992026616e972d8e2db65beddb2f4ef8362",
+      "size_bytes": 5770
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_weather_pdf_report.py",
+      "source_path": "tests/test_weather_pdf_report.py",
+      "source_branch": "main",
+      "source_blob_sha": "49366dd964e36916374ada6943614a6a82d0ddfb",
+      "size_bytes": 2320
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_weather_quality.py",
+      "source_path": "tests/test_weather_quality.py",
+      "source_branch": "main",
+      "source_blob_sha": "073014b5b44d36a2ba974a86aee3b5d6f912bab8",
+      "size_bytes": 2368
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_weather_simulation_input.py",
+      "source_path": "tests/test_weather_simulation_input.py",
+      "source_branch": "main",
+      "source_blob_sha": "62071526fe64c620088584ceab98ad1096910b8d",
+      "size_bytes": 3297
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_weather_ui_wiring.py",
+      "source_path": "tests/test_weather_ui_wiring.py",
+      "source_branch": "main",
+      "source_blob_sha": "02ceaa141bdfa84df0cfa912e200c2fcaeb8b06a",
+      "size_bytes": 7032
+    },
+    {
+      "path": "evidence/private-mahras/tests/test_weibull.py",
+      "source_path": "tests/test_weibull.py",
+      "source_branch": "main",
+      "source_blob_sha": "f8e3e1481a997f5015cc1bd213a8c128f56f0f1e",
+      "size_bytes": 2118
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/benchmark_analytic.py",
+      "source_path": "validation/taser/benchmark_analytic.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "350f7bb217a885da2b74bddfaeb93e166143fd09",
+      "size_bytes": 17886
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/benchmark_real_geometry_comparative.py",
+      "source_path": "validation/taser/benchmark_real_geometry_comparative.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "ef6673a79eb5dc3b7e8d465f37821c0401b6a05f",
+      "size_bytes": 45688
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/benchmark_real_geometry_statistical.py",
+      "source_path": "validation/taser/benchmark_real_geometry_statistical.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "6843a2cf78b384dff188369b486add7fd3960ac5",
+      "size_bytes": 26761
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/comparative_methods.py",
+      "source_path": "validation/taser/comparative_methods.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "5f6d86c990fe39af3d64af21435fa71a82a4dece",
+      "size_bytes": 9480
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/dataset_fetch.py",
+      "source_path": "validation/taser/dataset_fetch.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "ee89200c9a7258cb3faa3b55ebaf0c9bd15080fe",
+      "size_bytes": 10240
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/README.md",
+      "source_path": "validation/taser/README.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "8e00b5889d993ce90dc4ccfc2bb6632dc64fdd14",
+      "size_bytes": 5610
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/dataset_manifest.json",
+      "source_path": "validation/taser/real_geometry/dataset_manifest.json",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "777f590ac0e21fe4b29491ef93c01482156c7178",
+      "size_bytes": 545
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/GLACIER_PEAK_MOUNTAIN_REPORT.md",
+      "source_path": "validation/taser/real_geometry/GLACIER_PEAK_MOUNTAIN_REPORT.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "41eb7a2cb57d1c8f77fa051ffb3e824896f418b9",
+      "size_bytes": 14477
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/mountain/discover_glacier_peak_tile.py",
+      "source_path": "validation/taser/real_geometry/mountain/discover_glacier_peak_tile.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "44c9e3abd64afc842491b8d85f759e9d946331a2",
+      "size_bytes": 12885
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/mountain/discover_mountain_tile.py",
+      "source_path": "validation/taser/real_geometry/mountain/discover_mountain_tile.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "0a42d74bbd9852c989be75d09c88462b8665b556",
+      "size_bytes": 16667
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/mountain/run_mountain_scene.py",
+      "source_path": "validation/taser/real_geometry/mountain/run_mountain_scene.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "5d6371a3df227c9a968f060bc4d36dfd508fb122",
+      "size_bytes": 23571
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/pipeline.py",
+      "source_path": "validation/taser/real_geometry/pipeline.py",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "ec19f8dd5ba70b088d0b29f71a0350fec9153d6d",
+      "size_bytes": 33533
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/README.md",
+      "source_path": "validation/taser/real_geometry/README.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "55cea20e3d758c87acf1a62eb3e4dd7e2194533f",
+      "size_bytes": 6316
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/requirements-real-geometry.txt",
+      "source_path": "validation/taser/real_geometry/requirements-real-geometry.txt",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "f10dbdae9fa1459b79ce186b52fe2c2e1d717ad9",
+      "size_bytes": 54
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/STAGE01_REPORT.md",
+      "source_path": "validation/taser/real_geometry/STAGE01_REPORT.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "4cd33351b78c4e0f8682f556eb64a8a66ba6ee45",
+      "size_bytes": 13126
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/real_geometry/STAGE02_STATISTICAL_REPORT.md",
+      "source_path": "validation/taser/real_geometry/STAGE02_STATISTICAL_REPORT.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "042d89b23a446e9d22c34959ef8333e6c6e251cb",
+      "size_bytes": 9123
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/results/analytic/REPORT_SYNTHETIC_ANALYTIC.md",
+      "source_path": "validation/taser/results/analytic/REPORT_SYNTHETIC_ANALYTIC.md",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "64454afd5eeab07d97da87c67a9208bd673e92d6",
+      "size_bytes": 6511
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/results/analytic/taser_analytic_benchmark_SYNTHETIC.csv",
+      "source_path": "validation/taser/results/analytic/taser_analytic_benchmark_SYNTHETIC.csv",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "d0ca18c4abf92a56c75f9e3492739a20b7c35f50",
+      "size_bytes": 3562
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/results/analytic/taser_analytic_benchmark_SYNTHETIC.json",
+      "source_path": "validation/taser/results/analytic/taser_analytic_benchmark_SYNTHETIC.json",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "725f554dcd41d5c6658a20b370d6cbb563c68a6c",
+      "size_bytes": 1413
+    },
+    {
+      "path": "evidence/private-mahras/validation/taser/results/analytic/taser_analytic_error_SYNTHETIC.svg",
+      "source_path": "validation/taser/results/analytic/taser_analytic_error_SYNTHETIC.svg",
+      "source_branch": "fix/taser-stage03-ablation-priority-fallback",
+      "source_blob_sha": "85084d5a0ffdbb358f5c2b732e197c48baeb30e1",
+      "size_bytes": 2755
+    },
+    {
+      "path": "evidence/private-mahras/validation/weather/README.md",
+      "source_path": "validation/weather/README.md",
+      "source_branch": "main",
+      "source_blob_sha": "38c2d33c1f2a85f4edeea7a0aa04730b2b8dbf38",
+      "size_bytes": 1835
+    },
+    {
+      "path": "evidence/private-mahras/validation/weather/station_sample_edge_cases.csv",
+      "source_path": "validation/weather/station_sample_edge_cases.csv",
+      "source_branch": "main",
+      "source_blob_sha": "0034906d35aa37687c3740ad944e292dabe6eb7e",
+      "size_bytes": 247
+    },
+    {
+      "path": "evidence/private-mahras/validation/weather/station_sample_valid.csv",
+      "source_path": "validation/weather/station_sample_valid.csv",
+      "source_branch": "main",
+      "source_blob_sha": "bff97735cf3a0c322e1beec24626ab7120bf1df7",
+      "size_bytes": 1222
+    },
+    {
+      "path": "evidence/private-mahras/validations/build_dashboard.py",
+      "source_path": "validations/build_dashboard.py",
+      "source_branch": "main",
+      "source_blob_sha": "79747d33f3477b8e84125782e47bce6840b63709",
+      "size_bytes": 12648
+    },
+    {
+      "path": "evidence/private-mahras/validations/README.md",
+      "source_path": "validations/README.md",
+      "source_branch": "main",
+      "source_blob_sha": "51f35e59ac3de605366b1840ad972048035741e6",
+      "size_bytes": 8246
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/baseline_site_2026-10-17.json",
+      "source_path": "validations/results/baseline_site_2026-10-17.json",
+      "source_branch": "main",
+      "source_blob_sha": "0ddf672b26a1f6fe58dd402d65f0fd2a9c39e05f",
+      "size_bytes": 2508
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25_tilt32/monthly_pvgis_transposition_bias_32deg.csv",
+      "source_path": "validations/results/component_yield_2026-10-25_tilt32/monthly_pvgis_transposition_bias_32deg.csv",
+      "source_branch": "main",
+      "source_blob_sha": "d6b0c186c9c1b246829a0683b80a256ef24bde02",
+      "size_bytes": 360
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25_tilt32/report.md",
+      "source_path": "validations/results/component_yield_2026-10-25_tilt32/report.md",
+      "source_branch": "main",
+      "source_blob_sha": "3358218b6af6b8eefc9409b4c399032b93da0d75",
+      "size_bytes": 1293
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/acceptance_matrix.csv",
+      "source_path": "validations/results/component_yield_2026-10-25/acceptance_matrix.csv",
+      "source_branch": "main",
+      "source_blob_sha": "c78a326c870763bfa9c5e9085dbe4295aa69cb92",
+      "size_bytes": 1762
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/annual_yield_model_comparison.csv",
+      "source_path": "validations/results/component_yield_2026-10-25/annual_yield_model_comparison.csv",
+      "source_branch": "main",
+      "source_blob_sha": "e835fa8099115f7187a0c39fe95c0fe1125d3e32",
+      "size_bytes": 804
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/component_source_comparison.csv",
+      "source_path": "validations/results/component_yield_2026-10-25/component_source_comparison.csv",
+      "source_branch": "main",
+      "source_blob_sha": "51636a3846288c61a5bbdb15de612db2e3a41d89",
+      "size_bytes": 520
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/component_yield_summary.json",
+      "source_path": "validations/results/component_yield_2026-10-25/component_yield_summary.json",
+      "source_branch": "main",
+      "source_blob_sha": "b6455494774938b072ba9d64923c1cdca83fc64e",
+      "size_bytes": 4703
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/monthly_component_bias.csv",
+      "source_path": "validations/results/component_yield_2026-10-25/monthly_component_bias.csv",
+      "source_branch": "main",
+      "source_blob_sha": "df5db82f9f880dde435fe6d4ea45e8b7bde68ecc",
+      "size_bytes": 607
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/monthly_component_bias.svg",
+      "source_path": "validations/results/component_yield_2026-10-25/monthly_component_bias.svg",
+      "source_branch": "main",
+      "source_blob_sha": "36393fb34833244ef0287a8c27d6002156fb8be8",
+      "size_bytes": 7799
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/monthly_poa_bias.svg",
+      "source_path": "validations/results/component_yield_2026-10-25/monthly_poa_bias.svg",
+      "source_branch": "main",
+      "source_blob_sha": "0fac29dcccd2dcd6773c7495f2c5add64e3fb7d3",
+      "size_bytes": 6694
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/monthly_pvgis_transposition_bias_32deg.svg",
+      "source_path": "validations/results/component_yield_2026-10-25/monthly_pvgis_transposition_bias_32deg.svg",
+      "source_branch": "main",
+      "source_blob_sha": "739c62f4f9ac87904abbdbca82e9601730158c30",
+      "size_bytes": 7296
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/poa_model_comparison.csv",
+      "source_path": "validations/results/component_yield_2026-10-25/poa_model_comparison.csv",
+      "source_branch": "main",
+      "source_blob_sha": "45709e053a0f2edd73fa95f86528551ac006b86d",
+      "size_bytes": 2320
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/report.md",
+      "source_path": "validations/results/component_yield_2026-10-25/report.md",
+      "source_branch": "main",
+      "source_blob_sha": "f889f57bba6f85bfd4d635407c326a49fa795c83",
+      "size_bytes": 10080
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/time_alignment_mae.svg",
+      "source_path": "validations/results/component_yield_2026-10-25/time_alignment_mae.svg",
+      "source_branch": "main",
+      "source_blob_sha": "85c6aff3936488b364d30dcba97fa71d77551d59",
+      "size_bytes": 3868
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/component_yield_2026-10-25/time_alignment.csv",
+      "source_path": "validations/results/component_yield_2026-10-25/time_alignment.csv",
+      "source_branch": "main",
+      "source_blob_sha": "ca0ae07588e462828e93a6742bc2444512537da1",
+      "size_bytes": 348
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/rooftop_financial_reconciliation_2026-10-25.csv",
+      "source_path": "validations/results/rooftop_financial_reconciliation_2026-10-25.csv",
+      "source_branch": "main",
+      "source_blob_sha": "0cbd6b5ed5c87d2b9d32666b0f98a76f0c88dfa5",
+      "size_bytes": 979
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/acceptance_matrix.csv",
+      "source_path": "validations/results/run_2026-10-17/acceptance_matrix.csv",
+      "source_branch": "main",
+      "source_blob_sha": "6bd4a295fac301095eb354bcb337f47b3cc306e0",
+      "size_bytes": 1139
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/monthly_poa_bias.svg",
+      "source_path": "validations/results/run_2026-10-17/monthly_poa_bias.svg",
+      "source_branch": "main",
+      "source_blob_sha": "d2017b05ca5ea706d96d43e332c878353d3b8b0c",
+      "size_bytes": 5895
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/monthly_poa_comparison.svg",
+      "source_path": "validations/results/run_2026-10-17/monthly_poa_comparison.svg",
+      "source_branch": "main",
+      "source_blob_sha": "c93e29b214349cf7bd3e5824d5a845055eae7a5f",
+      "size_bytes": 6200
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/monthly_poa_open_meteo_gti.csv",
+      "source_path": "validations/results/run_2026-10-17/monthly_poa_open_meteo_gti.csv",
+      "source_branch": "main",
+      "source_blob_sha": "a95f796e1f4d0c3a089802bab0d941f9a31d0429",
+      "size_bytes": 1705
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/monthly_poa_pvgis.csv",
+      "source_path": "validations/results/run_2026-10-17/monthly_poa_pvgis.csv",
+      "source_branch": "main",
+      "source_blob_sha": "e4e2625ba6f7255dc26b06612bba45723713c397",
+      "size_bytes": 709
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/report.md",
+      "source_path": "validations/results/run_2026-10-17/report.md",
+      "source_branch": "main",
+      "source_blob_sha": "6c6abf259af7921260caaf763a78ca62290f5a83",
+      "size_bytes": 6577
+    },
+    {
+      "path": "evidence/private-mahras/validations/results/run_2026-10-17/summary.json",
+      "source_path": "validations/results/run_2026-10-17/summary.json",
+      "source_branch": "main",
+      "source_blob_sha": "5340a49fded76e08d25c0f0f1ea51753428b7e42",
+      "size_bytes": 3949
+    },
+    {
+      "path": "evidence/private-mahras/validations/run_component_yield_validation.py",
+      "source_path": "validations/run_component_yield_validation.py",
+      "source_branch": "main",
+      "source_blob_sha": "5d950eef2196ecea04996a0eb2ac6db43e0df4e1",
+      "size_bytes": 55465
+    },
+    {
+      "path": "evidence/private-mahras/validations/run_validation.py",
+      "source_path": "validations/run_validation.py",
+      "source_branch": "main",
+      "source_blob_sha": "49b056ae9d527e5ea096cfe51a1ee7c50669882b",
+      "size_bytes": 15449
+    },
+    {
+      "path": "evidence/private-mahras/validations/wake_yaw/MODEL_FORM_AUDIT.md",
+      "source_path": "validations/wake_yaw/MODEL_FORM_AUDIT.md",
+      "source_branch": "main",
+      "source_blob_sha": "396afb22d0343544e737777cafc1d0541883e999",
+      "size_bytes": 5321
+    },
+    {
+      "path": "evidence/private-mahras/validations/روش‌شناسی_و_منابع.md",
+      "source_path": "validations/روش‌شناسی_و_منابع.md",
+      "source_branch": "main",
+      "source_blob_sha": "4f9663bb615514d07ff26b9b56641c690d128c5c",
+      "size_bytes": 13973
+    },
+    {
+      "path": "evidence/private-mahras/validations/گزارش_اولیه_سایت_خلخال_2026-10-17.md",
+      "source_path": "validations/گزارش_اولیه_سایت_خلخال_2026-10-17.md",
+      "source_branch": "main",
+      "source_blob_sha": "8b3e54ba8d9fd8fd99ca818a2a30911a95107f30",
+      "size_bytes": 9603
+    },
+    {
+      "path": "evidence/private-mahras/validations/گزارش_جامع_اعتبارسنجی_2026-10-25.md",
+      "source_path": "validations/گزارش_جامع_اعتبارسنجی_2026-10-25.md",
+      "source_branch": "main",
+      "source_blob_sha": "b6fc64cefb6f2da96cae2cbf5d37f27965cf7a9f",
+      "size_bytes": 1918
+    }
+  ],
+  "action_runs": [
+    {
+      "stage": "TASER Stage 01 real LiDAR",
+      "run_id": 47229645995,
+      "artifact_id": 15785067625,
+      "conclusion": "success",
+      "sha256": "b52d1c9f4851bd639332dba191ae7ed6598a15db89d3d4cd239715657e477499"
+    },
+    {
+      "stage": "TASER Stage 02 statistical",
+      "run_id": 47229645041,
+      "artifact_id": 15786633115,
+      "conclusion": "success",
+      "sha256": "f685042312bcca9041454afe4347ee3963dcf493285bc3009321f986e8eeaa3a"
+    },
+    {
+      "stage": "TASER Stage 03 comparative ablation",
+      "run_id": 47229645414,
+      "artifact_id": 15789788822,
+      "conclusion": "success",
+      "sha256": "1b8502f24979667b5c66e7257c8c90eb1dc24e5b88ab0c7614fbf369113556be"
+    },
+    {
+      "stage": "TASER analytic synthetic",
+      "run_id": 47229645092,
+      "artifact_id": 15786083141,
+      "conclusion": "success",
+      "sha256": "926950d11edb1afe6b9d42554b24b15c833bc42cf28a1d0977b0f5e99bf3d5f1"
+    }
+  ],
+  "notes": [
+    "Tracked files were copied byte-for-byte using their original Git blob SHA.",
+    "Stage-03 report was generated from the downloaded Actions artifact and preserved as a report snapshot.",
+    "Full Actions artifact ZIPs are not embedded; see ARTIFACTS.md for temporary upstream links and checksums."
+  ]
+}

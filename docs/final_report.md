@@ -4,7 +4,7 @@
 شاخه: validation/external-reference-intake-2026-12-13
 
 ## خلاصه اجرایی
-ممیزی مخزن انجام شد و ساختار دریافت/ثبت منشأ، پنج اسکریپت fetch، runner پیش‌نیازها و GitHub Actions افزوده شد. اجرای GitHub Actions با نتیجه success ثبت شده است (نمونه اجرا: 49118968458؛ artifact: 16677623402). این success فقط موفقیت گردش‌کار و تولید گزارش پیش‌نیازها را نشان می‌دهد؛ به معنی اجرای آزمون‌های عددی علمی نیست. هیچ نتیجه عددی علمی ثبت نشده است.
+ممیزی مخزن انجام شد و ساختار دریافت/ثبت منشأ، پنج اسکریپت fetch، runner پیش‌نیازها و GitHub Actions افزوده شد. اجرای GitHub Actions با نتیجه success ثبت شده است (نمونه اجرا: 49119083341؛ artifact: 16677699998). این success فقط موفقیت گردش‌کار و تولید گزارش پیش‌نیازها را نشان می‌دهد؛ به معنی اجرای آزمون‌های عددی علمی نیست. هیچ نتیجه عددی علمی ثبت نشده است.
 
 ## وضعیت منابع
 
@@ -21,9 +21,9 @@
 
 ## وضعیت CI
 - گردش‌کار: .github/workflows/external-reference-validation.yml
-- اجرا: https://github.com/Japharzadeh/Mahras-Validation/actions/runs/49118968458
+- اجرا: https://github.com/Japharzadeh/Mahras-Validation/actions/runs/49119083341
 - نتیجه گردش‌کار: success
-- artifact گزارش: https://github.com/Japharzadeh/Mahras-Validation/actions/runs/49118968458/artifacts/16677623402
+- artifact گزارش: https://github.com/Japharzadeh/Mahras-Validation/actions/runs/49119083341/artifacts/16677699998
 - نکته: مرحله دریافت دارای continue-on-error است؛ بنابراین موفقیت job، موفقیت مستقل هر دانلود را اثبات نمی‌کند. برای تأیید هر فایل باید sidecar manifest شامل URL نهایی، اندازه و SHA-256 بررسی شود. artifact از این رابط قابل استخراج/بازبینی محتوایی نبود.
 
 ## محدودیت‌ها

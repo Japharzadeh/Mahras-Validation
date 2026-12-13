@@ -9,7 +9,7 @@ This directory documents the four downloaded GitHub Actions artifact archives in
 | taser-stage03-current.zip | 101,709 bytes | 12 | `1b8502f24979667b5c66e7257c8c90eb1dc24e5b88ab0c7614fbf369113556be` |
 | taser-analytic-current.zip | 3,276 bytes | 3 | `926950d11edb1afe6b9d42554b24b15c833bc42cf28a1d0977b0f5e99bf3d5f1` |
 
-The four ZIPs were bundled for delivery in this conversation as `Mahras-Validation-Raw-Artifacts-2026-12-13.zip` (2,097,xxx bytes). The bundle SHA-256 is `c73d8691e58dede652952969b630180fc5703ddc7d9c80c4e9315276e481891c`. The ZIP integrity test passed. The bundle is available as a conversation attachment, **not as a permanent public GitHub download**.
+The four ZIPs were bundled for delivery in this conversation as `Mahras-Validation-Raw-Artifacts-2026-12-13.zip` (2,012,630 bytes). The bundle SHA-256 is `c73d8691e58dede652952969b630180fc5703ddc7d9c80c4e9315276e481891c`. The ZIP integrity test passed. The bundle is available as a conversation attachment, **not as a permanent public GitHub download**.
 
 Contents include:
 - Stage 01: AHN4 DSM `.npz` files, per-scene geometry JSON, summary CSV/JSON, and source-tile metadata.

@@ -1,0 +1,20 @@
+[
+  {
+    "dataset": "AHN4",
+    "version": "34FN2_13 Enschede centre",
+    "url": "https://geotiles.citg.tudelft.nl/AHN4_T/34FN2_13.LAZ",
+    "path": "ahn4/34FN2_13.LAZ"
+  },
+  {
+    "dataset": "AHN4",
+    "version": "34FN2_12 Enschede Rigtersbleek urban/business area",
+    "url": "https://geotiles.citg.tudelft.nl/AHN4_T/34FN2_12.LAZ",
+    "path": "ahn4/34FN2_12.LAZ"
+  },
+  {
+    "dataset": "AHN4",
+    "version": "20FN1_14 Tollebeek",
+    "url": "https://geotiles.citg.tudelft.nl/AHN4_T/20FN1_14.LAZ",
+    "path": "ahn4/20FN1_14.LAZ"
+  }
+]

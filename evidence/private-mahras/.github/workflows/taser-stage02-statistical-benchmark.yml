@@ -1,0 +1,131 @@
+name: TASER Stage 02 — 30-repeat real LiDAR statistical benchmark
+
+on:
+  push:
+    branches:
+      - feature/solar-structures
+    paths:
+      - "validation/taser/benchmark_real_geometry_statistical.py"
+      - "tests/test_taser_real_geometry_statistical.py"
+      - ".github/workflows/taser-stage02-statistical-benchmark.yml"
+      - "solar/taser_adaptive.py"
+      - "view/solar_shadow_geometry.py"
+      - "validation/taser/real_geometry/pipeline.py"
+      - "validation/taser/real_geometry/mountain/**"
+      - "validation/taser/real_geometry/dataset_manifest.json"
+  pull_request:
+    paths:
+      - "validation/taser/benchmark_real_geometry_statistical.py"
+      - "tests/test_taser_real_geometry_statistical.py"
+      - ".github/workflows/taser-stage02-statistical-benchmark.yml"
+      - "solar/taser_adaptive.py"
+      - "view/solar_shadow_geometry.py"
+      - "validation/taser/real_geometry/pipeline.py"
+      - "validation/taser/real_geometry/mountain/**"
+      - "validation/taser/real_geometry/dataset_manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taser-stage02-statistical-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  real-lidar-statistical-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: validation/taser/real_geometry/requirements-real-geometry.txt
+
+      - name: Install real-geometry dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r validation/taser/real_geometry/requirements-real-geometry.txt
+
+      - name: Compile benchmark and run statistical unit tests
+        run: |
+          python -m py_compile validation/taser/benchmark_real_geometry_statistical.py
+          python -m py_compile validation/taser/real_geometry/pipeline.py
+          python -m py_compile validation/taser/real_geometry/mountain/run_mountain_scene.py
+          python -m unittest discover -s tests -p "test_taser_real_geometry_statistical.py" -v
+          python -m unittest discover -s tests -p "test_taser_real_geometry_pipeline.py" -v
+          python -m unittest discover -s tests -p "test_taser_mountain_stage.py" -v
+
+      - name: Download curated public AHN4 LAZ tiles with checksums
+        run: |
+          python validation/taser/dataset_fetch.py \
+            --manifest validation/taser/real_geometry/dataset_manifest.json \
+            --output-dir "${{ runner.temp }}/taser-stage02/raw"
+
+      - name: Rebuild the three AHN4 validation geometries
+        run: |
+          python validation/taser/real_geometry/pipeline.py \
+            --raw-dir "${{ runner.temp }}/taser-stage02/raw/ahn4" \
+            --output-dir "${{ runner.temp }}/taser-stage02/ahn-results" \
+            --roi-width-m 160 \
+            --cell-size-m 1 \
+            --receiver-half-width-m 2.5 \
+            --receiver-height-m 1.8 \
+            --grid-azimuth-deg 135 \
+            --solar-altitude-deg 35 \
+            --max-rays 250000 \
+            --reference-samples-axis 192
+
+      - name: Discover the official Glacier Peak LiDAR tile
+        run: |
+          python validation/taser/real_geometry/mountain/discover_glacier_peak_tile.py \
+            --output-dir "${{ runner.temp }}/taser-stage02/discovery" \
+            --max-distance-m 2000
+
+      - name: Download Glacier Peak LAZ with checksum provenance
+        run: |
+          python validation/taser/dataset_fetch.py \
+            --manifest "${{ runner.temp }}/taser-stage02/discovery/dataset_manifest.json" \
+            --output-dir "${{ runner.temp }}/taser-stage02/raw-mountain"
+
+      - name: Rebuild three fixed Glacier Peak solar cases
+        run: |
+          python validation/taser/real_geometry/mountain/run_mountain_scene.py \
+            --selection "${{ runner.temp }}/taser-stage02/discovery/selection.json" \
+            --raw-dir "${{ runner.temp }}/taser-stage02/raw-mountain" \
+            --output-dir "${{ runner.temp }}/taser-stage02/mountain-results" \
+            --roi-width-m 500 \
+            --cell-size-m 2 \
+            --receiver-half-width-m 2.5 \
+            --receiver-height-m 1.8 \
+            --max-rays 400000 \
+            --reference-samples-axis 256
+
+      - name: Run 30 paired repetitions per real LiDAR case
+        run: |
+          python validation/taser/benchmark_real_geometry_statistical.py \
+            --ahn-dir "${{ runner.temp }}/taser-stage02/ahn-results" \
+            --mountain-dir "${{ runner.temp }}/taser-stage02/mountain-results" \
+            --output-dir "${{ runner.temp }}/taser-stage02/statistical-results" \
+            --repeats 30 \
+            --warmups 3
+
+      - name: Upload Stage 02 benchmark report and raw observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taser-stage02-statistical-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/taser-stage02/discovery/
+            ${{ runner.temp }}/taser-stage02/ahn-results/
+            ${{ runner.temp }}/taser-stage02/mountain-results/
+            ${{ runner.temp }}/taser-stage02/statistical-results/
+            ${{ runner.temp }}/taser-stage02/raw/ahn4/*.metadata.json
+            ${{ runner.temp }}/taser-stage02/raw-mountain/glacier_peak/*.metadata.json
+          if-no-files-found: warn
+          retention-days: 30

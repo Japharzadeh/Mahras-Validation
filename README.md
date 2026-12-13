@@ -57,6 +57,7 @@ For a new run, use a new dated output directory. Do not overwrite a historical r
 The repository includes a separate evidence package for the Mahras 3D solar-shadow engine and the TASER adaptive estimator.
 
 - [TASER validation workspace](validation/taser/README.md) — method specification, analytical tests, real-LiDAR numerical comparisons, statistical repetitions and Stage 03 comparative/ablation outputs.
+- [Pinned private-source evidence mirror](evidence/README.md) ([Persian index](evidence/README.fa.md), [file-level manifest](evidence/source_manifest.json), [Actions artifact provenance](evidence/ARTIFACTS.md)) — preserved snapshots from the private Mahras repository, including TASER, solar/PV, Airfoil-CAD and weather validation material.
 - [Independent geometric validation](validations/solar_shadow_fhc/README.md) — independent geometric references for multiple obstacles, OBJ meshes, DEM terrain, receiver surfaces and DEM sensitivity.
 - [Field-dataset qualification](validations/solar_shadow_fhc/field_validation/FIELD_VALIDATION_PROTOCOL.md) — ShadowTransfer and S-EO intake/qualification, with explicit limits on what they can establish.
 - [Persian TASER research article](docs/TASER_research_article_fa.html) and [English manuscript](docs/TASER_research_manuscript_en_v1.2.md).
@@ -74,8 +75,4 @@ The repository uses English for the top-level review structure and retains origi
 
 ## Live validation of the private source
 
-The public workflow can run the current private Mahras test suites without copying
-application code or tests into this repository. Configure the read-only
-`MAHRAS_READ_TOKEN` repository secret, then run
-[Private Mahras validation](.github/workflows/private-mahras-validation.yml).
-See [private-source execution instructions](docs/PRIVATE_SOURCE_EXECUTION.md).
+The evidence already mirrored under `evidence/` can be reviewed without a private-repository token. The optional live-source workflow still requires the read-only `MAHRAS_READ_TOKEN` secret if you want to rerun tests against the private application checkout: [Private Mahras validation](.github/workflows/private-mahras-validation.yml). See [private-source execution instructions](docs/PRIVATE_SOURCE_EXECUTION.md).

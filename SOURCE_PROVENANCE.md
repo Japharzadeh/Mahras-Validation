@@ -76,3 +76,16 @@ A second evidence transfer was made from two explicitly pinned branches of the p
 The transfer preserves 41 TASER validation files, 11 TASER research documents/manuscripts and 87 solar-shadow/FHC validation files (139 files total before repository index/provenance updates). Original source paths are retained. The transfer manifest at [docs/MAHRAS_VALIDATION_TRANSFER_2026-12-06.md](docs/MAHRAS_VALIDATION_TRANSFER_2026-12-06.md) records package boundaries and exclusions.
 
 External source imagery and LiDAR archives are not copied into Git. In particular, S-EO extracted source files are excluded in accordance with the source protocol; machine-readable inventories, metadata, hashes, aggregate metrics, scripts, reports and derived figures are retained.
+
+## Additional private-source evidence mirror — 2026-12-13
+
+A further evidence snapshot was imported from the private Mahras repository into `evidence/private-mahras/` in this public repository.
+
+| Source area | Source branch | Source commit | Scope |
+|---|---|---|---|
+| TASER implementation, validation scripts, workflows, tests, reports and manuscripts | `fix/taser-stage03-ablation-priority-fallback` | `516198f69402dfac303bf3ca7ee9703c05bb5119` | TASER analytic, real-LiDAR, Stage 02 statistical and Stage 03 comparative/ablation evidence |
+| Solar/PV, Airfoil-CAD and weather validation records | `main` | `fef1d1868cc807414bca5a1826d1261e0305c449` | Validation runners, reports, result tables, tests and fixtures |
+
+The transfer contains 118 tracked source files and preserves their original Git blob SHAs in [`evidence/source_manifest.json`](evidence/source_manifest.json). The Stage-03 comparative-ablation report, which was generated in a GitHub Actions artifact rather than committed to the private source tree, is preserved as a report snapshot at [`evidence/private-mahras/validation/taser/results/stage03/STAGE03_COMPARATIVE_ABLATION_REPORT.md`](evidence/private-mahras/validation/taser/results/stage03/STAGE03_COMPARATIVE_ABLATION_REPORT.md).
+
+The original Actions runs and artifact IDs are recorded in [`evidence/ARTIFACTS.md`](evidence/ARTIFACTS.md). Full raw Actions ZIP archives are not embedded in this transfer; their upstream artifact links are temporary. The private Mahras repository remains the canonical application source.

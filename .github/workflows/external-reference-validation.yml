@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: external-reference-validation-${{ github.ref }}
+  group: external-reference-validation-global
   cancel-in-progress: true
 
 jobs:

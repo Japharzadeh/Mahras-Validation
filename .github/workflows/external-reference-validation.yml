@@ -27,14 +27,13 @@ jobs:
       - name: Run prerequisite integration checks
         if: always()
         run: python scripts/run/run_external_validation.py --all
-      - name: Upload reports only
+      - name: Upload validation bundle; raw datasets remain artifacts, not Git commits
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: external-reference-validation-${{ github.run_id }}
           path: |
             validation_runs/
-            datasets/*/download_manifest.json
-            datasets/pyuray/source_identity_check.json
+            datasets/
           if-no-files-found: warn
           retention-days: 90

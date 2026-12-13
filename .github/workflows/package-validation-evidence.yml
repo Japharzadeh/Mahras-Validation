@@ -1,0 +1,37 @@
+name: Package validation evidence
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "evidence/**"
+      - "docs/RESULTS_CATALOG.md"
+      - ".github/workflows/package-validation-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build evidence archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          zip -r dist/Mahras-Validation-Evidence.zip evidence docs/RESULTS_CATALOG.md README.md
+          sha256sum dist/Mahras-Validation-Evidence.zip | tee dist/SHA256SUMS.txt
+          unzip -t dist/Mahras-Validation-Evidence.zip
+      - name: Publish downloadable workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mahras-Validation-Evidence
+          path: |
+            dist/Mahras-Validation-Evidence.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90

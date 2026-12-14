@@ -1,0 +1,4 @@
+comparison,case_count,mae,rmse,max_absolute_difference,additional_metric,additional_value,reference,interpretation
+GEOS_union_vs_Stage02_uniform_reference,6,0.00004686,0.00005852,0.00009283,,,Stage02_dense_uniform_numerical_reference,Agreement between geometric union and same-scene numerical reference; not field truth
+Boundary_quadtree_vs_GEOS_union,6,0.00000076,0.00000108,0.00000200,maximum_unresolved_boundary_area,0.001895,GEOS_polygon_union,Internal numerical agreement; declared area tolerance 0.0025
+Genz_Malik_cubature_vs_GEOS_union,5,0.00027998,0.00033604,0.00050190,converged_nonempty_cases,5,GEOS_polygon_union,One empty-union case set analytically to zero; not independent physical validation

@@ -58,6 +58,15 @@ Stage 01 now includes three AHN4 scenes and one NOAA-hosted USGS Glacier Peak hi
 
 The mountain test passed its declared geometric/terrain/numerical acceptance criteria. It remains a horizontal-receiver 2.5D geometric validation, not a physical field-shadow or PV-energy validation. Only one high-relief mountain site is included.
 
+## Comparative methods and Stage 04 geometry diagnostics
+
+- [Persian comparative-methods report](real_geometry/COMPARATIVE_METHODS_STAGE02_STAGE04_FA.md) — uniform midpoint, TASER, GEOS polygon union, boundary-aware quadtree and Genz–Malik; includes the fair-benchmark protocol and scientific limitations.
+- [Stage 02 per-case comparison CSV](real_geometry/stage02_per_case_comparison.csv)
+- [Stage 04 geometry summary CSV](real_geometry/stage04_geometry_summary.csv)
+- [Stage 04 overlap and boundary diagnostics CSV](real_geometry/STAGE04_OVERLAP_DIAGNOSTICS.csv)
+
+The Stage 04 harness is independent of the production TASER core. Its summary metrics are not a replacement for raw observations, input manifests or a matched end-to-end timing benchmark.
+
 ## Stage 02 — repeated statistical benchmark
 
 Stage 02 completed 30 paired measured repetitions per method for each of the three AHN4 and three Glacier Peak cases (180 pairs / 360 timed calls), after three warm-ups excluded from measurement. It reports per-case runtime distributions, 95% percentile-bootstrap confidence intervals, paired sign tests, ray-count reduction and deterministic numerical agreement.

@@ -1,0 +1,66 @@
+{
+  "A_GEos_vs_Stage02_dense_uniform_reference": {
+    "n": 6,
+    "MAE": 4.68623279225866e-05,
+    "RMSE": 5.851664060198973e-05,
+    "maximum_absolute_difference": 9.283261739023718e-05
+  },
+  "A_plus_B_boundary_quadtree_vs_A_GEos": {
+    "n": 6,
+    "MAE": 7.60881717391341e-07,
+    "RMSE": 1.0816908517505569e-06,
+    "maximum_absolute_difference": 2.0031391488872785e-06
+  },
+  "A_plus_B_max_unresolved_area_bound_fraction": 0.0018947124481201172,
+  "Genz_Malik_vs_A_GEos_nonempty_domains": {
+    "n": 5,
+    "MAE": 0.0002799764696528095,
+    "RMSE": 0.00033604276807243713,
+    "maximum_absolute_difference": 0.0005018991599740064
+  },
+  "Genz_Malik_nonempty_case_count": 5,
+  "Genz_Malik_all_nonempty_runs_converged": true,
+  "Genz_Malik_function_evaluations": {
+    "minimum": 7943,
+    "median": 10199.0,
+    "maximum": 20539
+  },
+  "boundary_normal_offset_consistency": {
+    "samples": 129,
+    "observed_switches": 129,
+    "switch_rate": 1.0,
+    "union_vs_individual_membership_mismatches": 0
+  },
+  "timing_repetition_counts": {
+    "enschede_centre": {
+      "GEOS_repetitions": 5,
+      "Genz_Malik_repetitions": 5,
+      "boundary_probe_repetitions": 5
+    },
+    "enschede_rigtersbleek": {
+      "GEOS_repetitions": 5,
+      "Genz_Malik_repetitions": 5,
+      "boundary_probe_repetitions": 5
+    },
+    "glacier_peak_az045_el20": {
+      "GEOS_repetitions": 2,
+      "Genz_Malik_repetitions": 2,
+      "boundary_probe_repetitions": 2
+    },
+    "glacier_peak_az090_el10": {
+      "GEOS_repetitions": 1,
+      "Genz_Malik_repetitions": 3,
+      "boundary_probe_repetitions": 1
+    },
+    "glacier_peak_az225_el10": {
+      "GEOS_repetitions": 1,
+      "Genz_Malik_repetitions": 3,
+      "boundary_probe_repetitions": 1
+    },
+    "tollebeek_rural": {
+      "GEOS_repetitions": 5,
+      "Genz_Malik_repetitions": 5,
+      "boundary_probe_repetitions": 5
+    }
+  }
+}

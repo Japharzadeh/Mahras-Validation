@@ -1,0 +1,7 @@
+case,taser_median_s,uniform_median_s,median_ratio_taser_over_uniform,ray_reduction_percent,taser_shadow_fraction,uniform_shadow_fraction,absolute_difference,absolute_difference_percentage_points
+Enschede centre,1.8521,0.3854,4.806,86.69,0.499461986,0.499294705,0.000167282,0.016728
+Enschede Rigtersbleek,1.3889,0.4095,3.392,88.16,0.505496178,0.505235460,0.000260718,0.026072
+Tollebeek rural,1.7518,0.4681,3.742,92.55,0.510880835,0.510606554,0.000274281,0.027428
+Glacier Peak az45 alt20,4.3112,0.8054,5.353,99.93,0.000000000,0.000000000,0.000000000,0.000000
+Glacier Peak az90 alt10,3.6035,1.0074,3.577,98.83,0.485797647,0.484497070,0.001300576,0.130058
+Glacier Peak az225 alt10,3.6336,0.9318,3.899,94.71,0.519437060,0.519515991,0.000078931,0.007893

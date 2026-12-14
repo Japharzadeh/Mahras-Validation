@@ -64,6 +64,27 @@ These are numerical agreement results, not runtime rankings. The GEOS operation 
 - The six cases are fixed test cases, not independent samples from a broad terrain population.
 - The Stage 04 harness is not merged into the production TASER core; no production performance improvement may be claimed from it.
 
+### 3.1. Descriptive component-cost reconstruction from the six-case CSV
+
+The preserved Stage 04 case-summary CSV contains the per-case median GEOS preparation time, the B kernel time, the Genz–Malik kernel median and the repetition counts for GEOS and Genz–Malik. It does **not** contain the individual raw timing observations, and it does not record a repetition count for the B timing field. The values below therefore permit descriptive cost accounting, not paired inference.
+
+| Case | GEOS projection/clip/union median (s), n | B kernel (s) | A+B sum of component medians (s) | Genz–Malik kernel median (s), n | A+GM sum of component medians (s) |
+|---|---:|---:|---:|---:|---:|
+| Enschede centre | 1.9635, 5 | 0.7402 | 2.7037 | 0.0546, 5 | 2.0181 |
+| Enschede Rigtersbleek | 1.2215, 5 | 0.6190 | 1.8404 | 0.0253, 5 | 1.2468 |
+| Glacier Peak 45°/20° (empty) | 5.6459, 2 | 0.0000 | 5.6459 | 0.0000; no cubature | 5.6459 |
+| Glacier Peak 90°/10° | 4.1185, 1 | 0.6770 | 4.7955 | 0.0280, 3 | 4.1466 |
+| Glacier Peak 225°/10° | 3.8012, 1 | 0.7308 | 4.5319 | 0.0537, 3 | 3.8548 |
+| Tollebeek rural | 1.8667, 5 | 0.6616 | 2.5283 | 0.0206, 5 | 1.8873 |
+
+The median of the six GEOS case-level medians is 2.8823 s. The median of the five non-empty B kernel values is 0.6693 s; the median of the five non-empty Genz–Malik kernel medians is 0.0280 s. The median across cases of the arithmetic sums of component medians is 3.6178 s for A+B and 2.9365 s for A+Genz–Malik.
+
+**These arithmetic sums are not observed end-to-end medians.** A median of a sum is not generally equal to the sum of component medians, particularly when observations are not paired and repetition counts differ. They are shown only to expose the omitted preparation cost. The empty Glacier Peak case is especially important: zero B/GM kernel time means the empty-domain precheck returned an analytical zero without running the corresponding numerical integration; it is not evidence that the full geometry pipeline took zero time.
+
+Across the five non-empty cases, B kernel medians are approximately 0.62–0.74 s, while GEOS preparation medians are approximately 1.22–4.12 s. Genz–Malik kernel medians are approximately 0.021–0.055 s, but these still sit on top of the same A geometry preparation. Thus, the very small Genz–Malik kernel value must not be presented as the runtime of the complete Genz–Malik workflow.
+
+The published case summary is preserved at [stage04_case_summary.csv](../validation/taser/stage04/stage04_case_summary.csv). The raw per-repetition Stage 04 observations and the complete Stage 04 source harness were not found in the accessible repository/library artifacts during this audit. Therefore, a new 30-repeat benchmark could not be truthfully rerun from this material alone.
+
 **Decision:** retain Stage 04 timing observations as exploratory diagnostics only. Do not calculate pooled method rankings, confidence intervals, p-values, speedup factors or journal-level performance claims from the unequal/incompletely scoped observations.
 
 ## 4. Required fair Stage 04 benchmark

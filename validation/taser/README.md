@@ -14,7 +14,7 @@ This directory contains the isolated research-validation workflow for TASER. It 
 - `benchmark_real_geometry_statistical.py`: 30-repeat paired runtime benchmark across the six fixed Stage-01 real-LiDAR cases; writes raw measurements, bootstrap confidence intervals, summary tables and a chart.
 - `results/field/`: reserved for time-synchronized field-shadow/irradiance validation.
 
-## Tests
+## Stage 04 results snapshot\n\n- [Stage 04 results snapshot and limitations](../../docs/TASER_STAGE04_RESULTS_SNAPSHOT_2026-12-14.md)\n- [Stage 04 six-case summary CSV](stage04/stage04_case_summary.csv)\n- [Runtime benchmark audit](../../docs/TASER_RUNTIME_BENCHMARK_AUDIT_2026-12-14.md)\n\n## Tests
 
 From the repository root:
 

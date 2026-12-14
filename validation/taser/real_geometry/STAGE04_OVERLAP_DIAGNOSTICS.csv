@@ -1,0 +1,6 @@
+diagnostic,case,value,unit,interpretation
+Naive footprint sum / receiver area,AHN4 case 1,1.435,ratio,Naive sum can overcount overlapping projected polygons
+Naive footprint sum / receiver area,AHN4 case 2,1.269,ratio,Naive sum can overcount overlapping projected polygons
+Naive footprint sum / receiver area,AHN4 case 3,2.372,ratio,Naive sum can overcount overlapping projected polygons
+Boundary normal-offset membership consistency,5 non-empty cases pooled,129,samples,Union and individual polygon membership showed zero disagreements; internal consistency only
+Boundary normal-offset membership disagreements,5 non-empty cases pooled,0,count,Not independent validation because same polygons define both checks

@@ -67,6 +67,23 @@ The mountain test passed its declared geometric/terrain/numerical acceptance cri
 
 The Stage 04 harness is independent of the production TASER core. Its summary metrics are not a replacement for raw observations, input manifests or a matched end-to-end timing benchmark.
 
+### Stage 04 — exact case-level and raw records
+
+- [Stage 04 Persian comparative/reproducibility report](real_geometry/STAGE04_COMPARATIVE_REPRODUCIBILITY_FA.md)
+- [Stage 04 README](real_geometry/STAGE04_README.md)
+- [Stage 04 data dictionary](real_geometry/STAGE04_DATA_DICTIONARY_FA.md)
+- [Six-case exact summary CSV](real_geometry/stage04_case_summary.csv)
+- [67 raw Stage 04 observations CSV](real_geometry/stage04_raw_measurements.csv)
+- [Aggregate metrics JSON](real_geometry/stage04_aggregate_metrics.json)
+- [Input SHA-256 manifest](real_geometry/stage04_input_manifest.json)
+- [Stage 04 geometry correction implementation](real_geometry/taser_stage04_geometry_corrections.py)
+- [Stage 04 aggregation script](real_geometry/aggregate_stage04_results.py)
+- [Six unit tests](real_geometry/test_stage04_geometry_corrections.py)
+- [Pinned dependencies](real_geometry/stage04_requirements.txt)
+- [Reproduction script](real_geometry/run_stage04_reproduction.sh)
+
+The public branch deliberately excludes processed DSM/NPZ arrays pending source redistribution clearance. Their hashes and sizes remain recorded in the input manifest. Stage 04 timing is descriptive only because repetition counts and timing boundaries are unequal; see the report for the strict interpretation.
+
 ## Stage 02 — repeated statistical benchmark
 
 Stage 02 completed 30 paired measured repetitions per method for each of the three AHN4 and three Glacier Peak cases (180 pairs / 360 timed calls), after three warm-ups excluded from measurement. It reports per-case runtime distributions, 95% percentile-bootstrap confidence intervals, paired sign tests, ray-count reduction and deterministic numerical agreement.

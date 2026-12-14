@@ -4,6 +4,12 @@ This directory contains the reproducibility artifacts for the independent Stage 
 
 ## Start here
 
+## Manuscript
+
+- [Final Persian TASER Stage 04 manuscript](../../../docs/TASER_manuscript_final_stage04_fa.html)
+- [Stage 03 comparative benchmark report](../publication/stage03/STAGE03_COMPARATIVE_ABLATION_REPORT.md)
+
+
 1. [Persian comparative and reproducibility report](STAGE04_COMPARATIVE_REPRODUCIBILITY_FA.md)
 2. [Six-case result table](stage04_case_summary.csv)
 3. [All 67 raw observations](stage04_raw_measurements.csv)

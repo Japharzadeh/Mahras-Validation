@@ -72,6 +72,7 @@ The Stage 04 harness is independent of the production TASER core. Its summary me
 Stage 02 completed 30 paired measured repetitions per method for each of the three AHN4 and three Glacier Peak cases (180 pairs / 360 timed calls), after three warm-ups excluded from measurement. It reports per-case runtime distributions, 95% percentile-bootstrap confidence intervals, paired sign tests, ray-count reduction and deterministic numerical agreement.
 
 - [Stage 02 statistical report](real_geometry/STAGE02_STATISTICAL_REPORT.md)
+- [Stage 04 runtime benchmark audit and reproducible protocol](../../docs/TASER_RUNTIME_BENCHMARK_AUDIT_2026-12-14.md) — Stage 02 controlled runtime evidence is distinguished from exploratory Stage 04 timings; the Stage 04 end-to-end comparison remains open until a paired 30-repeat rerun.
 - [Stage 02 benchmark workflow](../../.github/workflows/taser-stage02-statistical-benchmark.yml)
 - [Successful GitHub Actions run #1](https://github.com/Japharzadeh/Mahras/actions/runs/47152227334)
 - [Complete Stage 02 artifact with raw observations and CSV/JSON/SVG outputs](https://github.com/Japharzadeh/Mahras/actions/runs/47152227334/artifacts/15751272065)

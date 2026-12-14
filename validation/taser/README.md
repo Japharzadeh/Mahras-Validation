@@ -106,3 +106,15 @@ See:
 - `docs/TASER_methodology.md`
 - `docs/TASER_research_manuscript_fa_v1.2.md`
 - `docs/TASER_research_manuscript_en_v1.2.md`
+
+
+## Production-core integration — Stage 04 (2026-12-14)
+
+The Stage 04 GEOS geometry modes have also been integrated into the private production TASER core on `Japharzadeh/Mahras`, branch `feature/solar-structures`. The original `ray_adaptive` method remains the default; GEOS modes are opt-in.
+
+- [Production-integration CI evidence snapshot](results/STAGE04_PRODUCTION_INTEGRATION_CI_2026-12-14.md)
+- [TASER analytic geometry CI — success](https://github.com/Japharzadeh/Mahras/actions/runs/49245405102)
+- [TASER real-LiDAR geometry CI — success](https://github.com/Japharzadeh/Mahras/actions/runs/49245404980)
+- [Final shared 3D solar-shadow geometry CI — success](https://github.com/Japharzadeh/Mahras/actions/runs/49245703850)
+
+The new Stage 02 30-repeat benchmark and Stage 03 comparative/BDI-ablation workflow were still running when the evidence snapshot was committed. Their pending state is explicitly recorded; no ungenerated statistical results are claimed.

@@ -1,0 +1,25 @@
+name: Self-hosted runner smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 5
+    steps:
+      - name: Verify runner, clock and Python
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Self-hosted runner accepted this job."
+          echo "UTC time: $(date -u --iso-8601=seconds)"
+          echo "Python: $(python3 --version)"
+          echo "Architecture: $(uname -m)"
+          if command -v timedatectl >/dev/null 2>&1; then
+            timedatectl show -p NTPSynchronized -p TimeUSec
+          fi

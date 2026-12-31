@@ -2,6 +2,10 @@ name: Private Mahras validation
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/private-mahras-validation.yml'
   schedule:
     - cron: "23 2 * * *"
 

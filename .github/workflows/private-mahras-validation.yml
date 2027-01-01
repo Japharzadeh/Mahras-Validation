@@ -19,7 +19,7 @@ concurrency:
 jobs:
   validate-private-source:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - name: Fetch validation repository and private Mahras source
@@ -196,13 +196,14 @@ jobs:
               print(f"| {s['suite']} | {s['status']} | {s['tests']} | {s['failures']} | {s['errors']} | {s['skipped']} |")
           PY
 
-      - name: Preserve sanitized summary on the self-hosted runner
-        if: always()
-        run: |
-          mkdir -p "$HOME/mahras-validation-archive"
-          if [ -f private-results/public-summary.json ]; then
-            cp private-results/public-summary.json "$HOME/mahras-validation-archive/run-${GITHUB_RUN_ID}.json"
-          fi
+      - name: Upload sanitized validation summary
+        if: always() && hashFiles('private-results/public-summary.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: mahras-validation-summary-${{ github.run_id }}
+          path: private-results/public-summary.json
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Fail the run if any suite failed
         if: always()

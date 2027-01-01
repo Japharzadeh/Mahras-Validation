@@ -22,20 +22,22 @@ jobs:
     runs-on: [self-hosted, Linux, X64]
     timeout-minutes: 90
     steps:
-      - name: Check out public validation repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Check out private Mahras source without publishing it
-        id: checkout-private
-        uses: actions/checkout@v4
-        with:
-          repository: Japharzadeh/Mahras
-          ref: main
-          token: ${{ secrets.MAHRAS_READ_TOKEN }}
-          path: private-source
-          persist-credentials: false
+      - name: Fetch validation repository and private Mahras source
+        env:
+          MAHRAS_READ_TOKEN: ${{ secrets.MAHRAS_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          git init "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -C "$GITHUB_WORKSPACE" fetch --depth=1 origin "$GITHUB_SHA"
+          git -C "$GITHUB_WORKSPACE" checkout --detach FETCH_HEAD
+          if [ -z "${MAHRAS_READ_TOKEN:-}" ]; then
+            echo "::error::MAHRAS_READ_TOKEN secret is missing."
+            exit 1
+          fi
+          auth="$(printf 'x-access-token:%s' "$MAHRAS_READ_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth=1 --single-branch --branch main https://github.com/Japharzadeh/Mahras.git private-source
+          unset auth MAHRAS_READ_TOKEN
 
       - name: Verify system Python
         run: |
@@ -107,7 +109,6 @@ jobs:
       - name: Create sanitized public result
         if: always()
         env:
-          SOURCE_SHA: ${{ steps.checkout-private.outputs.commit }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
@@ -149,7 +150,11 @@ jobs:
                   **counts
               })
 
-          source_sha = os.environ.get("SOURCE_SHA") or "unavailable"
+          import subprocess
+          try:
+              source_sha = subprocess.check_output(["git", "-C", "private-source", "rev-parse", "HEAD"], text=True).strip()
+          except Exception:
+              source_sha = "unavailable"
           payload = {
               "schema_version": 1,
               "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -191,14 +196,13 @@ jobs:
               print(f"| {s['suite']} | {s['status']} | {s['tests']} | {s['failures']} | {s['errors']} | {s['skipped']} |")
           PY
 
-      - name: Publish sanitized summary artifact only
+      - name: Preserve sanitized summary on the self-hosted runner
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: mahras-validation-summary-${{ github.run_id }}
-          path: private-results/public-summary.json
-          if-no-files-found: error
-          retention-days: 90
+        run: |
+          mkdir -p "$HOME/mahras-validation-archive"
+          if [ -f private-results/public-summary.json ]; then
+            cp private-results/public-summary.json "$HOME/mahras-validation-archive/run-${GITHUB_RUN_ID}.json"
+          fi
 
       - name: Fail the run if any suite failed
         if: always()

@@ -13,13 +13,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: private-mahras-validation
+  group: private-mahras-validation-github-hosted
   cancel-in-progress: false
 
 jobs:
   validate-private-source:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - name: Fetch validation repository and private Mahras source
